@@ -22,7 +22,7 @@ def rewrite(content, library_root):
         path = Path(filename)
 
         if not path.is_absolute():
-            return match.group(0)
+            path = library_root / path
 
         try:
             relative = path.resolve().relative_to(library_root)
