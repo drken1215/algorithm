@@ -21,7 +21,12 @@ OJ_VERIFY ?= oj-verify
 VERIFY_CXX ?= g++
 VERIFY_JOBS ?= 2
 
-.PHONY: test configure readme docs verify add_lib add_atcoder add_yukicoder add_aoj add_codeforces add_library_checker add_mytest add_test vscode setup
+.PHONY: test
+.PHONY: vscode configure
+.PHONY: readme docs verify
+.PHONY: add_lib
+.PHONY: add_atcoder add_yukicoder add_aoj add_qoj add_codeforces add_library_checker add_mytest add_test
+.PHONY: setup
 
 test:
 	@set -e; \
@@ -137,6 +142,10 @@ add_yukicoder: add_test
 add_aoj: TEST_DIR = tests/AOJ
 add_aoj: TEST_EXT = .test.cpp
 add_aoj: add_test
+
+add_qoj: TEST_DIR = tests/QOJ
+add_qoj: TEST_EXT = .cpp
+add_qoj: add_test
 
 add_codeforces: TEST_DIR = tests/Codeforces
 add_codeforces: TEST_EXT = .cpp

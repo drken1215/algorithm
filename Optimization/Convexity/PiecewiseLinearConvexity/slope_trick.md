@@ -4,13 +4,13 @@ documentation_of: ./slope_trick.hpp
 ---
 
 ## 概要
-傾きが $l, l+1, \dots, r$ というように連続する整数となっている**区分線形凸関数** $f(x)$ を扱うデータ構造である。次のデータを管理する。
+傾きが $l, l+1, \dots, r$ の線分を順に繋いでできる**区分線形凸関数** $f(x)$ を扱うデータ構造である。次のデータを管理する。
 
 ---
 
 - `min_f`: $f$ の最小値
-- `L`: $f$ のグラフのの傾きが $0$ 以下の部分（左側曲線と呼ぶこととする）についての、傾きの変化点の多重集合
-- `R`: $f$ のグラフのの傾きが $0$ 以下の部分（右側曲線と呼ぶこととする）についての、傾きの変化点の多重集合
+- `L`: $f$ のグラフの傾きが $0$ 以下の部分（左側曲線と呼ぶこととする）についての、傾きの変化点の多重集合
+- `R`: $f$ のグラフの傾きが $0$ 以下の部分（右側曲線と呼ぶこととする）についての、傾きの変化点の多重集合
 
 ---
 
@@ -28,8 +28,10 @@ documentation_of: ./slope_trick.hpp
 | 最小値の取得 | 容易 | 困難 |
 | 点取得 | 困難 | 容易 |
 | 移動距離の大きいスライド操作 | 容易 | 困難 |
-| 傾きの絶対値が大きい線分の加算 | 困難 | 容易 |
+| $c \max(0, x-a)$ の加算・min plus convolution ($\lvert a \rvert$ 大, $\lvert c \rvert$ 小) | 容易 | 困難 |
+| $c \max(0, x-a)$ の加算・min plus convolution ($\lvert a \rvert$ 小, $\lvert c \rvert$ 大) | 困難 | 容易 |
 
+なお、`slide(a, b)` は、$(a, 0)$ と $(b, 0)$ とを結ぶ線分との min plus convolution と等価である。
 
 
 ## 仕様
@@ -47,12 +49,12 @@ documentation_of: ./slope_trick.hpp
 - `add_const(b)`: $f(x) += b$。計算量は $O(1)$
 - `add_relu(a)`: $f(x) += \max(0, x - a)$。計算量は $O(\log N)$
 - `add_irelu(a)`: $f(x) += \max(0, a - x)$。計算量は $O(\log N)$
-- `add_abs(a)`: $f(x) += |x - a|$。計算量は $O(\log N)$
+- `add_abs(a)`: $f(x) += \lvert x - a \rvert$。計算量は $O(\log N)$
 - `add(g)`: $f(x)$ += $g(x)$, ならし計算量 $O(\log^{2} N)$
 
 ### min plus convolution
 
-- `min_plus_convolution_abs(a)`: $f(x)$ <- $h(x) = \min_{y + z = x, z \ge 0} (f(y) + |z - a|)$。計算量は $O(\log N)$
+- `min_plus_convolution_abs(a)`: $f(x)$ <- $h(x) = \min_{y + z = x, z \ge 0} (f(y) + \lbert z - a \rvert)$。計算量は $O(\log N)$
 
 ### スライド操作
 このデータの持ち方は、移動距離の大きいスライド操作に強い。
@@ -60,9 +62,8 @@ documentation_of: ./slope_trick.hpp
 - `clear_left()`: $f(x)$ <- $g(x) = \min_{y \ge x} f(y)$。計算量は $O(1)$
 - `clear_right()`: $f(x)$ <- $g(x) = \min_{y \le x} f(y)$。計算量は $O(1)$
 - `slide(a)`: $f(x)$ <- $g(x) = f(x - a)$。計算量は $O(1)$
-- `slice(a, b)`: $f(x)$ <- $g(x) = \min_{a \ge y \le b} f(x - y)$ = $\min_{x-b \le y \le x-a} f(y)$。計算量は $O(1)$（$a \le b$ であることが必要）
-- `slide_right_curve_to_right(a)`: $f(x)$ <- $g(x) = \min_{0 \ge y \le a} f(x - y)$ = $\min_{x-a \le y \le x} f(y)$。計算量は $O(1)$
-- `slide_left_curve_to_left(a)`: $f(x)$ <- $g(x) = \min_{-a \ge y \le 0} f(x - y)$ = $\min_{x \le y \le x+a} f(y)$。計算量は $O(1)$
+- `slice(a, b)`: $f(x)$ <- $g(x) = \min_{a \le y \le b} f(x - y)$ = $\min_{x-b \le y \le x-a} f(y)$。計算量は $O(1)$
+  - $a \le b$ であることが必要
 
 
 ## 参考文献
@@ -70,4 +71,3 @@ documentation_of: ./slope_trick.hpp
 - maspy: [slope trick (1) 解説編](https://maspypy.com/slope-trick-1-%E8%A7%A3%E8%AA%AC%E7%B7%A8)
 - maspy: [slope trick (2) 問題編](https://maspypy.com/slope-trick-2-%e5%95%8f%e9%a1%8c%e7%b7%a8)
 - maspy: [slope trick (3) slope trick の凸共役](https://maspypy.com/slope-trick-3-slope-trick-%E3%81%AE%E5%87%B8%E5%85%B1%E5%BD%B9)
-
