@@ -5,6 +5,7 @@ OJ_BUNDLE ?= oj-bundle
 BUNDLE_CXX ?= g++
 TEST_CXXFLAGS ?= -std=c++20 -O2 -I .
 LIBRARY := $(CURDIR)
+PYTHON ?= python3
 
 CASE ?=
 FILE ?= test
@@ -30,33 +31,33 @@ VERIFY_JOBS ?= 2
 
 test:
 	@set -e; \
-	flags="$$(python3 $(LIBRARY)/.verify-helper/tools/setup_includes.py --bundle-flags)"; \
+	flags="$$($(PYTHON) $(LIBRARY)/.verify-helper/tools/setup_includes.py --bundle-flags)"; \
 	CXX="$(BUNDLE_CXX)" $(OJ_BUNDLE) $$flags "$(FILE).cpp" > submit.cpp.tmp; \
-	python3 $(LIBRARY)/.verify-helper/tools/rewrite_bundle_lines.py submit.cpp.tmp --library "$(LIBRARY)"; \
+	$(PYTHON) $(LIBRARY)/.verify-helper/tools/rewrite_bundle_lines.py submit.cpp.tmp --library "$(LIBRARY)"; \
 	mv submit.cpp.tmp submit.cpp; \
 	"$(BUNDLE_CXX)" $(TEST_CXXFLAGS) submit.cpp -o "$(PRO)"; \
 	echo "$(CMD)"; \
 	$(CMD)
 
 vscode:
-	python3 .verify-helper/tools/setup_includes.py --vscode --cxx "$(BUNDLE_CXX)"
+	$(PYTHON) .verify-helper/tools/setup_includes.py --vscode --cxx "$(BUNDLE_CXX)"
 
 configure: vscode
-	python3 .verify-helper/tools/setup_includes.py --cxx "$(VERIFY_CXX)"
+	$(PYTHON) .verify-helper/tools/setup_includes.py --cxx "$(VERIFY_CXX)"
 
 readme: configure
-	python3 .verify-helper/tools/update_readme_links.py
+	$(PYTHON) .verify-helper/tools/update_readme_links.py
 
 docs: readme
 	cp README.md .verify-helper/docs/index.md
-	python3 .verify-helper/tools/docs_with_includes.py --cxx "$(VERIFY_CXX)" -j $(VERIFY_JOBS)
+	$(PYTHON) .verify-helper/tools/docs_with_includes.py --cxx "$(VERIFY_CXX)" -j $(VERIFY_JOBS)
 
 verify: configure
 	$(OJ_VERIFY) run -j $(VERIFY_JOBS) $(TEST)
-	python3 .verify-helper/tools/sync_local_verification.py export
+	$(PYTHON) .verify-helper/tools/sync_local_verification.py export
 
 add_lib:
-	python3 .verify-helper/tools/add_library.py --lib "$(TITLE)"
+	$(PYTHON) .verify-helper/tools/add_library.py --lib "$(TITLE)"
 
 add_test:
 	@if [ -z "$(TITLE)" ]; then \

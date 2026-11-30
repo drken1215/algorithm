@@ -86,6 +86,7 @@ if [[ -e "$MAKEFILE" ]]; then
 else
     cat > "$MAKEFILE" <<EOF
 OJ_HELPER := \$(HOME)/.venvs/oj-helper-py312
+PYTHON := \$(OJ_HELPER)/bin/python3
 
 OJ_BUNDLE := \$(OJ_HELPER)/bin/python3 .verify-helper/tools/bundle_quiet.py
 BUNDLE_CXX := $CXX
