@@ -46,23 +46,23 @@ documentation_of: ./slope_trick.hpp
 ### 加算操作
 このデータの持ち方では、傾きの絶対値が大きい線分の加算は困難である。基本的に傾きの絶対値が $1$ であるような線分の加算を想定している。
 
-- `add_const(b)`: $f(x) += b$。計算量は $O(1)$
-- `add_relu(a)`: $f(x) += \max(0, x - a)$。計算量は $O(\log N)$
-- `add_irelu(a)`: $f(x) += \max(0, a - x)$。計算量は $O(\log N)$
-- `add_abs(a)`: $f(x) += \lvert x - a \rvert$。計算量は $O(\log N)$
+- `add_const(b)`: $f(x)$ += $b$。計算量は $O(1)$
+- `add_relu(a)`: $f(x)$ += $\max(0, x - a)$。計算量は $O(\log N)$
+- `add_irelu(a)`: $f(x)$ += $\max(0, a - x)$。計算量は $O(\log N)$
+- `add_abs(a)`: $f(x)$ += $\lvert x - a \rvert$。計算量は $O(\log N)$
 - `add(g)`: $f(x)$ += $g(x)$, ならし計算量 $O(\log^{2} N)$
 
 ### min plus convolution
 
-- `min_plus_convolution_abs(a)`: $f(x)$ <- $h(x) = \min_{y + z = x, z \ge 0} (f(y) + \lbert z - a \rvert)$。計算量は $O(\log N)$
+- `min_plus_convolution_abs(a)`: $f(x)$ <- $h(x) = \min_{y + z = x, z \ge 0} (f(y) + \lvert z - a \rvert)$。計算量は $O(\log N)$
 
 ### スライド操作
 このデータの持ち方は、移動距離の大きいスライド操作に強い。
 
-- `clear_left()`: $f(x)$ <- $g(x) = \min_{y \ge x} f(y)$。計算量は $O(1)$
-- `clear_right()`: $f(x)$ <- $g(x) = \min_{y \le x} f(y)$。計算量は $O(1)$
-- `slide(a)`: $f(x)$ <- $g(x) = f(x - a)$。計算量は $O(1)$
-- `slice(a, b)`: $f(x)$ <- $g(x) = \min_{a \le y \le b} f(x - y)$ = $\min_{x-b \le y \le x-a} f(y)$。計算量は $O(1)$
+- `clear_left()`: $f(x)$ ← $\min_{y \ge x} f(y)$。計算量は $O(1)$
+- `clear_right()`: $f(x)$ ← $\min_{y \le x} f(y)$。計算量は $O(1)$
+- `slide(a)`: $f(x)$ ← $f(x - a)$。計算量は $O(1)$
+- `slice(a, b)`: $f(x)$ ← $\min_{a \le y \le b} f(x - y)$ = $\min_{x-b \le y \le x-a} f(y)$。計算量は $O(1)$
   - $a \le b$ であることが必要
 
 

@@ -36,7 +36,7 @@
 - (★★★☆)：中堅典型、NoviSteps グレード基準で 2D, 3D 相当
 - (★★★★)：高度典型、NoviSteps グレード基準で 4D 以上相当
 
-→ [NoviSteps グレード基準](https://docs.google.com/spreadsheets/d/1s16tFRvwbzUkp0EccO3f0R69ABQbMi4Hh1T_dr3ndjg)
+→ [NoviSteps グレード基準表](https://docs.google.com/spreadsheets/d/1s16tFRvwbzUkp0EccO3f0R69ABQbMi4Hh1T_dr3ndjg)
 
 
 

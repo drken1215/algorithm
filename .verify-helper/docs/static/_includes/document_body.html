@@ -1,16 +1,19 @@
-
 {% comment %}
 Manual verification files:
   tests/*.cpp, excluding *.test.cpp
+The root test.cpp is an editing workspace and is not shown in Required by.
 {% endcomment %}
 
 {% assign manual_count = 0 %}
 {% assign required_count = 0 %}
 
 {% for item in page.data._extendedRequiredBy %}
+  {% if item.path == "test.cpp" %}
+    {% continue %}
+  {% endif %}
+
   {% assign prefix = item.path | slice: 0, 6 %}
   {% assign ext = item.path | slice: -4, 4 %}
-
   {% assign is_manual = false %}
 
   {% unless item.path contains ".test.cpp" %}
@@ -26,10 +29,7 @@ Manual verification files:
   {% endif %}
 {% endfor %}
 
-
-
 {% assign depends_count = 0 %}
-
 {% for item in page.data._extendedDependsOn %}
   {% unless item.path == "bits/stdc++.h" %}
     {% assign depends_count = depends_count | plus: 1 %}
@@ -54,15 +54,16 @@ Manual verification files:
   </ul>
 {% endif %}
 
-
-
 {% if required_count > 0 %}
   <h2>Required by</h2>
   <ul>
     {% for item in page.data._extendedRequiredBy %}
+      {% if item.path == "test.cpp" %}
+        {% continue %}
+      {% endif %}
+
       {% assign prefix = item.path | slice: 0, 6 %}
       {% assign ext = item.path | slice: -4, 4 %}
-
       {% assign is_manual = false %}
 
       {% unless item.path contains ".test.cpp" %}
@@ -85,16 +86,12 @@ Manual verification files:
   </ul>
 {% endif %}
 
-
 {% if page.data.verifiedWith.size != 0 or manual_count > 0 %}
   <h2>Verified with</h2>
   <ul>
-
     {% comment %}
-    Automatic verification:
-      Display the original file path.
+    Automatic verification: display titles.
     {% endcomment %}
-
     {% for item in page.data._extendedVerifiedWith %}
       <li>
         <span style="display: inline-block; width: 2em; text-align: center;">
@@ -104,14 +101,11 @@ Manual verification files:
     {% endfor %}
 
     {% comment %}
-    Manual verification:
-      Display the original file path with (manual).
+    Manual verification: display titles.
     {% endcomment %}
-
     {% for item in page.data._extendedRequiredBy %}
       {% assign prefix = item.path | slice: 0, 6 %}
       {% assign ext = item.path | slice: -4, 4 %}
-
       {% assign is_manual = false %}
 
       {% unless item.path contains ".test.cpp" %}
@@ -128,17 +122,14 @@ Manual verification files:
         </li>
       {% endif %}
     {% endfor %}
-
   </ul>
 {% endif %}
-
 
 <h2>Code</h2>
 
 <script defer type="text/javascript"
   src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js">
 </script>
-
 <script defer
   src="https://cdn.jsdelivr.net/npm/jquery-balloon-js@1.1.2/jquery.balloon.min.js"
   integrity="sha256-ZEYs9VrgAeNuPvs15E39OsyOJaIkXEEt10fzxJ20+2I="
@@ -151,12 +142,10 @@ Manual verification files:
 
 <link rel="stylesheet"
   href="{{ "/assets/css/copy-button.css" | absolute_url }}">
-
 <span><a id="unbundled"></a></span>
 {% include highlight.html
    extension=page.data._pathExtension
    content=page.data.code %}
-
 <span><a id="bundled"></a></span>
 {% include highlight.html
    extension=page.data._pathExtension
