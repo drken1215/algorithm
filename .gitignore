@@ -2,7 +2,6 @@
 
 # program files
 pro
-submit.cpp
 submit.cpp.tmp
 
 # oj-helper generated files

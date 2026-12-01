@@ -18,8 +18,8 @@
 |**[FLOW](#flow)**|フローに関するアルゴリズム|Dinic 法など|
 |**[GEOMETRY](#ge)**|計算幾何アルゴリズム|円の交点など|
 |**[GRAPH](#gt)**|グラフに関するアルゴリズム|強連結成分分解など|
-|**[MATH : LINEAR ALGEBRA](#mla)**|線形代数のアルゴリズム|行列計算など|
 |**[MATH : COMBINATORICS](#mc)**|組合せ論的アルゴリズム|modint、Nim など|
+|**[MATH : LINEAR ALGEBRA](#mla)**|線形代数のアルゴリズム|行列計算など|
 |**[MATH : NUMBER THEORY](#mmt)**|整数論的アルゴリズム|素因数分解など|
 |**[OPTIMIZATION : SEARCH](#search)**|探索ベースの最適化アルゴリズム|二分探索など|
 |**[OPTIMIZATION : CONVEXITY](#convex)**|離散凸性に関するアルゴリズム|slope trick など|
@@ -412,56 +412,6 @@ Union-Find など、基礎的なデータ構造の実装です。
 
 
 
-　
-
-<a name="mla"></a>
-# 線形代数 (MATH : LINEAR ALGEBRA)
-行列計算など、線形代数に関するアルゴリズムです
-
-## 体上の行列
-
-- (★★★☆) [実数体上の行列 (加法・減法・乗法, 行列累乗, 行列式 (in O(N^3)), 逆行列 (in O(N^3)))](https://drken1215.github.io/algorithm/Math/LinearAlgebra/Matrix/double_matrix.hpp.html)
-- (★★★☆) [Fp 体上の行列 (加法・減法・乗法, 行列累乗, 行列式 (in O(N^3)), 逆行列 (in O(N^3)))](https://github.com/drken1215/algorithm/blob/master/Math/matrix_modp.cpp)
-- (★★★☆) [一般の可換体上の行列 (加法・減法・乗法, 行列累乗, 行列式 (in O(N^3)), 逆行列 (in O(N^3)))](https://github.com/drken1215/algorithm/blob/master/Math/matrix_field.cpp)
-
-## 環上の行列
-
-- (★★★☆) [半環上の行列 (加法・乗法, 行列累乗)](https://github.com/drken1215/algorithm/blob/master/Math/matrix_semiring.cpp)
-- (★★★★) [Euclid 環上の行列 (加法・減法・乗法, 行列累乗, 行列式 (in O(N^3 log M)))](https://github.com/drken1215/algorithm/blob/master/Math/matrix_euclid_ring.cpp)
-- (★★★★) [Fp 係数の多項式行列 (加法・減法・乗法, 行列累乗, 行列式 (in O(N^3 D)))](https://github.com/drken1215/algorithm/blob/master/Math/matrix_polynomial.cpp)
-- (★★★★) [一般の可換環上の行列 (加法・減法・乗法, 行列累乗, 行列式 (in O(N^4)))](https://github.com/drken1215/algorithm/blob/master/Math/matrix_ring.cpp)
-
-## 行列式
-
-- (★★★★) [任意 mod 行列式 (by Euclid 環上の行列式計算 in O(N^3 log M)))](https://github.com/drken1215/algorithm/blob/master/Math/matrix_determinant_in_general_mod.cpp)
-- (★★★★) [Fp 体上の行列の特性多項式 (in O(N^3))](https://github.com/drken1215/algorithm/blob/master/Math/characteristic_polynomial.cpp)
-- (★★★★) [Fp 体上の行列の行列式 det(M0 + M1x) (in O(N^3))](https://github.com/drken1215/algorithm/blob/master/Math/determinant_matrix_linear_expression.cpp)
-
-## F2 体上の線形代数
-
-- (★★★☆) [F2 体上の行列 (with bitset 高速化)](https://github.com/drken1215/algorithm/blob/master/Math/matrix_binary.cpp)
-- (★★★☆) [XOR 基底 (俗称：noshi 基底)](https://github.com/drken1215/algorithm/blob/master/Math/xor_basis.cpp)
-- (★★★☆) F2 ベクトル空間の交差
-
-## その他の行列アルゴリズム
-
-- (★★★★) Strassen 法
-- (★★★★) 余因子行列
-- (★★★★) 多項式行列の prefix product M(0)M(1)...M(K-1)
-- (★★★★) ハフニアン (完全マッチングの個数に帰着)
-- (★★★★) パフィアン
-
-## さまざまな行列
-
-- (★★★★) Black Box Linear Algebra (行列式計算 in O(N^2 + N T(N)))
-- (★★★★) 巡回行列 (行列式計算 in O(N^2))
-- (★★★★) 上三角 Toeplitz 行列 (行列式計算 in O(N^2))
-- (★★★★) K 重対角行列 (行列式計算 in O(NK^2))
-- (★★★★) 二項係数行列の作用
-- (★★★★) スターリング数行列の作用
-
-
-
 
 　
 <a name="mc"></a>
@@ -470,23 +420,23 @@ Union-Find など、基礎的なデータ構造の実装です。
 
 ## Modint
 
-- (★☆☆☆) [Modint](https://drken1215.github.io/algorithm/Math/Combinatorics/modint.hpp.html)
-- (★★☆☆) [実行時に法が決まる Modint](https://drken1215.github.io/algorithm/Math/Combinatorics/dynamic_modint.hpp.html)
-- (★★★☆) [モンゴメリ乗算を用いた Modint (mod は 2^62 未満の奇数)](https://drken1215.github.io/algorithm/Math/Combinatorics/mongomery_modint.hpp.html)
+- (★☆☆☆) [Modint](https://drken1215.github.io/algorithm/Math/Modint/modint.hpp.html)
+- (★★☆☆) [実行時に法が決まる Modint](https://drken1215.github.io/algorithm/Math/Modint/dynamic_modint.hpp.html)
+- (★★★☆) [モンゴメリ乗算を用いた Modint (mod は 2^62 未満の奇数)](https://drken1215.github.io/algorithm/Math/Modint/mongomery_modint.hpp.html)
 
 ## 二項係数
 
-- (★☆☆☆) [二項係数 (オーソドックス, n<=10^7, r<=10^7, p<=10^9)](https://drken1215.github.io/algorithm/Math/Combinatorics/bicoef.hpp.html)
-- (★☆☆☆) [二項係数 (愚直計算, n<=10^9, r<=10^7, p<=10^9)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Math/mod_binomial_coefficient_naive.cpp)
-- (★☆☆☆) [二項係数 (漸化式計算, n<=5000, r<=5000, p<=10^9)](https://github.com/drken1215/algorithm/blob/master/Math/mod_binomial_coefficient_dp.cpp)
-- (★★★☆) [二項係数 (任意 mod, n<=10^7, r<=10^7, m<=10^9)](https://github.com/drken1215/algorithm/blob/master/Math/mod_binomial_coefficient_any_mod.cpp)
+- (★☆☆☆) [二項係数 (オーソドックス, n<=10^7, r<=10^7, p<=10^9)](https://drken1215.github.io/algorithm/Math/CombinatorialNumbers/bicoef.hpp.html)
+- (★☆☆☆) [二項係数 (愚直計算, n<=10^9, r<=10^7, p<=10^9)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Math/CombinatorialNumbers/mod_binomial_coefficient_naive.cpp)
+- (★☆☆☆) [二項係数 (漸化式計算, n<=5000, r<=5000, p<=10^9)](https://github.com/drken1215/algorithm/blob/master/Math/CombinatorialNumbers/mod_binomial_coefficient_dp.cpp)
+- (★★★☆) [二項係数 (任意 mod, n<=10^7, r<=10^7, m<=10^9)](https://github.com/drken1215/algorithm/blob/master/Math/CombinatorialNumbers/mod_binomial_coefficient_any_mod.cpp)
 
 ## 写像12相
 
-- (★★☆☆) [重複組合せ](https://github.com/drken1215/algorithm/blob/master/Math/combination_with_repetition.cpp)
-- (★★★☆) [カタラン数](https://github.com/drken1215/algorithm/blob/master/Math/catalan_number.cpp)
-- (★★★☆) [分割数 P(N, K) (in O(NK))](https://github.com/drken1215/algorithm/blob/master/Math/partition_number_pnk.cpp)
-- (★★★★) [分割数 P(N) (in O(N√N))](https://github.com/drken1215/algorithm/blob/master/Math/partition_number_pn.cpp)
+- (★★☆☆) [重複組合せ](https://github.com/drken1215/algorithm/blob/master/Math/CombinatorialNumbers/combination_with_repetition.cpp)
+- (★★★☆) [カタラン数](https://github.com/drken1215/algorithm/blob/master/Math/CombinatorialNumbers/catalan_number.cpp)
+- (★★★☆) [分割数 P(N, K) (in O(NK))](https://github.com/drken1215/algorithm/blob/master/Math/CombinatorialNumbers/partition_number_pnk.cpp)
+- (★★★★) [分割数 P(N) (in O(N√N))](https://github.com/drken1215/algorithm/blob/master/Math/CombinatorialNumbers/partition_number_pn.cpp)
 - (★★★☆) 第一種スターリング数
 - (★★★☆) 第二種スターリング数
 - (★★★☆) ベル数
@@ -520,6 +470,56 @@ Union-Find など、基礎的なデータ構造の実装です。
 - (★★☆☆) [LIS and LDS](https://github.com/drken1215/algorithm/blob/master/Math/LIS_and_LDS.cpp)
 - (★★★★) プリューファーコード
 - (★★★★) 半環
+
+
+
+
+　
+<a name="mla"></a>
+# 線形代数 (MATH : LINEAR ALGEBRA)
+行列計算など、線形代数に関するアルゴリズムです
+
+## 体上の行列
+
+- (★★★☆) [実数体上の行列 (加法・減法・乗法, 行列累乗, 行列式 (in O(N^3)), 逆行列 (in O(N^3)))](https://drken1215.github.io/algorithm/Math/Matrix/double_matrix.hpp.html)
+- (★★★☆) [Fp 体上の行列 (加法・減法・乗法, 行列累乗, 行列式 (in O(N^3)), 逆行列 (in O(N^3)))](https://github.com/drken1215/algorithm/blob/master/Math/Matrix/matrix_modp.cpp)
+- (★★★☆) [一般の可換体上の行列 (加法・減法・乗法, 行列累乗, 行列式 (in O(N^3)), 逆行列 (in O(N^3)))](https://github.com/drken1215/algorithm/blob/master/Math/Matrix/matrix_field.cpp)
+
+## 環上の行列
+
+- (★★★☆) [半環上の行列 (加法・乗法, 行列累乗)](https://github.com/drken1215/algorithm/blob/master/Math/Matrix/matrix_semiring.cpp)
+- (★★★★) [Euclid 環上の行列 (加法・減法・乗法, 行列累乗, 行列式 (in O(N^3 log M)))](https://github.com/drken1215/algorithm/blob/master/Math/Matrix/matrix_euclid_ring.cpp)
+- (★★★★) [Fp 係数の多項式行列 (加法・減法・乗法, 行列累乗, 行列式 (in O(N^3 D)))](https://github.com/drken1215/algorithm/blob/master/Math/Matrix/matrix_polynomial.cpp)
+- (★★★★) [一般の可換環上の行列 (加法・減法・乗法, 行列累乗, 行列式 (in O(N^4)))](https://github.com/drken1215/algorithm/blob/master/Math/Matrix/matrix_ring.cpp)
+
+## 行列式
+
+- (★★★★) [任意 mod 行列式 (by Euclid 環上の行列式計算 in O(N^3 log M)))](https://github.com/drken1215/algorithm/blob/master/Math/matrix_determinant_in_general_mod.cpp)
+- (★★★★) [Fp 体上の行列の特性多項式 (in O(N^3))](https://github.com/drken1215/algorithm/blob/master/Math/characteristic_polynomial.cpp)
+- (★★★★) [Fp 体上の行列の行列式 det(M0 + M1x) (in O(N^3))](https://github.com/drken1215/algorithm/blob/master/Math/determinant_matrix_linear_expression.cpp)
+
+## F2 体上の線形代数
+
+- (★★★☆) [F2 体上の行列 (with bitset 高速化)](https://github.com/drken1215/algorithm/blob/master/Math/matrix_binary.cpp)
+- (★★★☆) [XOR 基底 (俗称：noshi 基底)](https://github.com/drken1215/algorithm/blob/master/Math/xor_basis.cpp)
+- (★★★☆) F2 ベクトル空間の交差
+
+## その他の行列アルゴリズム
+
+- (★★★★) Strassen 法
+- (★★★★) 余因子行列
+- (★★★★) 多項式行列の prefix product M(0)M(1)...M(K-1)
+- (★★★★) ハフニアン (完全マッチングの個数に帰着)
+- (★★★★) パフィアン
+
+## さまざまな行列
+
+- (★★★★) Black Box Linear Algebra (行列式計算 in O(N^2 + N T(N)))
+- (★★★★) 巡回行列 (行列式計算 in O(N^2))
+- (★★★★) 上三角 Toeplitz 行列 (行列式計算 in O(N^2))
+- (★★★★) K 重対角行列 (行列式計算 in O(NK^2))
+- (★★★★) 二項係数行列の作用
+- (★★★★) スターリング数行列の作用
 
 
 
@@ -581,14 +581,14 @@ Union-Find など、基礎的なデータ構造の実装です。
 
 ## 多倍長整数
 
-- (★★★☆) [多倍長整数 (ナイーブ)](https://github.com/drken1215/algorithm/blob/master/Math/big_integer.cpp)
+- (★★★☆) [多倍長整数 (ナイーブ)](https://github.com/drken1215/algorithm/blob/master/Math/NumberTheoreticNumbers/big_integer.cpp)
 - (★★★★) 多倍長整数 (高速)
 - (★★★★) 多倍長整数の分数
 - (★★★★) 多倍長整数の最大公約数
 
 ## 有理数
 
-- (★★★☆) [有理数](https://github.com/drken1215/algorithm/blob/master/Math/rational_number.cpp)
+- (★★★☆) [有理数](https://github.com/drken1215/algorithm/blob/master/Math/NumberTheoreticNumbers/rational_number.cpp)
 - (★★★☆) [Stern-Brocot 木](https://github.com/drken1215/algorithm/blob/master/Math/stern_brocot_tree.cpp)
 - (★★★★) Enumerate Convex
 - (★★★★) Enumerate Quotients
@@ -597,7 +597,7 @@ Union-Find など、基礎的なデータ構造の実装です。
 
 - (★☆☆☆) [平衡三進法展開](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Math/power_of_three.cpp)
 - (★★★☆) [floor sum](https://github.com/drken1215/algorithm/blob/master/Math/floor_sum.cpp)
-- (★★★★) [ガウス整数](https://github.com/drken1215/algorithm/blob/master/Math/gauss_integer.cpp)
+- (★★★★) [ガウス整数](https://github.com/drken1215/algorithm/blob/master/Math/NumberTheoreticNumbers/gauss_integer.cpp)
 
 
 
@@ -609,24 +609,24 @@ Union-Find など、基礎的なデータ構造の実装です。
 
 ## さまざまな全探索法
 
-- (★★☆☆) [next_combination (nCk 通りの全探索)](https://drken1215.github.io/algorithm/Optimization/Search/Search/next_combination.hpp.html)
-- (★★☆☆) [下位集合の列挙 (3^N 通りの全探索)](https://drken1215.github.io/algorithm/Optimization/Search/Search/prev_subset.hpp.html)
+- (★★☆☆) [next_combination (nCk 通りの全探索)](https://drken1215.github.io/algorithm/Optimization/Search/next_combination.hpp.html)
+- (★★☆☆) [下位集合の列挙 (3^N 通りの全探索)](https://drken1215.github.io/algorithm/Optimization/Search/prev_subset.hpp.html)
 - (★★☆☆) 上位集合の列挙
 
 ## さまざまな動的計画法
 
 - (★☆☆☆) [ナップサック問題](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Optimization/knapsack_dp_example.cpp)
-- (★☆☆☆) [LIS](https://drken1215.github.io/algorithm/Optimization/Search/DP/lis.hpp.html)
-- (★☆☆☆) [LCS](https://drken1215.github.io/algorithm/Optimization/Search/DP/lcs.hpp.html)
-- (★☆☆☆) [編集距離](https://drken1215.github.io/algorithm/Optimization/Search/DP/edit_distance.hpp.html)
+- (★☆☆☆) [LIS](https://drken1215.github.io/algorithm/Optimization/DP/lis.hpp.html)
+- (★☆☆☆) [LCS](https://drken1215.github.io/algorithm/Optimization/DP/lcs.hpp.html)
+- (★☆☆☆) [編集距離](https://drken1215.github.io/algorithm/Optimization/DP/edit_distance.hpp.html)
 - (★★☆☆) [グリッドに含まれる最大正方形](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Optimization/largest_square_in_grid.cpp)
-- (★★★☆) [ヒストグラム長方形面積最大化](https://drken1215.github.io/algorithm/Optimization/Search/DP/histogram.hpp.html)
+- (★★★☆) [ヒストグラム長方形面積最大化](https://drken1215.github.io/algorithm/Optimization/DP/histogram.hpp.html)
 - (★★★★) 最適二分探索木 (Hu-Tucker 法, in O(N log N))
 
 ## さまざまな最適化技法
 
-- (★☆☆☆) [二分探索](https://drken1215.github.io/algorithm/Optimization/Search/Search/binary_search.hpp.html)
-- (★★★★) [単体法 (二段階単体法)](https://drken1215.github.io/algorithm/Optimization/Search/Programming/simplex_method.hpp.html)
+- (★☆☆☆) [二分探索](https://drken1215.github.io/algorithm/Optimization/Search/binary_search.hpp.html)
+- (★★★★) [単体法 (二段階単体法)](https://drken1215.github.io/algorithm/Optimization/Programming/simplex_method.hpp.html)
 - (★★★★) min: Σ_{i}Σ_{j} f[i](x[i][j]) s.t. Σ_{i}Σ_{j} x[i][j] = C
 - (★★★★) 分枝限定法
 
@@ -657,30 +657,30 @@ Union-Find など、基礎的なデータ構造の実装です。
 # 離散凸性 (OPTIMIZATION : CONVEXITY)
 離散凸性に関するアルゴリズムです。
 
-- (★★★★) [Convex Hull Trick 全部乗せ](https://drken1215.github.io/algorithm/Optimization/Convexity/ConvexHullTrick/convex_hull_trick_all.hpp.html)
-- (★★★★) [Monge 全部乗せ](https://drken1215.github.io/algorithm/Optimization/Convexity/Monge/monge_all.hpp.html)
+- (★★★★) [Convex Hull Trick 全部乗せ](https://drken1215.github.io/algorithm/Optimization/ConvexHullTrick/convex_hull_trick_all.hpp.html)
+- (★★★★) [Monge 全部乗せ](https://drken1215.github.io/algorithm/Optimization/Monge/monge_all.hpp.html)
 - (★★★★) マトロイド 全部乗せ
 
 ## 凸性を活かした最適化技法
 
-- (★★★★) [Alien Trick --- min: f(x) s.t. g(x) = K (by ラグランジュ緩和)](https://drken1215.github.io/algorithm/Optimization/Search/Programming/alien_trick.hpp.html)
+- (★★★★) [Alien Trick --- min: f(x) s.t. g(x) = K (by ラグランジュ緩和)](https://drken1215.github.io/algorithm/Optimization/Programming/alien_trick.hpp.html)
 
 ## 区分線形凸関数の活用 1： Slope Trick
 
-- (★★★☆) [Slope Trick (傾きの変化点を管理 by priority queue)](https://drken1215.github.io/algorithm/Optimization/Convexity/PiecewiseLinearConvexity/slope_trick.hpp.html)
-- (★★★★) [Dual Slope Trick (各区間の傾きを管理 by priority queue)](https://drken1215.github.io/algorithm/Optimization/Convexity/PiecewiseLinearConvexity/dual_slope_trick.hpp.html)
-- (★★★★) [Super Slope Trick (by Splay 木)](https://drken1215.github.io/algorithm/Optimization/Convexity/PiecewiseLinearConvexity/super_slope_trick.hpp.html)
+- (★★★☆) [Slope Trick (傾きの変化点を管理 by priority queue)](https://drken1215.github.io/algorithm/Optimization/PiecewiseLinearConvexity/slope_trick.hpp.html)
+- (★★★★) [Dual Slope Trick (各区間の傾きを管理 by priority queue)](https://drken1215.github.io/algorithm/Optimization/PiecewiseLinearConvexity/dual_slope_trick.hpp.html)
+- (★★★★) [Super Slope Trick (by Splay 木)](https://drken1215.github.io/algorithm/Optimization/PiecewiseLinearConvexity/super_slope_trick.hpp.html)
 
 ## 区分線形凸関数の活用 2： Min Plus Convolution
 
-- (★★★☆) [Min Plus Convolution (凸と凸)](https://drken1215.github.io/algorithm/Optimization/Convexity/PiecewiseLinearConvexity/min_plus_convolution_convex_convex.hpp.html)
+- (★★★☆) [Min Plus Convolution (凸と凸)](https://drken1215.github.io/algorithm/Optimization/PiecewiseLinearConvexity/min_plus_convolution_convex_convex.hpp.html)
 - (★★★★) Min Plus Convolution (凸と任意)
 - (★★★★) Min Plus Convolution (凹と任意)
 - (★★★★) Axiotis-Tzamos Knapsack
 
 ## 区分線形凸関数の活用 3： Convex Hull Trick
 
-- (★★★☆) [Convex Hull Trick (直線：傾き単調, by Deque, in O(log N)) (クエリも単調なら O(1))](https://drken1215.github.io/algorithm/Optimization/Convexity/ConvexHullTrick/monotone_convex_hull_trick.hpp.html)
+- (★★★☆) [Convex Hull Trick (直線：傾き単調, by Deque, in O(log N)) (クエリも単調なら O(1))](https://drken1215.github.io/algorithm/Optimization/ConvexHullTrick/monotone_convex_hull_trick.hpp.html)
 - (★★★★) [Convex Hull Trick (直線：傾き単調でなくてよい, by Li Chao Tree, in O(log X))](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Optimization/convex_hull_trick_by_li_chao_tree.cpp)
 - (★★★★) Convex Hull Trick (直線：傾き単調でなくてよい, by Line Container, in O(log N))
 - (★★★★) 一般関数 Convex Hull Trick (関数挿入順：単調, by Deque, in O(log N))
@@ -690,32 +690,32 @@ Union-Find など、基礎的なデータ構造の実装です。
 
 - (★★★★) Extended Li Chao Tree (直線のみ対応, 区間挿入対応, 区間一次式加算対応)
 - (★★★★) Extended Li Chao Tree (直線のみ対応, 区間挿入対応, 区間最小値取得対応)
-- (★★★★) [General Li Chao Tree (一般関数対応, 区間挿入対応)](https://drken1215.github.io/algorithm/Optimization/Convexity/ConvexHullTrick/general_li_chao_tree.hpp.html)
+- (★★★★) [General Li Chao Tree (一般関数対応, 区間挿入対応)](https://drken1215.github.io/algorithm/Optimization/ConvexHullTrick/general_li_chao_tree.hpp.html)
 - (★★★★) Extended General Li Chao Tree (単調な一般関数対応, 区間挿入対応, 区間最小値取得対応)
 
 ## 行最小値問題・単一始点最短路問題
 
-- (★★★☆) [Monotone 行最小値問題 (Monotone Minima, in O(H + W log H))](https://drken1215.github.io/algorithm/Optimization/Convexity/Monge/monotone_minima.hpp.html)
-- (★★★☆) [Monotone 単一始点最短路問題 (D&D Monotone Minima, in O(N (log N)^2))](https://drken1215.github.io/algorithm/Optimization/Convexity/Monge/dd_monotone_minima.hpp.html)
-- (★★★☆) [TM 行最小値問題 (SMAWK 法, in O(H + W))](https://drken1215.github.io/algorithm/Optimization/Convexity/Monge/smawk.hpp.html)
-- (★★★☆) [TM 単一始点最短路問題 (D&D SMAWK 法, in O(N log N))](https://drken1215.github.io/algorithm/Optimization/Convexity/Monge/dd_smawk.hpp.html)
+- (★★★☆) [Monotone 行最小値問題 (Monotone Minima, in O(H + W log H))](https://drken1215.github.io/algorithm/Optimization/Monge/monotone_minima.hpp.html)
+- (★★★☆) [Monotone 単一始点最短路問題 (D&D Monotone Minima, in O(N (log N)^2))](https://drken1215.github.io/algorithm/Optimization/Monge/dd_monotone_minima.hpp.html)
+- (★★★☆) [TM 行最小値問題 (SMAWK 法, in O(H + W))](https://drken1215.github.io/algorithm/Optimization/Monge/smawk.hpp.html)
+- (★★★☆) [TM 単一始点最短路問題 (D&D SMAWK 法, in O(N log N))](https://drken1215.github.io/algorithm/Optimization/Monge/dd_smawk.hpp.html)
 - (★★★★) [辺コストのスライドアクセスへの対応 (Monotone Minima OK, SMAWK NG)](https://drken1215.github.io/algorithm/tests/Codeforces/Codeforces_Round_438_Div12_F_d_enum_sliding_monotone_minima.cpp)
 
 ## Monge 単一始点最短路問題
 
-- (★★★★) [Monge 単一始点最短路問題 (by Convex Hull Trick, in O(N log N))](https://drken1215.github.io/algorithm/Optimization/Convexity/Monge/monge_shortest_path_by_cht.hpp.html)
-- (★★★★) [Monge 単一始点最短路問題 (by noshi's 簡易 LARSCH 法, in O(N log N))](https://drken1215.github.io/algorithm/Optimization/Convexity/Monge/simple_larsch.hpp.html)
-- (★★★★) [Monge 単一始点最短路問題 (by LARSCH 法, in O(N))](https://drken1215.github.io/algorithm/Optimization/Convexity/Monge/larsch.hpp.html)
+- (★★★★) [Monge 単一始点最短路問題 (by Convex Hull Trick, in O(N log N))](https://drken1215.github.io/algorithm/Optimization/Monge/monge_shortest_path_by_cht.hpp.html)
+- (★★★★) [Monge 単一始点最短路問題 (by noshi's 簡易 LARSCH 法, in O(N log N))](https://drken1215.github.io/algorithm/Optimization/Monge/simple_larsch.hpp.html)
+- (★★★★) [Monge 単一始点最短路問題 (by LARSCH 法, in O(N))](https://drken1215.github.io/algorithm/Optimization/Monge/larsch.hpp.html)
 - (★★★★) [anti-Monge 単一始点最短路問題 (by Convex Hull Trick, in O(N log N))](https://drken1215.github.io/algorithm/tests/AtCoder/ABC_480_G_li_chao_tree_by_anti_monge_extension.cpp)
-- (★★★★) [anti-Monge 単一始点最短路問題 (by D&D SMAWK 法, in O(N log N))](https://drken1215.github.io/algorithm/Optimization/Convexity/Monge/anti_monge_dd_smawk.hpp.html)
+- (★★★★) [anti-Monge 単一始点最短路問題 (by D&D SMAWK 法, in O(N log N))](https://drken1215.github.io/algorithm/Optimization/Monge/anti_monge_dd_smawk.hpp.html)
 
 ## その他 Monge 性, L 凸性
 
-- (★☆☆☆) [Monge 性の判定 (in O(HW))](https://drken1215.github.io/algorithm/Optimization/Convexity/Monge/monge_checker.hpp.html)
-- (★★★☆) [Monge 行列の min-plus 合成 (in O(N^2))](https://drken1215.github.io/algorithm/Optimization/Convexity/Monge/monge_min_plus_composition.hpp.html)
-- (★★★☆) [Monge 性 & 単調性を満たす区間 DP の Knuth-Yao Speedup (in O(N^2))](https://drken1215.github.io/algorithm/Optimization/Convexity/Monge/knuth_yao.hpp.html)
-- (★★★☆) [Monge 単一始点 d-辺最短路の d = 1, 2, ..., D における列挙 (by Monotone Minima, SMAWK 法)](https://drken1215.github.io/algorithm/Optimization/Convexity/Monge/monge_enum_d_shortest_paths.hpp.html)
-- (★★★★) [Monge 単一始点 d-辺最短路問題 (by Alien DP)](https://drken1215.github.io/algorithm/Optimization/Convexity/Monge/alien_dp.hpp.html)
+- (★☆☆☆) [Monge 性の判定 (in O(HW))](https://drken1215.github.io/algorithm/Optimization/Monge/monge_checker.hpp.html)
+- (★★★☆) [Monge 行列の min-plus 合成 (in O(N^2))](https://drken1215.github.io/algorithm/Optimization/Monge/monge_min_plus_composition.hpp.html)
+- (★★★☆) [Monge 性 & 単調性を満たす区間 DP の Knuth-Yao Speedup (in O(N^2))](https://drken1215.github.io/algorithm/Optimization/Monge/knuth_yao.hpp.html)
+- (★★★☆) [Monge 単一始点 d-辺最短路の d = 1, 2, ..., D における列挙 (by Monotone Minima, SMAWK 法)](https://drken1215.github.io/algorithm/Optimization/Monge/monge_enum_d_shortest_paths.hpp.html)
+- (★★★★) [Monge 単一始点 d-辺最短路問題 (by Alien DP)](https://drken1215.github.io/algorithm/Optimization/Monge/alien_dp.hpp.html)
 
 ## さまざまなマトロイド
 
@@ -1007,7 +1007,7 @@ YUKICODER_TOKEN もこれとは別に設定します
 
 ## 使い方
 
-- `make`: test.cpp に書かれたコードを実行します
+- `make`: test.cpp ファイルに書かれたコードを実行します
   - このとき生成される submit.cpp ファイルを各種オンラインジャッジに提出します
 - `make verify`: 本レポジトリの tests/ 以下に書かれたすべての .test.cpp ファイルのテストを実行します
   - 未変更の検証済みファイルはスキップします

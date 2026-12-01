@@ -8,7 +8,7 @@ LIBRARY := $(CURDIR)
 PYTHON ?= python3
 
 CASE ?=
-FILE ?= test
+FILE ?= sample
 PRO ?= pro
 DATA = $(CASE).in
 
