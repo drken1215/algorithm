@@ -427,7 +427,7 @@ Union-Find など、基礎的なデータ構造の実装です。
 ## 二項係数
 
 - (★☆☆☆) [二項係数 (オーソドックス, n<=10^7, r<=10^7, p<=10^9)](https://drken1215.github.io/algorithm/Math/CombinatorialNumbers/bicoef.hpp.html)
-- (★☆☆☆) [二項係数 (愚直計算, n<=10^9, r<=10^7, p<=10^9)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Math/CombinatorialNumbers/mod_binomial_coefficient_naive.cpp)
+- (★☆☆☆) [二項係数 (愚直計算, n<=10^9, r<=10^7, p<=10^9)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Math/mod_binomial_coefficient_naive.cpp)
 - (★☆☆☆) [二項係数 (漸化式計算, n<=5000, r<=5000, p<=10^9)](https://github.com/drken1215/algorithm/blob/master/Math/CombinatorialNumbers/mod_binomial_coefficient_dp.cpp)
 - (★★★☆) [二項係数 (任意 mod, n<=10^7, r<=10^7, m<=10^9)](https://github.com/drken1215/algorithm/blob/master/Math/CombinatorialNumbers/mod_binomial_coefficient_any_mod.cpp)
 
@@ -500,7 +500,7 @@ Union-Find など、基礎的なデータ構造の実装です。
 
 ## F2 体上の線形代数
 
-- (★★★☆) [F2 体上の行列 (with bitset 高速化)](https://github.com/drken1215/algorithm/blob/master/Math/matrix_binary.cpp)
+- (★★★☆) [F2 体上の行列 (with bitset 高速化)](https://github.com/drken1215/algorithm/blob/master/Math/Matrix/matrix_binary.cpp)
 - (★★★☆) [XOR 基底 (俗称：noshi 基底)](https://github.com/drken1215/algorithm/blob/master/Math/xor_basis.cpp)
 - (★★★☆) F2 ベクトル空間の交差
 
@@ -632,7 +632,7 @@ Union-Find など、基礎的なデータ構造の実装です。
 
 ## SAT
 
-- (★★★☆) [2-SAT](https://github.com/drken1215/algorithm/blob/master/Optimization/two_sat.cpp)
+- (★★★☆) [2-SAT](https://github.com/drken1215/algorithm/blob/master/Optimization/Programming/two_sat.cpp)
 - (★★★★) SAT Solver
 
 ## ヒューリスティック探索
