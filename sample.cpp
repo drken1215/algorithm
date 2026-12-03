@@ -3,17 +3,26 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-#include "modint.hpp"
+#include "bicoef.hpp"
 
 int main() {
     using mint = Fp<>;
     int N, P;
     cin >> N >> P;
-    vector<mint> dp(N + 1, 0);
-    for (int i = 1; i <= N; i++) {
-        mint p = mint(P) / 100, q = mint(1) - p;
-        dp[i] += (dp[i-1] + 1) * q;
-        dp[i] += (dp[max(i-2, 0)] + 1) * p;
+    BiCoef<mint> bc(N + 1);
+    mint res = 0, p = mint(P) / 100, q = mint(1) - p;
+    for (int k = 0; k <= N; ++k) {
+        // CASE 1
+        if (N-k*2 >= 0) {
+            mint prob = bc.com(N-k, k) * p.pow(k) * q.pow(N-k*2);
+            res += prob * (N-k);
+        }
+
+        // CAE 2
+        if (N-k*2-1 >= 0) {
+            mint prob = bc.com(N-k-1, k) * p.pow(k+1) * q.pow(N-k*2-1);
+            res += prob * (N-k);
+        }
     }
-    cout << dp[N] << endl;
+    cout << res << endl;
 }

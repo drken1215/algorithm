@@ -4,6 +4,10 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+#line 3 "https://drken1215.github.io/algorithm/Math/CombinatorialNumbers/bicoef.hpp.html"
+#include <cassert>
+using namespace std;
+
 #line 3 "https://drken1215.github.io/algorithm/Math/Modint/modint.hpp.html"
 #include <cassert>
 using namespace std;
@@ -136,17 +140,61 @@ template<int MOD = 998244353, bool PRIME = true> struct Fp {
         return r.inv();
     }
 };
+#line 7 "https://drken1215.github.io/algorithm/Math/CombinatorialNumbers/bicoef.hpp.html"
+
+// Binomial coefficient
+template<class mint> struct BiCoef {
+    vector<mint> fact_, inv_, finv_;
+    constexpr BiCoef() {}
+    constexpr BiCoef(int n) : fact_(n, 1), inv_(n, 1), finv_(n, 1) {
+        init(n);
+    }
+    constexpr void init(int n) {
+        fact_.assign(n, 1), inv_.assign(n, 1), finv_.assign(n, 1);
+        int MOD = fact_[0].get_mod();
+        for(int i = 2; i < n; i++){
+            fact_[i] = fact_[i-1] * i;
+            inv_[i] = -inv_[MOD%i] * (MOD/i);
+            finv_[i] = finv_[i-1] * inv_[i];
+        }
+    }
+    constexpr mint com(int n, int k) const {
+        if (n < k || n < 0 || k < 0) return 0;
+        return fact_[n] * finv_[k] * finv_[n-k];
+    }
+    constexpr mint fact(int n) const {
+        if (n < 0) return 0;
+        return fact_[n];
+    }
+    constexpr mint inv(int n) const {
+        if (n < 0) return 0;
+        return inv_[n];
+    }
+    constexpr mint finv(int n) const {
+        if (n < 0) return 0;
+        return finv_[n];
+    }
+};
 #line 7 "sample.cpp"
 
 int main() {
     using mint = Fp<>;
     int N, P;
     cin >> N >> P;
-    vector<mint> dp(N + 1, 0);
-    for (int i = 1; i <= N; i++) {
-        mint p = mint(P) / 100, q = mint(1) - p;
-        dp[i] += (dp[i-1] + 1) * q;
-        dp[i] += (dp[max(i-2, 0)] + 1) * p;
+    BiCoef<mint> bc(N + 1);
+    mint res = 0, p = mint(P) / 100, q = mint(1) - p;
+    for (int k = 0; k <= N; ++k) {
+        // CASE 1
+        if (N-k*2 >= 0) {
+            mint prob = bc.com(N-k, k) * p.pow(k) * q.pow(N-k*2);
+            res += prob * (N-k);
+        }
+
+        // CAE 2
+        if (N-k*2-1 >= 0) {
+            mint prob = bc.com(N-k-1, k) * p.pow(k+1) * q.pow(N-k*2-1);
+            res += prob * (N-k);
+        }
     }
-    cout << dp[N] << endl;
+    cout << res << endl;
 }

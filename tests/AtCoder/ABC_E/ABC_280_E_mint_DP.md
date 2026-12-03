@@ -16,4 +16,5 @@ documentation_of: ./ABC_280_E_mint_DP.cpp
 - $1 \le N \le 2 \times 10^{5}$
 
 ## 解法メモ
-https://drken1215.hatenablog.com/entry/2022/12/07/113800
+
+- [解説記事へ](https://drken1215.hatenablog.com/entry/2022/12/07/113800)
