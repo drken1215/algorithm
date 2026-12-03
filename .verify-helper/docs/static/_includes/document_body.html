@@ -8,7 +8,7 @@ The root test.cpp is an editing workspace and is not shown in Required by.
 {% assign required_count = 0 %}
 
 {% for item in page.data._extendedRequiredBy %}
-  {% if item.path == "test.cpp" %}
+  {% if item.path == "sample.cpp" %}
     {% continue %}
   {% endif %}
 
@@ -58,7 +58,7 @@ The root test.cpp is an editing workspace and is not shown in Required by.
   <h2>Required by</h2>
   <ul>
     {% for item in page.data._extendedRequiredBy %}
-      {% if item.path == "test.cpp" %}
+      {% if item.path == "sample.cpp" %}
         {% continue %}
       {% endif %}
 

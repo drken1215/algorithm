@@ -2,7 +2,7 @@
 
 # program files
 pro
-submit.cpp.tmp
+*.tmp
 
 # oj-helper generated files
 .verify-helper/markdown/

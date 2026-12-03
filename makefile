@@ -9,6 +9,7 @@ PYTHON ?= python3
 
 CASE ?=
 FILE ?= sample
+BUNDLED = $(FILE)_bundled
 PRO ?= pro
 DATA = $(CASE).in
 
@@ -32,10 +33,10 @@ VERIFY_JOBS ?= 2
 test:
 	@set -e; \
 	flags="$$($(PYTHON) $(LIBRARY)/.verify-helper/tools/setup_includes.py --bundle-flags)"; \
-	CXX="$(BUNDLE_CXX)" $(OJ_BUNDLE) $$flags "$(FILE).cpp" > submit.cpp.tmp; \
-	$(PYTHON) $(LIBRARY)/.verify-helper/tools/rewrite_bundle_lines.py submit.cpp.tmp --library "$(LIBRARY)"; \
-	mv submit.cpp.tmp submit.cpp; \
-	"$(BUNDLE_CXX)" $(TEST_CXXFLAGS) submit.cpp -o "$(PRO)"; \
+	CXX="$(BUNDLE_CXX)" $(OJ_BUNDLE) $$flags "$(FILE).cpp" > $(BUNDLED).cpp.tmp; \
+	$(PYTHON) $(LIBRARY)/.verify-helper/tools/rewrite_bundle_lines.py $(BUNDLED).cpp.tmp --library "$(LIBRARY)"; \
+	mv $(BUNDLED).cpp.tmp $(BUNDLED).cpp; \
+	"$(BUNDLE_CXX)" $(TEST_CXXFLAGS) $(BUNDLED).cpp -o "$(PRO)"; \
 	echo "$(CMD)"; \
 	$(CMD)
 
