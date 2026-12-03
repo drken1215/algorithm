@@ -1,107 +1,152 @@
 #line 1 "sample.cpp"
-#define PROBLEM "https://atcoder.jp/contests/utpc2012/tasks/utpc2012_12"
+#define PROBLEM "https://atcoder.jp/contests/abc280/tasks/abc280_e"
 
 #include <bits/stdc++.h>
 using namespace std;
 
-#line 3 "https://drken1215.github.io/algorithm/Others/template.hpp.html"
+#line 3 "https://drken1215.github.io/algorithm/Math/Modint/modint.hpp.html"
 #include <cassert>
 using namespace std;
 
-// My library is in https://github.com/drken1215/algorithm
-#line 3 "https://drken1215.github.io/algorithm/Others/macro.hpp.html"
-#include <cassert>
-using namespace std;
+// modint
+template<int MOD = 998244353, bool PRIME = true> struct Fp {
+    // inner value
+    unsigned int val;
+    
+    // constructor
+    constexpr Fp() : val(0) { }
+    template<std::signed_integral T> constexpr Fp(T v) {
+        long long tmp = (long long)(v % (long long)(get_umod()));
+        if (tmp < 0) tmp += get_umod();
+        val = (unsigned int)(tmp);
+    }
+    template<std::unsigned_integral T> constexpr Fp(T v) {
+        val = (unsigned int)(v % get_umod());
+    }
+    constexpr long long get() const { return val; }
+    constexpr static int get_mod() { return MOD; }
+    constexpr static unsigned int get_umod() { return MOD; }
+    
+    // arithmetic operators
+    constexpr Fp operator + () const { return Fp(*this); }
+    constexpr Fp operator - () const { return Fp() - Fp(*this); }
+    constexpr Fp operator + (const Fp &r) const { return Fp(*this) += r; }
+    constexpr Fp operator - (const Fp &r) const { return Fp(*this) -= r; }
+    constexpr Fp operator * (const Fp &r) const { return Fp(*this) *= r; }
+    constexpr Fp operator / (const Fp &r) const { return Fp(*this) /= r; }
+    constexpr Fp& operator += (const Fp &r) {
+        val += r.val;
+        if (val >= get_umod()) val -= get_umod();
+        return *this;
+    }
+    constexpr Fp& operator -= (const Fp &r) {
+        val -= r.val;
+        if (val >= get_umod()) val += get_umod();
+        return *this;
+    }
+    constexpr Fp& operator *= (const Fp &r) {
+        unsigned long long tmp = val;
+        tmp *= r.val;
+        val = (unsigned int)(tmp % get_umod());
+        return *this;
+    }
+    constexpr Fp& operator /= (const Fp &r) {
+        return *this = *this * r.inv(); 
+    }
+    constexpr Fp pow(long long n) const {
+        assert(n >= 0);
+        Fp res(1), mul(*this);
+        while (n) {
+            if (n & 1) res *= mul;
+            mul *= mul;
+            n >>= 1;
+        }
+        return res;
+    }
+    constexpr Fp inv() const {
+        assert(val);
+        if (PRIME) {
+            return pow(get_umod() - 2);
+        } else {
+            assert(gcd(val, get_umod()) == 1);
+            long long m = get_umod(), a = val, b = m, u = 1, v = 0;
+            while (b > 0) {
+                auto t = a / b;
+                a -= t * b, swap(a, b);
+                u -= t * v, swap(u, v);
+            }
+            return Fp(u);
+        }
+    }
 
-using ll = long long;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-using pint = pair<int, int>;
-using pll = pair<long long, long long>;
-using tll = array<long long, 3>;
-using fll = array<long long, 4>;
-using vint = vector<int>;
-using vll = vector<long long>;
-using dint = deque<int>;
-using dll = deque<long long>;
-using vvint = vector<vector<int>>;
-using vvll = vector<vector<long long>>;
-using vpll = vector<pair<long long, long long>>;
-template<class T> using min_priority_queue = priority_queue<T, vector<T>, greater<T>>;
-
-template<class S, class T> inline bool chmax(S &a, T b) { return (a < b ? a = b, 1 : 0); }
-template<class S, class T> inline bool chmin(S &a, T b) { return (a > b ? a = b, 1 : 0); }
-template<class S, class T> inline auto maxll(S a, T b) { return max(ll(a), ll(b)); }
-template<class S, class T> inline auto minll(S a, T b) { return min(ll(a), ll(b)); }
-template<class T> auto max(const T &a) { return *max_element(a.begin(), a.end()); }
-template<class T> auto min(const T &a) { return *min_element(a.begin(), a.end()); }
-template<class T> auto argmax(const T &a) { return max_element(a.begin(), a.end()) - a.begin(); }
-template<class T> auto argmin(const T &a) { return min_element(a.begin(), a.end()) - a.begin(); }
-template<class T> auto accum(const vector<T> &a) { return accumulate(a.begin(), a.end(), T()); }
-template<class T> auto accum(const deque<T> &a) { return accumulate(a.begin(), a.end(), T()); }
-
-#define REP(i, a) for (long long i = 0; i < (long long)(a); i++)
-#define REP2(i, a, b) for (long long i = a; i < (long long)(b); i++)
-#define RREP(i, a) for (long long i = (a)-1; i >= (long long)(0); --i)
-#define RREP2(i, a, b) for (long long i = (b)-1; i >= (long long)(a); --i)
-#define EB emplace_back
-#define PF push_front
-#define PB push_back
-#define MP make_pair
-#define FI first
-#define SE second
-#define ALL(x) x.begin(), x.end()
-
-constexpr int INT_INF = numeric_limits<int>::max() / 2;
-constexpr long long LL_INF = numeric_limits<long long>::max() / 2;
-#line 3 "https://drken1215.github.io/algorithm/Others/stl_container_stream.hpp.html"
-using namespace std;
-
-// input stream
-template<class T> istream& operator >> (istream &is, vector<T> &P)
-{ for (int i = 0; i < (int)P.size(); ++i) cin >> P[i]; return is; }
-template<class T> istream& operator >> (istream &is, deque<T> &P)
-{ for (int i = 0; i < (int)P.size(); ++i) cin >> P[i]; return is; }
-template<class T> istream& operator >> (istream &is, vector<vector<T>> &P)
-{ for (int i = 0; i < (int)P.size(); ++i) cin >> P[i]; return is; }
-
-// output stream
-#define COUT(x) cout << #x << " = " << (x) << " (L" << __LINE__ << ")" << endl
-template<class S, class T> ostream& operator << (ostream &s, const pair<S, T> &P)
-{ return s << '<' << P.first << ", " << P.second << '>'; }
-template<class T> ostream& operator << (ostream &s, const array<T, 2> &P)
-{ return s << '<' << P[0] << "," << P[1] << '>'; }
-template<class T> ostream& operator << (ostream &s, const array<T, 3> &P)
-{ return s << '<' << P[0] << "," << P[1] << "," << P[2] << '>'; }
-template<class T> ostream& operator << (ostream &s, const array<T, 4> &P)
-{ return s << '<' << P[0] << "," << P[1] << "," << P[2] << "," << P[3] << '>'; }
-template<class T> ostream& operator << (ostream &s, const vector<string> &P)
-{ for (int i = 0; i < P.size(); ++i) { s << P[i] << endl; } return s; }
-template<class T> ostream& operator << (ostream &s, const vector<T> &P)
-{ for (int i = 0; i < P.size(); ++i) { if (i > 0) { s << " "; } s << P[i]; } return s; }
-template<class T> ostream& operator << (ostream &s, const deque<T> &P)
-{ for (int i = 0; i < P.size(); ++i) { if (i > 0) { s << " "; } s << P[i]; } return s; }
-template<class T> ostream& operator << (ostream &s, const vector<vector<T>> &P)
-{ for (int i = 0; i < P.size(); ++i) { s << endl << P[i]; } return s << endl; }
-template<class T> ostream& operator << (ostream &s, const set<T> &P)
-{ for (auto it : P) { s << "<" << it << "> "; } return s; }
-template<class T> ostream& operator << (ostream &s, const multiset<T> &P)
-{ for (auto it : P) { s << "<" << it << "> "; } return s; }
-template<class T> ostream& operator << (ostream &s, const unordered_set<T> &P)
-{ for (auto it : P) { s << "<" << it << "> "; } return s; }
-template<class S, class T> ostream& operator << (ostream &s, const map<S, T> &P)
-{ for (auto it : P) { s << "<" << it.first << "->" << it.second << "> "; } return s; }
-template<class S, class T> ostream& operator << (ostream &s, const unordered_map<S, T> &P)
-{ for (auto it : P) { s << "<" << it.first << "->" << it.second << "> "; } return s; }
-
-// Yes/No
-void yes(bool a) { cout << (a ? "yes" : "no") << endl; }
-void YES(bool a) { cout << (a ? "YES" : "NO") << endl; }
-void Yes(bool a) { cout << (a ? "Yes" : "No") << endl; }
+    // other operators
+    constexpr bool operator == (const Fp &r) const {
+        return this->val == r.val;
+    }
+    constexpr bool operator != (const Fp &r) const {
+        return this->val != r.val;
+    }
+    constexpr bool operator < (const Fp &r) const {
+        return this->val < r.val;
+    }
+    constexpr bool operator > (const Fp &r) const {
+        return this->val > r.val;
+    }
+    constexpr bool operator <= (const Fp &r) const {
+        return this->val <= r.val;
+    }
+    constexpr bool operator >= (const Fp &r) const {
+        return this->val >= r.val;
+    }
+    constexpr Fp& operator ++ () {
+        ++val;
+        if (val == get_umod()) val = 0;
+        return *this;
+    }
+    constexpr Fp& operator -- () {
+        if (val == 0) val = get_umod();
+        --val;
+        return *this;
+    }
+    constexpr Fp operator ++ (int) {
+        Fp res = *this;
+        ++*this;
+        return res;
+    }
+    constexpr Fp operator -- (int) {
+        Fp res = *this;
+        --*this;
+        return res;
+    }
+    friend constexpr istream& operator >> (istream &is, Fp &x) {
+        long long tmp = 1;
+        is >> tmp;
+        tmp = tmp % (long long)(get_umod());
+        if (tmp < 0) tmp += get_umod();
+        x.val = (unsigned int)(tmp);
+        return is;
+    }
+    friend constexpr ostream& operator << (ostream &os, const Fp &x) {
+        return os << x.val;
+    }
+    friend constexpr Fp pow(const Fp &r, long long n) {
+        return r.pow(n);
+    }
+    friend constexpr Fp inv(const Fp &r) {
+        return r.inv();
+    }
+};
 #line 7 "sample.cpp"
 
 int main() {
-    int A, B;
-    cin >> A >> B;
-    Yes(A * B > 0);
+    using mint = Fp<>;
+    int N, P;
+    cin >> N >> P;
+    vector<mint> dp(N + 1, 0);
+    for (int i = 1; i <= N; i++) {
+        mint p = mint(P) / 100, q = mint(1) - p;
+        dp[i] += (dp[i-1] + 1) * q;
+        dp[i] += (dp[max(i-2, 0)] + 1) * p;
+    }
+    cout << dp[N] << endl;
 }
