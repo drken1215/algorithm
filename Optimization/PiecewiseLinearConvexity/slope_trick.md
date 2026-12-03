@@ -36,6 +36,16 @@ documentation_of: ./slope_trick.hpp
 
 ## 仕様
 
+### コンストラクタ
+
+```cpp
+SlopeTrick(COORD inf = numeric_limits<COORD>::max() / 2) : min_f(0), offsetL(0), offsetR(0), INF(inf) {
+    assert(inf > 0);
+}
+```
+
+- 初期状態では、関数 $f(x) = 0$ を表す
+
 ### 取得
 このデータの持ち方では、最小値取得は容易だが、点取得は計算時間がかかる。これが逆になるデータの持ち方 (dual slope trick) もある。
 

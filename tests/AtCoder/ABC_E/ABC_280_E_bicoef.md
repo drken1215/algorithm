@@ -1,5 +1,5 @@
 ---
-title: AtCoder ABC 280 E - Critical Hit (二項係数解法) (NoviSteps 1Q-)
+title: AtCoder ABC 280 E - Critical Hit (二項係数解法) (NoviSteps 1Q)
 documentation_of: ./ABC_280_E_bicoef.cpp
 ---
 

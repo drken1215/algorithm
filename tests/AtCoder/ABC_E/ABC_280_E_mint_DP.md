@@ -1,5 +1,5 @@
 ---
-title: AtCoder ABC 280 E - Critical Hit (mint の DP) (NoviSteps 1Q-)
+title: AtCoder ABC 280 E - Critical Hit (mint の DP) (NoviSteps 1Q)
 documentation_of: ./ABC_280_E_mint_DP.cpp
 ---
 
