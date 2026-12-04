@@ -51,9 +51,6 @@ template<class T> auto accum(const deque<T> &a) { return accumulate(a.begin(), a
 #define FI first
 #define SE second
 #define ALL(x) x.begin(), x.end()
-
-constexpr int INT_INF = numeric_limits<int>::max() / 2;
-constexpr long long LL_INF = numeric_limits<long long>::max() / 2;
 #line 3 "https://drken1215.github.io/algorithm/Others/stl_container_stream.hpp.html"
 using namespace std;
 
@@ -98,53 +95,25 @@ template<class S, class T> ostream& operator << (ostream &s, const unordered_map
 void yes(bool a) { cout << (a ? "yes" : "no") << endl; }
 void YES(bool a) { cout << (a ? "YES" : "NO") << endl; }
 void Yes(bool a) { cout << (a ? "Yes" : "No") << endl; }
+#line 3 "https://drken1215.github.io/algorithm/Others/infty.hpp.html"
+#include <cassert>
+using namespace std;
+
+template<class T> constexpr T INF = [] {
+    static_assert(false, "INF<T> is not defined");
+    return T{};
+}();
+template<> constexpr int INF<int> = numeric_limits<int>::max() / 2;
+template<> constexpr long long INF<long long> = numeric_limits<long long>::max() / 2;
+template<> constexpr __int128 INF<__int128> = numeric_limits<__int128>::max() / 2;
+template<> constexpr uint32_t INF<uint32_t> = (uint32_t)INF<int>;
+template<> constexpr uint64_t INF<uint64_t> = (uint64_t)INF<long long>;
+template<> constexpr unsigned __int128 INF<unsigned __int128> = INF<__int128>;
+template<> constexpr double INF<double> = (double)INF<__int128>;
+template<> constexpr long double INF<long double> = (long double)INF<__int128>;
 #line 7 "sample.cpp"
 
-void solve(int M, int K) {
-    if (M == 0) {
-        if (K != 0) cout << -1 << endl;
-        else cout << "0 0" << endl;
-        return;
-    }
-    if (M == 1) {
-        if (K != 0) cout << -1 << endl;
-        else cout << "0 0 1 1" << endl;
-        return;
-    }
-
-    if (K >= (1<<M)) {
-        cout << -1 << endl;
-        return;
-    }
-    if (K == 0) {
-        for (int bit = 0; bit < (1<<M); ++bit) {
-            cout << bit << " ";
-        }
-        for (int bit = (1<<M)-1; bit >= 0; --bit) {
-            cout << bit << " ";
-        }
-        cout << endl;
-        return;
-    }
-                
-    vector<pint> v;
-    for (int bit = 0; bit < (1<<M); ++bit) {
-        v.push_back(pint(min(bit, bit^K), max(bit, bit^K)));
-    }
-    sort(v.begin(), v.end());
-    v.erase(unique(v.begin(), v.end()), v.end());
-
-    for (int i = 0; i < v.size(); i += 2) {
-        cout << v[i].first <<  " " << v[i].second << " "
-             << v[i+1].first << " " << v[i+1].second << " "
-             << v[i].second << " " << v[i].first << " "
-             << v[i+1].second << " " << v[i+1].first << " ";
-    }
-    cout << endl;
-}
-
 int main() {
-    int M, K;
-    cin >> M >> K;
-    solve(M, K);
+    COUT(INF<int>);
+    COUT(INF<ll>);
 }

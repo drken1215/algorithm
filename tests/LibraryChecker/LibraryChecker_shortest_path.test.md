@@ -1,5 +1,5 @@
 ---
-title: Library Checker - Shortest Path（NoviSteps 2Q+）
+title: Library Checker - Shortest Path (NoviSteps 2Q+)
 documentation_of: ./LibraryChecker_shortest_path.test.cpp
 ---
 
