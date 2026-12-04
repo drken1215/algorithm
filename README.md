@@ -936,25 +936,30 @@ Union-Find など、基礎的なデータ構造の実装です。
 # その他 (OTHERS)
 その他のアルゴリズムです
 
+- (★★☆☆) [けんちょんの競プロ用コードテンプレート](https://drken1215.github.io/algorithm/Others/template.hpp.html)
 - (★★★☆) [AtCoder Library 全展開コード (ペースト用)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Others/acl.cpp)
 
-## utility
+## マクロ・定数
 
 - (★☆☆☆) [競プロ用 便利マクロ](https://drken1215.github.io/algorithm/Others/macro.hpp.html)
 - (★☆☆☆) [正方グリッドの 4 近傍, 8 近傍, ハニカムグリッドの 6 近傍](https://drken1215.github.io/algorithm/Others/grid.hpp.html)
-- (★☆☆☆) [負数にも対応した floor, ceil](https://drken1215.github.io/algorithm/Others/floor_ceil.hpp.html)
-- (★☆☆☆) [座標圧縮](https://drken1215.github.io/algorithm/Others/coordinate_compression.hpp.html)
 - (★★☆☆) [10^n](https://drken1215.github.io/algorithm/Others/power_of_ten.hpp.html)
-- (★★☆☆) [ビット演算を用いたさまざまな処理群](https://drken1215.github.io/algorithm/Others/bit_utility.hpp.html)
-- (★★☆☆) [x^K <= N となる最大の整数 x](https://drken1215.github.io/algorithm/Others/kth_root.hpp.html)
-- (★★☆☆) [タイマー](https://drken1215.github.io/algorithm/Others/timer.hpp.html)
-- (★★☆☆) [XorShift, ランダムシャッフル](https://drken1215.github.io/algorithm/Others/xorshift.hpp.html)
+- (★★☆☆) [無限大を表す定数](https://drken1215.github.io/algorithm/Others/infty.hpp.html)
 
 ## 入出力
 
 - (★☆☆☆) [STL コンテナの IO ストリーム (vector, set など)](https://drken1215.github.io/algorithm/Others/stl_container_stream.hpp.html)
 - (★★☆☆) [128 ビット整数の IO ストリーム](https://drken1215.github.io/algorithm/Others/int128.hpp.html)
 - (★★★★) [Fast IO](https://drken1215.github.io/algorithm/Others/fast_io.hpp.html)
+
+## よく使う処理
+
+- (★☆☆☆) [負数にも対応した floor, ceil](https://drken1215.github.io/algorithm/Others/floor_ceil.hpp.html)
+- (★☆☆☆) [座標圧縮](https://drken1215.github.io/algorithm/Others/coordinate_compression.hpp.html)
+- (★★☆☆) [ビット演算を用いたさまざまな処理群](https://drken1215.github.io/algorithm/Others/bit_utility.hpp.html)
+- (★★☆☆) [x^K <= N となる最大の整数 x](https://drken1215.github.io/algorithm/Others/kth_root.hpp.html)
+- (★★☆☆) [タイマー](https://drken1215.github.io/algorithm/Others/timer.hpp.html)
+- (★★☆☆) [XorShift, ランダムシャッフル](https://drken1215.github.io/algorithm/Others/xorshift.hpp.html)
 
 ## ソート
 
