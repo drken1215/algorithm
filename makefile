@@ -46,10 +46,13 @@ vscode:
 configure: vscode
 	$(PYTHON) .verify-helper/tools/setup_includes.py --cxx "$(VERIFY_CXX)"
 
+math: configure
+	$(PYTHON) .verify-helper/tools/convert_hatena_math.py
+
 readme: configure
 	$(PYTHON) .verify-helper/tools/update_readme_links.py
 
-docs: readme
+docs: math readme
 	cp README.md .verify-helper/docs/index.md
 	$(PYTHON) .verify-helper/tools/docs_with_includes.py --cxx "$(VERIFY_CXX)" -j $(VERIFY_JOBS)
 
