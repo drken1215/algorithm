@@ -3,7 +3,6 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-#include "template.hpp"
 #include "xorshift.hpp"
 
 void my_test() {

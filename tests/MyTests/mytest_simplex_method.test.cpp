@@ -4,7 +4,6 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-#include "template.hpp"
 #include "simplex_method.hpp"
 
 void my_test() {

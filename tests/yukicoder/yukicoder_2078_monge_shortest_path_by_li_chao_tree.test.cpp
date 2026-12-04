@@ -3,7 +3,6 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-#include "template.hpp"
 #include "monge_shortest_path_by_cht.hpp"
 
 /*
@@ -11,10 +10,10 @@ using namespace std;
     func(i, j) = (j - i)^2 + X
 */
 void solve() {
-    ll X, A;
+    long long X, A;
     cin >> X >> A;
-    auto func = [&](ll i, ll j) -> ll { return (j - i) * (j - i) + X; };
-    auto res = MongeShortestPathByCHT<ll>(A, func);
+    auto func = [&](long long i, long long j) -> long long { return (j - i) * (j - i) + X; };
+    auto res = MongeShortestPathByCHT<long long>(A, func);
     cout << res.back().first << endl;
 }
 

@@ -10,7 +10,7 @@ using namespace std;
     dp[j] = min_{j < i} (dp[i] - Q[i] × (Q[j]))
 */
 int main() {
-    const ll LIM = 210000, INF = 1LL<<60;
+    const ll LIM = 210000;
     ll N;
     cin >> N;
     vll Q(N);
@@ -22,14 +22,14 @@ int main() {
         };
     };
     DynamicGeneralLiChaoTree<ll, decltype(make_func(0, 0))> cht(-LIM, LIM);
-    vll dp(N, INF);
+    vll dp(N, INFTY<ll>);
     dp[0] = 0;
     cht.insert(make_func(-Q[0], dp[0]));
     REP2(j, 1, N) {
         dp[j] = cht.query(Q[j]).first;
         cht.insert(make_func(-Q[j], minll(dp[j], 0)));
     }
-    ll res = -INF;
+    ll res = -INFTY<ll>;
     REP2(i, 1, N) chmax(res, -dp[i]);
     cout << res << endl;
 }

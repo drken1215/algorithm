@@ -11,7 +11,7 @@ using namespace std;
               = (-Dm + d-2A) * (-m/2)
 */
 int main() {
-    ll N, M, a, d, INF = 1LL << 60;
+    ll N, M, a, d;
     cin >> N >> M;
     vll PA, PD;
     priority_queue<pll> que;
@@ -24,7 +24,7 @@ int main() {
     iota(ALL(ids), 0);
     sort(ALL(ids), [&](int i, int j) { return -PD[i] > -PD[j]; });
 
-    vll plus(M+1, -INF), minus(M+1, -INF);
+    vll plus(M+1, -INFTY<ll>), minus(M+1, -INFTY<ll>);
     MonotoneConvexHullTrick<ll> cht;
     for (auto i : ids) cht.insert(-PD[i], PD[i] - PA[i] * 2);
     plus[0] = minus[0] = 0;
@@ -38,7 +38,7 @@ int main() {
         }
     }
 
-    ll res = -INF;
+    ll res = -INFTY<ll>;
     REP(m, M+1) chmax(res, plus[m] + minus[M-m]);
     cout << res << endl;
 }

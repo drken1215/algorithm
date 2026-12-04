@@ -9,7 +9,7 @@ using namespace std;
 #include "general_li_chao_tree.hpp"
 
 int main() {
-    ll N, M, MAX = 1LL << 31, INF = 1LL << 61;
+    ll N, M, MAX = 1LL << 31;
     cin >> N >> M;
     vll W(N);
     cin >> W;
@@ -34,7 +34,7 @@ int main() {
     }
 
     // dp1 -> dp2
-    vll dp2(N, INF);
+    vll dp2(N, INFTY<ll>);
     for (int v = 0; v < N; v++) {
         chmin(dp2[v], cht.query(W[v]).first);
     }

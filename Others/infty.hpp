@@ -4,7 +4,7 @@
 using namespace std;
 
 template<class T> constexpr T INFTY = [] {
-    static_assert(false, "INFTY<T> is not defined");
+    static_assert(!std::is_same_v<T, T>, "INFTY<T> is not defined");
     return T{};
 }();
 template<> constexpr int INFTY<int> = numeric_limits<int>::max() / 2;

@@ -96,12 +96,8 @@
   "tests/MyTests/mytest_simplex_method.test.cpp": {
     "Math/Matrix/double_matrix.hpp": "1e2b40c850e6c0aab9bb331a4631102edc2fa35de5a87bb9e6bdd6320df355f5",
     "Optimization/Programming/simplex_method.hpp": "59c5117813e9698609b9b88728d5bb242d46d7d578cff291d040783bef24e6c3",
-    "Others/infty.hpp": "6bcf7e77883ff3b64e824728583f264799ff9fc2efded267f8e2bd5d19ac1e80",
-    "Others/macro.hpp": "5f207c05163426fa52d449e2129f56f54824f40025fc6b0ab149dec7363aa64f",
-    "Others/stl_container_stream.hpp": "b80dd1236f19d137f9eb5f4976f57b7f2309d6f90f5a89f3aa1d7841f13e21dd",
-    "Others/template.hpp": "448beefd29b205c53a2cc0ef581961d6739b35c0a1dde842871ec1b4ea177abc",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
-    "tests/MyTests/mytest_simplex_method.test.cpp": "56b5b8d00645bb09b3f7820c7470d500e359676bfa8321b47c16c1a409419152"
+    "tests/MyTests/mytest_simplex_method.test.cpp": "c0c88a58a3f58b75e177eede6f17c434ef0b156a5e3df60e55d80fb7dc11663f"
   },
   "tests/MyTests/mytest_timer.test.cpp": {
     "Others/timer.hpp": "8fa7630b8296580911e087dc231a193fddf76d3788eaa4da9a92c30be2ba0e82",
@@ -109,13 +105,9 @@
     "tests/MyTests/mytest_timer.test.cpp": "d9dbe7b2e8448ec5e4689c9da2031520a7869f945e85cc36ce220de871ecb6e3"
   },
   "tests/MyTests/mytest_xorshift.test.cpp": {
-    "Others/infty.hpp": "6bcf7e77883ff3b64e824728583f264799ff9fc2efded267f8e2bd5d19ac1e80",
-    "Others/macro.hpp": "5f207c05163426fa52d449e2129f56f54824f40025fc6b0ab149dec7363aa64f",
-    "Others/stl_container_stream.hpp": "b80dd1236f19d137f9eb5f4976f57b7f2309d6f90f5a89f3aa1d7841f13e21dd",
-    "Others/template.hpp": "448beefd29b205c53a2cc0ef581961d6739b35c0a1dde842871ec1b4ea177abc",
     "Others/xorshift.hpp": "0d22b13a51efc829c6023b213b796481b16fa8498ae2e71f71cdee9f51aa9263",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
-    "tests/MyTests/mytest_xorshift.test.cpp": "31de0b6a5d2d0073b30409013f513da9bd164590c34211498b292e88f0768c5a"
+    "tests/MyTests/mytest_xorshift.test.cpp": "b63b95c2a081e03c2b7e24e8976e8514e0ea74bc31fbf3c3f029745ac404ab8b"
   },
   "tests/yukicoder/yukicoder_0409_monge_shortest_path_by_li_chao_tree.test.cpp": {
     "Optimization/ConvexHullTrick/general_li_chao_tree.hpp": "3b8087506a23b84fecd9aeab1266d2740eeab2f44f50a3b0ff8c4e1d79cd6b63",
@@ -210,12 +202,8 @@
   "tests/yukicoder/yukicoder_2078_monge_shortest_path_by_li_chao_tree.test.cpp": {
     "Optimization/ConvexHullTrick/general_li_chao_tree.hpp": "3b8087506a23b84fecd9aeab1266d2740eeab2f44f50a3b0ff8c4e1d79cd6b63",
     "Optimization/Monge/monge_shortest_path_by_cht.hpp": "505545a09d66193caf49fda28f985d5ff4a60d080f6993e43c8cfbf115ddb265",
-    "Others/infty.hpp": "6bcf7e77883ff3b64e824728583f264799ff9fc2efded267f8e2bd5d19ac1e80",
-    "Others/macro.hpp": "5f207c05163426fa52d449e2129f56f54824f40025fc6b0ab149dec7363aa64f",
-    "Others/stl_container_stream.hpp": "b80dd1236f19d137f9eb5f4976f57b7f2309d6f90f5a89f3aa1d7841f13e21dd",
-    "Others/template.hpp": "448beefd29b205c53a2cc0ef581961d6739b35c0a1dde842871ec1b4ea177abc",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
-    "tests/yukicoder/yukicoder_2078_monge_shortest_path_by_li_chao_tree.test.cpp": "a6b30e13583e7a6e45afee01368d31c743a8591386ff9beb0c2eefe7b5b95178"
+    "tests/yukicoder/yukicoder_2078_monge_shortest_path_by_li_chao_tree.test.cpp": "962f663848593a89961d3d780069acae9b40023d03c1495c403f7eb7edd82223"
   },
   "tests/yukicoder/yukicoder_2078_monge_shortest_path_simple_larsch.test.cpp": {
     "Optimization/Monge/dd_monotone_minima.hpp": "0a54a3b8f9263181fc59fba769d31e61e4eb92fe9efa2effa898697864459b49",
@@ -225,12 +213,8 @@
     "Optimization/Monge/monotone_minima.hpp": "528f042cae0ce3fcda0d70440da77f2b9a323202d58cbb84f6f687136894820c",
     "Optimization/Monge/simple_larsch.hpp": "a0378d3234d27702e02d0b21dc80e1ba00385cf6ff33e986bc8a4f9a84c4fa78",
     "Optimization/Monge/smawk.hpp": "645e9d60bb3d687a67713f9a88b074ee8331182a059e58eacd60ba8b40ec1b0d",
-    "Others/infty.hpp": "6bcf7e77883ff3b64e824728583f264799ff9fc2efded267f8e2bd5d19ac1e80",
-    "Others/macro.hpp": "5f207c05163426fa52d449e2129f56f54824f40025fc6b0ab149dec7363aa64f",
-    "Others/stl_container_stream.hpp": "b80dd1236f19d137f9eb5f4976f57b7f2309d6f90f5a89f3aa1d7841f13e21dd",
-    "Others/template.hpp": "448beefd29b205c53a2cc0ef581961d6739b35c0a1dde842871ec1b4ea177abc",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
-    "tests/yukicoder/yukicoder_2078_monge_shortest_path_simple_larsch.test.cpp": "e45d16a2c19c09d7303483f103d87bf5042a9c3ac150bedc03e9bba309a3a416"
+    "tests/yukicoder/yukicoder_2078_monge_shortest_path_simple_larsch.test.cpp": "7980ddacd1506d2b62b7da1ed338727a4b00c1bb5ec8e07f12b31fdf589ddb35"
   },
   "tests/yukicoder/yukicoder_2114_dual_slope_trick.test.cpp": {
     "Optimization/PiecewiseLinearConvexity/dual_slope_trick.hpp": "30ef71f88a003ec31cc70e9d59e84b0ee43904f6c3197021168b7bfadf662ff6",
@@ -240,49 +224,46 @@
   },
   "tests/yukicoder/yukicoder_2404_general_li_chao_tree.test.cpp": {
     "Optimization/ConvexHullTrick/general_li_chao_tree.hpp": "3b8087506a23b84fecd9aeab1266d2740eeab2f44f50a3b0ff8c4e1d79cd6b63",
-    "Others/infty.hpp": "6bcf7e77883ff3b64e824728583f264799ff9fc2efded267f8e2bd5d19ac1e80",
     "Others/macro.hpp": "5f207c05163426fa52d449e2129f56f54824f40025fc6b0ab149dec7363aa64f",
-    "Others/stl_container_stream.hpp": "b80dd1236f19d137f9eb5f4976f57b7f2309d6f90f5a89f3aa1d7841f13e21dd",
-    "Others/template.hpp": "448beefd29b205c53a2cc0ef581961d6739b35c0a1dde842871ec1b4ea177abc",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
-    "tests/yukicoder/yukicoder_2404_general_li_chao_tree.test.cpp": "f7af8f690ab7155d5169bde897f8b4b54cddad801cfedacf1ea8fb1900cb0ee8"
+    "tests/yukicoder/yukicoder_2404_general_li_chao_tree.test.cpp": "03a686e32d5513accccbb71a2c6fa9c49ba63cb324a97b26957d691f4d73220b"
   },
   "tests/yukicoder/yukicoder_2458_dp_by_general_li_chao_tree_not_monge.test.cpp": {
     "Optimization/ConvexHullTrick/general_li_chao_tree.hpp": "3b8087506a23b84fecd9aeab1266d2740eeab2f44f50a3b0ff8c4e1d79cd6b63",
-    "Others/infty.hpp": "6bcf7e77883ff3b64e824728583f264799ff9fc2efded267f8e2bd5d19ac1e80",
+    "Others/infty.hpp": "97fcc05cc497b4d5717a77ffeb8dcca647560010f4bb252a6343278cee145e65",
     "Others/macro.hpp": "5f207c05163426fa52d449e2129f56f54824f40025fc6b0ab149dec7363aa64f",
     "Others/stl_container_stream.hpp": "b80dd1236f19d137f9eb5f4976f57b7f2309d6f90f5a89f3aa1d7841f13e21dd",
     "Others/template.hpp": "448beefd29b205c53a2cc0ef581961d6739b35c0a1dde842871ec1b4ea177abc",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
-    "tests/yukicoder/yukicoder_2458_dp_by_general_li_chao_tree_not_monge.test.cpp": "39738cb0a1e477c0c03b1e81353499e3d88032e80c2d5fce0bc280875af80ad5"
+    "tests/yukicoder/yukicoder_2458_dp_by_general_li_chao_tree_not_monge.test.cpp": "ca5c022c1f539afd5ac23869d45c83ced99764023bdbb83d629c94f90e473e97"
   },
   "tests/yukicoder/yukicoder_2546_cht_general_and_M_convex_priority_queue.test.cpp": {
     "Optimization/ConvexHullTrick/general_li_chao_tree.hpp": "3b8087506a23b84fecd9aeab1266d2740eeab2f44f50a3b0ff8c4e1d79cd6b63",
-    "Others/infty.hpp": "6bcf7e77883ff3b64e824728583f264799ff9fc2efded267f8e2bd5d19ac1e80",
+    "Others/infty.hpp": "97fcc05cc497b4d5717a77ffeb8dcca647560010f4bb252a6343278cee145e65",
     "Others/macro.hpp": "5f207c05163426fa52d449e2129f56f54824f40025fc6b0ab149dec7363aa64f",
     "Others/stl_container_stream.hpp": "b80dd1236f19d137f9eb5f4976f57b7f2309d6f90f5a89f3aa1d7841f13e21dd",
     "Others/template.hpp": "448beefd29b205c53a2cc0ef581961d6739b35c0a1dde842871ec1b4ea177abc",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
-    "tests/yukicoder/yukicoder_2546_cht_general_and_M_convex_priority_queue.test.cpp": "09c921a9df9739badb66f984311db918fd77505a9ce3b8f68617cf94c5dfad59"
+    "tests/yukicoder/yukicoder_2546_cht_general_and_M_convex_priority_queue.test.cpp": "a7e11a9044a4ee6e0b0dfcbe655344a4a7832a1dc2476ef5363f915dde5a22bd"
   },
   "tests/yukicoder/yukicoder_2546_cht_line_and_M_convex_priority_queue.test.cpp": {
     "Optimization/ConvexHullTrick/monotone_convex_hull_trick.hpp": "38e60fbde5325e46e71f73446920fe2e0a6d63a72ee7eec253b6b88e70db3842",
-    "Others/infty.hpp": "6bcf7e77883ff3b64e824728583f264799ff9fc2efded267f8e2bd5d19ac1e80",
+    "Others/infty.hpp": "97fcc05cc497b4d5717a77ffeb8dcca647560010f4bb252a6343278cee145e65",
     "Others/macro.hpp": "5f207c05163426fa52d449e2129f56f54824f40025fc6b0ab149dec7363aa64f",
     "Others/stl_container_stream.hpp": "b80dd1236f19d137f9eb5f4976f57b7f2309d6f90f5a89f3aa1d7841f13e21dd",
     "Others/template.hpp": "448beefd29b205c53a2cc0ef581961d6739b35c0a1dde842871ec1b4ea177abc",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
-    "tests/yukicoder/yukicoder_2546_cht_line_and_M_convex_priority_queue.test.cpp": "8d3614cdac2da7c261853b63532b127ce2e8e35aaa8bab6445ecca8252efb587"
+    "tests/yukicoder/yukicoder_2546_cht_line_and_M_convex_priority_queue.test.cpp": "1a79b99d881b4d1f1293477a56a856a3faba00a7b4963bf09ebe952d8a0d2d64"
   },
   "tests/yukicoder/yukicoder_2764_dp_by_general_li_chao_tree.test.cpp": {
     "Graph/dijkstra.hpp": "577e40bbf7b78d9778d975bfc99be0c787dc19f285cf36802ecf9bc3ddb4c212",
     "Graph/graph.hpp": "6d0badf3268ae36727d7e3b997095383cfe7e348a6390fa2480447805b2b3454",
     "Optimization/ConvexHullTrick/general_li_chao_tree.hpp": "3b8087506a23b84fecd9aeab1266d2740eeab2f44f50a3b0ff8c4e1d79cd6b63",
-    "Others/infty.hpp": "6bcf7e77883ff3b64e824728583f264799ff9fc2efded267f8e2bd5d19ac1e80",
+    "Others/infty.hpp": "97fcc05cc497b4d5717a77ffeb8dcca647560010f4bb252a6343278cee145e65",
     "Others/macro.hpp": "5f207c05163426fa52d449e2129f56f54824f40025fc6b0ab149dec7363aa64f",
     "Others/stl_container_stream.hpp": "b80dd1236f19d137f9eb5f4976f57b7f2309d6f90f5a89f3aa1d7841f13e21dd",
     "Others/template.hpp": "448beefd29b205c53a2cc0ef581961d6739b35c0a1dde842871ec1b4ea177abc",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
-    "tests/yukicoder/yukicoder_2764_dp_by_general_li_chao_tree.test.cpp": "3bce4fb8290ac3d86659bc51ca66c4f48ac952860da7d2d1ceaff7fedf1a5ba1"
+    "tests/yukicoder/yukicoder_2764_dp_by_general_li_chao_tree.test.cpp": "631813ca220bee7f42df19e714b1ee93e128c195c390bdc1ba2680e642c19303"
   }
 }

@@ -10,7 +10,7 @@ using namespace std;
     f[a,d](m) = (A*2 + D(m-1)) * m / 2
 */
 int main() {
-    ll N, M, a, d, INF = 1LL << 60;
+    ll N, M, a, d;
     cin >> N >> M;
     vll PA, PD;
     priority_queue<pll> que;
@@ -20,7 +20,7 @@ int main() {
         else que.push(pll(a, d));
     }
 
-    vll plus(M+1, -INF), minus(M+1, -INF);
+    vll plus(M+1, -INFTY<ll>), minus(M+1, -INFTY<ll>);
     auto make_func = [&](ll a, ll d) {
         return [&, a, d](ll m) -> ll {
             return (-d * (m - 1) - a * 2) * m / 2;
@@ -39,7 +39,7 @@ int main() {
         }
     }
 
-    ll res = -INF;
+    ll res = -INFTY<ll>;
     REP(m, M+1) chmax(res, plus[m] + minus[M-m]);
     cout << res << endl;
 }

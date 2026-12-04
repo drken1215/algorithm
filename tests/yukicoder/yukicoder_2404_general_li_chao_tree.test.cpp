@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-#include "template.hpp"
+#include "macro.hpp"
 #include "general_li_chao_tree.hpp"
 
 /*
