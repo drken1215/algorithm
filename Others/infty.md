@@ -1,5 +1,5 @@
 ---
-title: infty
+title: 無限大の値を表す定数
 documentation_of: ./infty.hpp
 ---
 

@@ -6,6 +6,8 @@ using namespace std;
 #include "template.hpp"
 
 int main() {
-    COUT(INF<int>);
-    COUT(INF<ll>);
+    const ll INF = INFTY<ll>;
+    COUT(INFTY<int>);
+    COUT(INFTY<ll>);
+    COUT(INF);
 }
