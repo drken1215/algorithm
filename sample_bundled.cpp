@@ -104,29 +104,28 @@ using namespace std;
     - query(x): min_i{a[i]*x + b}, O(log N)
     - query_monotone(x): min_i{a[i]*x + b}, ならし O(1), x も単調増加 (単調非減少) であることを仮定
 */
-template<class VAL, class X = long long, class LARGE = __int128_t> struct MonotoneConvexHullTrick {
+template<
+class VAL, 
+class X = long long, 
+class LARGE = conditional_t<std::is_floating_point_v<VAL> || std::is_floating_point_v<X>, long double, __int128_t>
+>
+struct MonotoneConvexHullTrick {
     struct Line {
         VAL a, b;
         int id = -1;  // function id
-        Line(VAL a, VAL b, int id = -1) : id(id), a(a), b(b) {}
-        LARGE eval(X x) const { return LARGE(a) * x + b; }
+        Line(VAL a, VAL b, int id = -1) : a(a), b(b), id(id) {}
+        LARGE eval(X x) const { return LARGE(a) * LARGE(x) + LARGE(b); }
     };
-
-    // inner values
-    VAL INF = numeric_limits<VAL>::max() / 2;
-    int iter = 0;
-    deque<Line> lines;
-    optional<X> last_x;
     
     // constructors
     explicit MonotoneConvexHullTrick(VAL inf = numeric_limits<VAL>::max() / 2) : INF(inf) {}
 
     // basic functions
     bool empty() const { return lines.empty(); }
-    int size() const { return (int)lines.size(); }
+    int size() const { return (int)lines.size(); }  // 現在保持している候補直線数を返す
     void clear() { iter = 0, lines.clear(), last_x.reset(); }
     
-    // insert(ax + b), in amotized O(1)
+    // insert(ax + b), in amortized O(1)
     void insert(VAL a, VAL b) {
         Line l(a, b, iter++);
         assert(lines.empty() || lines.back().a >= a);
@@ -154,7 +153,7 @@ template<class VAL, class X = long long, class LARGE = __int128_t> struct Monoto
         return {VAL(lines[low].eval(x)), lines[low].id};
     }
     
-    // クエリの単調性も成り立つ場合, in amotized O(1)
+    // クエリの単調性も成り立つ場合, in amortized O(1)
     pair<VAL, int> query_monotone(X x) {
         assert(!last_x || *last_x <= x);
         last_x = x;
@@ -166,12 +165,19 @@ template<class VAL, class X = long long, class LARGE = __int128_t> struct Monoto
             lines.pop_front();
             val = nval;
         }
-        return {val, lines[0].id};
+        return {VAL(val), lines[0].id};
     }
 
 private:
+    // inner values
+    VAL INF = numeric_limits<VAL>::max() / 2;
+    int iter = 0;
+    deque<Line> lines;
+    optional<X> last_x;
+
     static bool is_redundant(const Line &p, const Line &q, const Line &l) {
-        return (LARGE(p.a) - q.a) * (LARGE(l.b) - q.b) <= (LARGE(q.a) - l.a) * (LARGE(q.b) - p.b);
+        return (LARGE(p.a) - LARGE(q.a)) * (LARGE(l.b) - LARGE(q.b)) 
+            <= (LARGE(q.a) - LARGE(l.a)) * (LARGE(q.b) - LARGE(p.b));
     }
 };
 #line 8 "sample.cpp"

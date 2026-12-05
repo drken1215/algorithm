@@ -34,18 +34,18 @@ documentation_of: ./general_li_chao_tree.hpp
 template<class VAL, class FUNC, class X = long long> struct DynamicGeneralLiChaoTree;
 ```
 
-- テンプレート引数:
-  - `VAL`: 関数の $f(x)$ の値の型
-  - `FUNC`: 関数の型 (具体的な指定方法は使用例を参照)
-  - `X`: $x$ 座標の型
-- コンストラクタ: `DynamicGeneralLiChaoTree(X xl, X xr, VAL inf = numeric_limits<VAL>::max() / 2)`
-  - `[xl, xr)`: $x$ の範囲 (この幅を $X$ とする)
-  - `inf`: 無限大を表す値
+- テンプレート引数
+  - `VAL`：関数の $f(x)$ の値の型
+  - `FUNC`：関数の型 (具体的な指定方法は使用例を参照)
+  - `X`：$x$ 座標の型
+- コンストラクタ：`DynamicGeneralLiChaoTree(X xl, X xr, VAL inf = numeric_limits<VAL>::max() / 2)`
+  - `[xl, xr)`：$x$ の範囲 (この幅を $X$ とする)
+  - `inf`：無限大を表す値
 - 関数の挿入
-  - `insert(f)`: 関数 $f$ を挿入する。計算量 $O(\log X)$ 
-  - `insert_segment(f, l, r)`: 関数 $f$ を区間 $[l, r)$ の範囲内で挿入する。計算量 $O(\log^{2} X)$
+  - `insert(f)`：関数 $f$ を挿入する。計算量 $O(\log X)$ 
+  - `insert_segment(f, l, r)`：関数 $f$ を区間 $[l, r)$ の範囲内で挿入する。計算量 $O(\log^{2} X)$
 - 1 点取得
-  - `query(x)`: {$\min_{i} f_{i}(x)$, 最小を達成する $i$} を返す ($x$ に対して定義された関数が存在しない場合は {$\infty$, $-1$})。計算量 $O(\log X)$
+  - `query(x)`：{$\min_{i} f_{i}(x)$, 最小を達成する $i$} を返す ($x$ に対して定義された関数が存在しない場合は {$\infty$, $-1$})。計算量 $O(\log X)$
 
 
 ### Dynamic 版の使用例
@@ -77,23 +77,23 @@ auto [res, id] = cht.query(p);
 template<class VAL, class FUNC, class X = long long> struct GeneralLiChaoTree;
 ```
 
-- テンプレート引数:
-  - `VAL`: 関数の $f(x)$ の値の型
-  - `FUNC`: 関数の型 (具体的な指定方法は使用例を参照)
-  - `X`: $x$ 座標の型
-- コンストラクタ 1: `GeneralLiChaoTree(const vector<X>& xs, VAL inf = numeric_limits<VAL>::max() / 2, bool sorted = true)`
-  - `xs`: `query(x)` の対象となる $x$ を重複なく小さい順に格納したもの (この値の個数を $N$ とする)
+- テンプレート引数
+  - `VAL`：関数の $f(x)$ の値の型
+  - `FUNC`：関数の型 (具体的な指定方法は使用例を参照)
+  - `X`：$x$ 座標の型
+- コンストラクタ 1：`GeneralLiChaoTree(const vector<X>& xs, VAL inf = numeric_limits<VAL>::max() / 2, bool sorted = true)`
+  - `xs`：`query(x)` の対象となる $x$ を重複なく小さい順に格納したもの (この値の個数を $N$ とする)
     - 区間挿入 `insert_segment(f, l, r)` の端点 $l, r$ については、`xs` に含まれている必要はない
-  - `inf`: 無限大を表す値
-  - `sorted`: `xs` がソート済みであるかどうかを表すフラグ変数
-- コンストラクタ 2: `GeneralLiChaoTree(int xl, int xr, VAL inf = numeric_limits<VAL>::max() / 2)`
-  - `[xl, xr)`: $x$ の範囲 ($N = \mathrm{xr} - \mathrm{xl}$ とする) 
-  - `inf`: 無限大を表す値
+  - `inf`；無限大を表す値
+  - `sorted`：`xs` がソート済みであるかどうかを表すフラグ変数
+- コンストラクタ 2：`GeneralLiChaoTree(int xl, int xr, VAL inf = numeric_limits<VAL>::max() / 2)`
+  - `[xl, xr)`：$x$ の範囲 ($N = \mathrm{xr} - \mathrm{xl}$ とする) 
+  - `inf`：無限大を表す値
 - 関数の挿入
-  - `insert(f)`: 関数 $f$ を挿入する。計算量 $O(\log N)$ 
-  - `insert_segment(f, l, r)`: 関数 $f$ を区間 $[l, r)$ の範囲内で挿入する。計算量 $O(\log^{2} N)$
+  - `insert(f)`：関数 $f$ を挿入する。計算量 $O(\log N)$ 
+  - `insert_segment(f, l, r)`：関数 $f$ を区間 $[l, r)$ の範囲内で挿入する。計算量 $O(\log^{2} N)$
 - 1 点取得
-  - `query(x)`: {$\min_{i} f_{i}(x)$, 最小を達成する $i$} を返す ($x$ に対して定義された関数が存在しない場合は {$\infty$, $-1$})。計算量 $O(\log N)$
+  - `query(x)`：{$\min_{i} f_{i}(x)$, 最小を達成する $i$} を返す ($x$ に対して定義された関数が存在しない場合は {$\infty$, $-1$})。計算量 $O(\log N)$
 
 
 ### 座標圧縮版の使用例
