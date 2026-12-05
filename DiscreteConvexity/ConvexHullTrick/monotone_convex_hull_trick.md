@@ -26,12 +26,19 @@ documentation_of: ./monotone_convex_hull_trick.hpp
 ## 仕様
 
 ```cpp
-template<class VAL> struct MonotoneConvexHullTrick;
+template<
+class VAL, 
+class X = long long, 
+bool PREFER_SMALL_ID = true,
+class LARGE = conditional_t<is_floating_point_v<VAL> || is_floating_point_v<X>, long double, __int128_t>
+>
+struct MonotoneConvexHullTrick
 ```
 
 - テンプレート引数
   - `VAL`：直線の係数 $a, b$ および取得クエリの返り値の型
   - `X`：$x$ 座標の型
+  - `PREFER_SMALL_ID`：最小値を達成する関数のうち、ID が最小のものを返すかどうか (false のときは ID 最大のもの)
   - `LARGE`：直線評価・外積判定に使用する中間計算型
 - コンストラクタ：`MonotoneConvexHullTrick(VAL inf = numeric_limits<VAL>::max() / 2)`
   - `inf`：無限大を表す値

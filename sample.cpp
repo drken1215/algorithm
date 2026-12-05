@@ -1,32 +1,49 @@
-#define PROBLEM "https://codeforces.com/contest/868/problem/F"
+#define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
 
 #include <bits/stdc++.h>
+#include <cassert>
 using namespace std;
 
-#include "monge_enum_d_shortest_paths.hpp"
+#include "monotone_convex_hull_trick.hpp"
 
-// Codeforces Round 438 (Div. 1 + Div. 2 combined) F. Yet Another Minimization Problem
-// by Monge 単一始点 d-辺最短路の d = 1, 2, ..., D における列挙 (by SMAWK 法, in O(ND))
+vector<int> solve(int N, long long C, vector<long long> H) {
+    // dp[i]: 頂点 i から終点までの最短距離
+    vector<long long> dp(N);
+
+    // nxt[i]: 辞書順最小の最短路における次頂点
+    vector<int> nxt(N, -1);
+
+    // 最大 ID を優先
+    MonotoneConvexHullTrick<long long, long long, false> cht;
+    for (int i = N - 1; i >= 0; --i) {
+        if (i == N - 1) {
+            dp[i] = 0;
+        } else {
+            auto [val, id] = cht.query_monotone(-H[i]);
+            dp[i] = val + H[i] * H[i] + C;
+            nxt[i] = N - 1 - id;  // 挿入時の ID を元の頂点番号に変換
+        }
+        cht.insert(H[i] * 2, dp[i] + H[i] * H[i]);
+    }
+    vector<int> path;
+    for (int v = 0; v != -1; v = nxt[v]) {
+        path.push_back(v);
+    }
+    return path;
+}
+
+void my_test() {
+    assert(solve(8, 5, vector<long long>({1, 3, 4, 5, 10, 11, 12, 13})) 
+        == vector<int>({0, 1, 3, 4, 7}));
+}
+
+void librarychecker() {
+    int A, B;
+    cin >> A >> B;
+    cout << A + B << endl;
+}
+
 int main() {
-    long long N, K;
-    cin >> N >> K;
-    vector<long long> A(N);
-    for (int i = 0; i < N; i++) cin >> A[i];
-
-    vector<long long> nums(N + 1, 0);
-    long long score = 0;
-    auto add = [&](int i) -> void {
-        score += nums[A[i]];
-        nums[A[i]]++;
-    };
-    auto del = [&](int i) -> void {
-        nums[A[i]]--;
-        score -= nums[A[i]];
-    };
-    auto get = [&]() -> long long {
-        return score;
-    };
-    MongeShortestPathWithDEdges<long long> msp;
-    auto res = msp.solve(N, add, del, get, K, "monotone");  // we should use slide access
-    cout << res[N][K].first << endl;
+    my_test();
+    librarychecker();
 }

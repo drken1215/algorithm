@@ -29,6 +29,8 @@ vector<pair<VAL, int>> MonotoneMinima(int H, int W, const FUNC &f, const COMP &c
 - `H`, `W`：行列の行数と列数
 - `f(i, j)`：行列の $(i, j)$ 成分の値を返す関数
 - `cmp(a, b)`：$a$ が $b$ より小さいかどうかを判定する関数
+  - デフォルトの `cmp = std::less<VAL>` を指定すると、最左の argmin を取得する仕様になる
+  - `cmp = greater<VAL>` を指定すると、最左の argmin を取得する仕様になる
 - 返り値：受け取る変数を `res` として
   - `res[l].first`: $l$ 行目の最小値
   - `res[l].second`: $l$ 行目の値が最小となる最も左の列の番号
@@ -36,7 +38,7 @@ vector<pair<VAL, int>> MonotoneMinima(int H, int W, const FUNC &f, const COMP &c
 
 ## 問題例
 
-- [COLOCON 2018 Final C - スペースエクスプローラー高橋君](https://beta.atcoder.jp/contests/colopl2018-final-open/tasks/colopl2018_final_c)
+- [COLOCON 2018 Final C - スペースエクスプローラー高橋君](https://atcoder.jp/contests/colopl2018-final-open/tasks/colopl2018_final_c)
 
 ## 参考文献
 

@@ -10,7 +10,7 @@ DP が
 
 `dp[j] = min_{i < j} (dp[i] + func(i, j))`
 
-の形で表されるときに、`dp[0]` の値を初期条件として `dp[N]` の値を求めたいとする。ここで、
+の形で表されるときに、`dp[0] = 0` として `dp[N]` の値を求めたいとする。ここで、
 
 `g(j, i) = dp[i] + func(i, j)` 
 
@@ -30,9 +30,9 @@ DP が
   - その場合には、分割統治 Monotone Minima 法を適用できない
   - さらに、`g(j, i)` 全体が Monotone であっても、各再帰段階で Monotone Minima 法を適用する `g` の長方形部分行列が Monotone であるとは限らない
 - `g(j, i)` 全体が Totally Monotone であれば、各再帰段階で Monotone Minima 法を適用する `g` の長方形部分行列が Monotone であることが保証され、分割統治 Monotone Minima 法を適用できる
-- `func(i, j)` が Monge であるとき、`g(j, i) = dp[i] + func(i, j)` も Monge である (事実上の適用条件)
-
-上記のことから、多くの場合、コストが Monge 性を満たすときに適用できるアルゴリズムであるとされる。
+- `func(i, j)` が Monge であるとき、`g(j, i) = dp[i] + func(i, j)` も Monge である
+  - `func` の **Monge 性が「事実上の適用条件」である**といえる
+  - 辺のない部分のコストを `INF` とする使い方でも動作するが、Monge 性が壊れないように注意
 
 
 ## 仕様

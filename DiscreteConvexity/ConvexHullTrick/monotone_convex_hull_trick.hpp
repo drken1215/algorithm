@@ -18,6 +18,7 @@ using namespace std;
 template<
 class VAL, 
 class X = long long, 
+bool PREFER_SMALL_ID = true,
 class LARGE = conditional_t<is_floating_point_v<VAL> || is_floating_point_v<X>, long double, __int128_t>
 >
 struct MonotoneConvexHullTrick {
@@ -45,8 +46,7 @@ struct MonotoneConvexHullTrick {
         Line l(a, b, iter++);
         assert(lines.empty() || lines.back().a >= a);
         if (!lines.empty() && lines.back().a == a) {
-            // 傾きが等しい場合には下側の直線だけを残す
-            if (lines.back().b <= b) return;
+            if (prefer_left(LARGE(lines.back().b), LARGE(b))) return;
             lines.pop_back();
         }
         while ((int)lines.size() >= 2 && is_redundant(lines[(int)lines.size()-2], lines.back(), l)) {
@@ -62,8 +62,8 @@ struct MonotoneConvexHullTrick {
         int low = 0, high = size() - 1;
         while (low < high) {
             int mid = low + (high - low) / 2;
-            if (lines[mid].eval(x) >= lines[mid + 1].eval(x)) low = mid + 1;
-            else high = mid;
+            if (prefer_left(lines[mid].eval(x), lines[mid + 1].eval(x))) high = mid;
+            else low = mid + 1;
         }
         return {VAL(lines[low].eval(x)), lines[low].id};
     }
@@ -76,7 +76,7 @@ struct MonotoneConvexHullTrick {
         auto val = lines[0].eval(x);
         while ((int)lines.size() >= 2) {
             auto nval = lines[1].eval(x);
-            if (val < nval) break;
+            if (prefer_left(val, nval)) break;
             lines.pop_front();
             val = nval;
         }
@@ -90,6 +90,13 @@ private:
     deque<Line> lines;
     optional<X> last_x;
 
+    // 左側の直線と右側の直線の評価値を比較し、左側の直線を優先すべきかを判定する
+    static bool prefer_left(LARGE lval, LARGE rval) {
+        if constexpr (PREFER_SMALL_ID) return lval <= rval;
+        else return lval < rval;
+    }
+
+    // 直線 $l$ 挿入時に、直前に挿入した 2 直線 $p, q$ との位置関係を比較して、$q$ が不要であるかを判定する
     static bool is_redundant(const Line &p, const Line &q, const Line &l) {
         return (LARGE(p.a) - LARGE(q.a)) * (LARGE(l.b) - LARGE(q.b)) 
             <= (LARGE(q.a) - LARGE(l.a)) * (LARGE(q.b) - LARGE(p.b));

@@ -1,179 +1,153 @@
 #line 1 "sample.cpp"
-#define PROBLEM "https://codeforces.com/contest/868/problem/F"
+#define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
 
 #include <bits/stdc++.h>
-using namespace std;
-
-#line 3 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_enum_d_shortest_paths.hpp.html"
 #include <cassert>
 using namespace std;
 
-#line 2 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monotone_minima.hpp.html"
+#line 2 "https://drken1215.github.io/algorithm/DiscreteConvexity/ConvexHullTrick/monotone_convex_hull_trick.hpp.html"
 #include <cassert>
-#line 6 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monotone_minima.hpp.html"
+#line 5 "https://drken1215.github.io/algorithm/DiscreteConvexity/ConvexHullTrick/monotone_convex_hull_trick.hpp.html"
+#include <optional>
+#include <type_traits>
+#line 8 "https://drken1215.github.io/algorithm/DiscreteConvexity/ConvexHullTrick/monotone_convex_hull_trick.hpp.html"
 using namespace std;
 
-// find min_j f(i, j) for all i, by Monotone Minima, O(H + W log H)
-// f(i, j) must be monotone (argmin is not decreasing)
-// slide access OK
-template<class VAL, class FUNC, class COMP = std::less<VAL>> 
-void MonotoneMinimaRec(int hl, int hr, int wl, int wr, 
-const FUNC &f, vector<pair<VAL, int>> &res, const COMP &cmp = COMP()) {
-    if (hr - hl <= 0) return;
-    assert(wl < wr);
-    int hm = hl + (hr - hl) / 2, pos = wl;
-    VAL best = f(hm, wl);
-    for (int j = wl + 1; j < wr; j++) {
-        VAL val = f(hm, j);
-        if (cmp(val, best)) best = val, pos = j;
+// Convex Hull Trick
+/*
+    追加クエリの直線の傾きが単調減少 (単調非増加) の場合
+ 
+    - insert(a, b): add y = ax + b, ならし O(1)
+    - query(x): min_i{a[i]*x + b[i]}, O(log N)
+    - query_monotone(x): min_i{a[i]*x + b[i]}, ならし O(1), x も単調増加 (単調非減少) であることを仮定
+*/
+template<
+class VAL, 
+class X = long long, 
+bool PREFER_SMALL_ID = true,
+class LARGE = conditional_t<is_floating_point_v<VAL> || is_floating_point_v<X>, long double, __int128_t>
+>
+struct MonotoneConvexHullTrick {
+    struct Line {
+        VAL a, b;
+        int id = -1;  // function id
+        Line(VAL a, VAL b, int id = -1) : a(a), b(b), id(id) {}
+        LARGE eval(X x) const { return LARGE(a) * LARGE(x) + LARGE(b); }
+    };
+    
+    // constructors
+    explicit MonotoneConvexHullTrick(VAL inf = numeric_limits<VAL>::max() / 2) : INF(inf) {}
+
+    // basic functions
+    bool empty() const { return lines.empty(); }
+    int size() const { return (int)lines.size(); }  // 現在保持している候補直線数を返す
+    void clear() { 
+        iter = 0;
+        lines.clear();
+        last_x.reset();
     }
-    res[hm] = {best, pos};
-    MonotoneMinimaRec(hl, hm, wl, pos + 1, f, res, cmp);
-    MonotoneMinimaRec(hm + 1, hr, pos, wr, f, res, cmp);
-}
-
-template<class VAL, class FUNC, class COMP = std::less<VAL>> 
-vector<pair<VAL, int>> MonotoneMinima(int H, int W, const FUNC &f, const COMP &cmp = COMP()) {
-    assert(H >= 0 && W >= 0);
-    assert(H == 0 || W > 0);    
-    vector<pair<VAL, int>> res(H);
-    MonotoneMinimaRec(0, H, 0, W, f, res, cmp);
-    return res;
-}
-#line 3 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/smawk.hpp.html"
-#include <cassert>
-using namespace std;
-
-// find min_j f(i, j) for all i, by SMAWK, O(H + W)
-// f(i, j) must be totally monotone
-// slide access NG
-template<class VAL, class FUNC> void SMAWKRec
-(const vector<int> &X, const vector<int> &Y, const FUNC &f, vector<pair<VAL, int>> &res) {
-    if (X.empty()) return;
-
-    // Reduce Step
-    vector<int> X2, Y2;
-    for (auto y : Y) {
-        while (!Y2.empty()) {
-            int py = Y2.back(), x = X[(int)Y2.size() - 1];
-            if (f(x, y) >= f(x, py)) break;
-            Y2.pop_back();
+    
+    // insert(ax + b), in amortized O(1)
+    void insert(VAL a, VAL b) {
+        Line l(a, b, iter++);
+        assert(lines.empty() || lines.back().a >= a);
+        if (!lines.empty() && lines.back().a == a) {
+            if (prefer_left(LARGE(lines.back().b), LARGE(b))) return;
+            lines.pop_back();
         }
-        if (Y2.size() < X.size()) Y2.emplace_back(y);
-    }
-
-    // Recurse Step
-    for (int i = 1; i < (int)X.size(); i += 2) X2.emplace_back(X[i]);
-    SMAWKRec(X2, Y2, f, res);
-
-    // Interpolate Step
-    int p = 0;
-    for (int i = 0; i < (int)X.size(); i += 2) {
-        int lim = (i + 1 < (int)X.size() ? res[X[i + 1]].second : Y.back()), best = Y[p];
-        while (Y[p] < lim) {
-            p++;
-            if (f(X[i], Y[p]) < f(X[i], best)) best = Y[p];
+        while ((int)lines.size() >= 2 && is_redundant(lines[(int)lines.size()-2], lines.back(), l)) {
+            lines.pop_back();  // 不要な直線を捨てる
         }
-        res[X[i]] = {f(X[i], best), best};
+        lines.push_back(l);
     }
-}
-template<class VAL, class FUNC> vector<pair<VAL, int>> SMAWK(int H, int W, const FUNC &f) {
-    if (H == 0) return {};
-    assert(W > 0);
-    vector<pair<VAL, int>> res(H, make_pair(numeric_limits<VAL>::max() / 2, -1));
-    vector<int> X(H), Y(W);
-    for (int i = 0; i < H; i++) X[i] = i;
-    for (int j = 0; j < W; j++) Y[j] = j;
-    SMAWKRec(X, Y, f, res);
-    return res;
-}
-#line 8 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_enum_d_shortest_paths.hpp.html"
+    
+    // query(x), in O(log N)
+    pair<VAL, int> query(X x) const {
+        assert(!last_x || *last_x <= x);
+        if (lines.empty()) return {INF, -1};
+        int low = 0, high = size() - 1;
+        while (low < high) {
+            int mid = low + (high - low) / 2;
+            if (prefer_left(lines[mid].eval(x), lines[mid + 1].eval(x))) high = mid;
+            else low = mid + 1;
+        }
+        return {VAL(lines[low].eval(x)), lines[low].id};
+    }
+    
+    // クエリの単調性も成り立つ場合, in amortized O(1)
+    pair<VAL, int> query_monotone(X x) {
+        assert(!last_x || *last_x <= x);
+        last_x = x;
+        if (lines.empty()) return {INF, -1};
+        auto val = lines[0].eval(x);
+        while ((int)lines.size() >= 2) {
+            auto nval = lines[1].eval(x);
+            if (prefer_left(val, nval)) break;
+            lines.pop_front();
+            val = nval;
+        }
+        return {VAL(val), lines[0].id};
+    }
 
-// find the d-edges shortest path for d = 1, 2, ..., D, in O(ND)
-// vertex: 0, 1, 2, ..., N
-// f(i, j) must be Monge (Then, A(j, i) = dp[i] + f(i, j) is also Monge)
-// you can choose SMAWK (random access) or Monotone Minima (slide access)
-template<class VAL> struct MongeShortestPathWithDEdges {
+private:
+    // inner values
     VAL INF = numeric_limits<VAL>::max() / 2;
+    int iter = 0;
+    deque<Line> lines;
+    optional<X> last_x;
 
-    // solver (random access ver)
-    template<class FUNC> vector<vector<pair<VAL, int>>> solve(int N, const FUNC &f, int D, const string &solver = "smawk") {
-        assert(D <= N);
-        vector<vector<pair<VAL, int>>> res(N + 1, vector<pair<VAL, int>>(D + 1, make_pair(INF, -1)));
-        vector<VAL> dp(N + 1, INF);
-        res[0][0].first = 0, dp[0] = 0;
-        auto f2 = [&](int i, int j) -> VAL { return (j < i ? dp[j] + f(j, i) : INF); };
-        for (int d = 1; d <= D; d++) {
-            vector<pair<VAL, int>> tmp;
-            if (solver == "smawk") tmp = SMAWK<VAL>(N + 1, N + 1, f2);
-            else if (solver == "monotone") tmp = MonotoneMinima<VAL>(N + 1, N + 1, f2);
-            else {
-                cout << "no solver" << endl;
-                assert(true);
-            } 
-            for (int i = d; i <= N; i++) {
-                dp[i] = tmp[i].first;
-                res[i][d] = tmp[i];
-            }
-        }
-        return res;
+    // 左側の直線と右側の直線の評価値を比較し、左側の直線を優先すべきかを判定する
+    static bool prefer_left(LARGE lval, LARGE rval) {
+        if constexpr (PREFER_SMALL_ID) return lval <= rval;
+        else return lval < rval;
     }
 
-    // solver (slide access ver)
-    template<class ADD, class DEL, class GETCOST> vector<vector<pair<VAL, int>>> solve
-    (int N, const ADD &add, const DEL &del, const GETCOST &get, int D, const string &solver = "monotone") {
-        assert(D <= N);
-        vector<vector<pair<VAL, int>>> res(N + 1, vector<pair<VAL, int>>(D + 1, make_pair(INF, -1)));
-        vector<VAL> dp(N + 1, INF);
-        res[0][0].first = 0, dp[0] = 0;
-        int left = 0, right = 0;
-        auto f = [&](int i, int j) -> long long {
-            while (left < i) del(left++);
-            while (i < left) add(--left);
-            while (right < j) add(right++);
-            while (j < right) del(--right);
-            return get();
-        };
-        auto f2 = [&](int i, int j) -> VAL { return (j < i ? dp[j] + f(j, i) : INF); };
-        for (int d = 1; d <= D; d++) {
-            vector<pair<VAL, int>> tmp;
-            if (solver == "monotone") tmp = MonotoneMinima<VAL>(N + 1, N + 1, f2);
-            else {
-                cout << "no solver" << endl;
-                assert(true);
-            } 
-            for (int i = d; i <= N; i++) {
-                dp[i] = tmp[i].first;
-                res[i][d] = tmp[i];
-            }
-        }
-        return res;
+    // 直線 $l$ 挿入時に、直前に挿入した 2 直線 $p, q$ との位置関係を比較して、$q$ が不要であるかを判定する
+    static bool is_redundant(const Line &p, const Line &q, const Line &l) {
+        return (LARGE(p.a) - LARGE(q.a)) * (LARGE(l.b) - LARGE(q.b)) 
+            <= (LARGE(q.a) - LARGE(l.a)) * (LARGE(q.b) - LARGE(p.b));
     }
 };
-#line 7 "sample.cpp"
+#line 8 "sample.cpp"
 
-// Codeforces Round 438 (Div. 1 + Div. 2 combined) F. Yet Another Minimization Problem
-// by Monge 単一始点 d-辺最短路の d = 1, 2, ..., D における列挙 (by SMAWK 法, in O(ND))
+vector<int> solve(int N, long long C, vector<long long> H) {
+    // dp[i]: 頂点 i から終点までの最短距離
+    vector<long long> dp(N);
+
+    // nxt[i]: 辞書順最小の最短路における次頂点
+    vector<int> nxt(N, -1);
+
+    // 最大 ID を優先
+    MonotoneConvexHullTrick<long long, long long, false> cht;
+    for (int i = N - 1; i >= 0; --i) {
+        if (i == N - 1) {
+            dp[i] = 0;
+        } else {
+            auto [val, id] = cht.query_monotone(-H[i]);
+            dp[i] = val + H[i] * H[i] + C;
+            nxt[i] = N - 1 - id;  // 挿入時の ID を元の頂点番号に変換
+        }
+        cht.insert(H[i] * 2, dp[i] + H[i] * H[i]);
+    }
+    vector<int> path;
+    for (int v = 0; v != -1; v = nxt[v]) {
+        path.push_back(v);
+    }
+    return path;
+}
+
+void my_test() {
+    assert(solve(8, 5, vector<long long>({1, 3, 4, 5, 10, 11, 12, 13})) 
+        == vector<int>({-1, 1, 3, 4, 7}));
+}
+
+void librarychecker() {
+    int A, B;
+    cin >> A >> B;
+    cout << A + B << endl;
+}
+
 int main() {
-    long long N, K;
-    cin >> N >> K;
-    vector<long long> A(N);
-    for (int i = 0; i < N; i++) cin >> A[i];
-
-    vector<long long> nums(N + 1, 0);
-    long long score = 0;
-    auto add = [&](int i) -> void {
-        score += nums[A[i]];
-        nums[A[i]]++;
-    };
-    auto del = [&](int i) -> void {
-        nums[A[i]]--;
-        score -= nums[A[i]];
-    };
-    auto get = [&]() -> long long {
-        return score;
-    };
-    MongeShortestPathWithDEdges<long long> msp;
-    auto res = msp.solve(N, add, del, get, K, "monotone");  // we should use slide access
-    cout << res[N][K].first << endl;
+    my_test();
+    librarychecker();
 }

@@ -6,7 +6,7 @@
 using namespace std;
 
 // find min_j f(i, j) for all i, by Monotone Minima, O(H + W log H)
-// f(i, j) must be monotone (argmin is not decreasing)
+// f(i, j) must be monotone (the leftmost argmin is not decreasing)
 // slide access OK
 template<class VAL, class FUNC, class COMP = std::less<VAL>> 
 void MonotoneMinimaRec(int hl, int hr, int wl, int wr, 
