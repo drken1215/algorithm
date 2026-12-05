@@ -194,7 +194,7 @@
     "tests/yukicoder/yukicoder_0952_monge_d_enum_shortest_path.test.cpp": "0dbb23b8f89c5a8be47ce93b1d36520738d87626d321b12e3db354512cf40490"
   },
   "tests/yukicoder/yukicoder_0952_monotone_convex_hull_trick.test.cpp": {
-    "DiscreteConvexity/ConvexHullTrick/monotone_convex_hull_trick.hpp": "51ac9153fcb355fe8b267cf1a1080bd87440bd0f30e6cbcf5f015bde653dd4a6",
+    "DiscreteConvexity/ConvexHullTrick/monotone_convex_hull_trick.hpp": "b013c948e1826d94b5bc4829783c7ef205cbf81a3b4fc248f559649e1bae8523",
     "Others/int128.hpp": "f9e2ba488953718d5c2a51c3e79de13f46c749f81b6030d161a26dfb2bd6332b",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
     "tests/yukicoder/yukicoder_0952_monotone_convex_hull_trick.test.cpp": "f22e452a04eaffd7318fae212234e6b8a0fe5328152336e1603bc7fd89a7b469"
@@ -247,7 +247,7 @@
     "tests/yukicoder/yukicoder_2546_cht_general_and_M_convex_priority_queue.test.cpp": "a7e11a9044a4ee6e0b0dfcbe655344a4a7832a1dc2476ef5363f915dde5a22bd"
   },
   "tests/yukicoder/yukicoder_2546_cht_line_and_M_convex_priority_queue.test.cpp": {
-    "DiscreteConvexity/ConvexHullTrick/monotone_convex_hull_trick.hpp": "51ac9153fcb355fe8b267cf1a1080bd87440bd0f30e6cbcf5f015bde653dd4a6",
+    "DiscreteConvexity/ConvexHullTrick/monotone_convex_hull_trick.hpp": "b013c948e1826d94b5bc4829783c7ef205cbf81a3b4fc248f559649e1bae8523",
     "Others/infty.hpp": "97fcc05cc497b4d5717a77ffeb8dcca647560010f4bb252a6343278cee145e65",
     "Others/macro.hpp": "5f207c05163426fa52d449e2129f56f54824f40025fc6b0ab149dec7363aa64f",
     "Others/stl_container_stream.hpp": "b80dd1236f19d137f9eb5f4976f57b7f2309d6f90f5a89f3aa1d7841f13e21dd",

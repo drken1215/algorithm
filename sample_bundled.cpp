@@ -1,99 +1,29 @@
 #line 1 "sample.cpp"
-#define PROBLEM "https://yukicoder.me/problems/no/952"
+#define PROBLEM "https://atcoder.jp/contests/dp/tasks/dp_z"
 
+#line 2 "https://drken1215.github.io/algorithm/Others/infty.hpp.html"
 #include <bits/stdc++.h>
-using namespace std;
-
-#line 3 "https://drken1215.github.io/algorithm/Others/int128.hpp.html"
 #include <cassert>
 using namespace std;
 
-// int 128
-using i128 = __int128;
-i128 to_integer(const string &s) {
-    i128 res = 0;
-    for (auto c : s) {
-         if (isdigit(c)) res = res * 10 + (c - '0');
-    }
-    if (s[0] == '-') res *= -1;
-    return res;
-}
-istream& operator >> (istream &is, i128 &x) {
-    string s;
-    is >> s;
-    x = to_integer(s);
-    return is;
-}
-ostream& operator << (ostream &os, const i128 &x) {
-    i128 ax = (x >= 0 ? x : -x);
-    char buffer[128];
-    char *d = end(buffer);
-    do {
-        d--;
-        *d = "0123456789"[ax % 10];
-        ax /= 10;
-    } while (ax != 0);
-    if (x < 0) {
-        d--;
-        *d = '-';
-    }
-    int len = end(buffer) - d;
-    if (os.rdbuf()->sputn(d, len) != len) {
-        os.setstate(ios_base::badbit);
-    }
-    return os;
-}
-template <class T, enable_if_t<is_same_v<T, i128>, int> = 0>
-constexpr i128 abs(T x) {
-  return x < 0 ? -x : x;
-}
-constexpr i128 gcd(i128 a, i128 b) {
-  while (b != 0) {
-    i128 c = a % b;
-    a = b, b = c;
-  }
-  return abs(a);
-}
-
-// uint 128
-using u128 = __uint128_t;
-u128 to_uinteger(const string &s) {
-    u128 res = 0;
-    for (auto c : s) {
-         if (isdigit(c)) res = res * 10 + (c - '0');
-    }
-    return res;
-}
-istream& operator >> (istream &is, u128 &x) {
-    string s;
-    is >> s;
-    x = to_uinteger(s);
-    return is;
-}
-ostream& operator << (ostream &os, const u128 &x) {
-    u128 ax = x;
-    char buffer[128];
-    char *d = end(buffer);
-    do {
-        d--;
-        *d = "0123456789"[ax % 10];
-        ax /= 10;
-    } while (ax != 0);
-    if (x < 0) {
-        d--;
-        *d = '-';
-    }
-    int len = end(buffer) - d;
-    if (os.rdbuf()->sputn(d, len) != len) {
-        os.setstate(ios_base::badbit);
-    }
-    return os;
-}
+template<class T> constexpr T INFTY = [] {
+    static_assert(!std::is_same_v<T, T>, "INFTY<T> is not defined");
+    return T{};
+}();
+template<> constexpr int INFTY<int> = numeric_limits<int>::max() / 2;
+template<> constexpr long long INFTY<long long> = numeric_limits<long long>::max() / 2;
+template<> constexpr __int128 INFTY<__int128> = numeric_limits<__int128>::max() / 2;
+template<> constexpr uint32_t INFTY<uint32_t> = (uint32_t)INFTY<int>;
+template<> constexpr uint64_t INFTY<uint64_t> = (uint64_t)INFTY<long long>;
+template<> constexpr unsigned __int128 INFTY<unsigned __int128> = INFTY<__int128>;
+template<> constexpr double INFTY<double> = (double)INFTY<__int128>;
+template<> constexpr long double INFTY<long double> = (long double)INFTY<__int128>;
 #line 2 "https://drken1215.github.io/algorithm/DiscreteConvexity/ConvexHullTrick/monotone_convex_hull_trick.hpp.html"
 #include <cassert>
 #line 5 "https://drken1215.github.io/algorithm/DiscreteConvexity/ConvexHullTrick/monotone_convex_hull_trick.hpp.html"
 #include <optional>
 #include <type_traits>
+#line 8 "https://drken1215.github.io/algorithm/DiscreteConvexity/ConvexHullTrick/monotone_convex_hull_trick.hpp.html"
 using namespace std;
 
 // Convex Hull Trick
@@ -107,7 +37,7 @@ using namespace std;
 template<
 class VAL, 
 class X = long long, 
-class LARGE = conditional_t<std::is_floating_point_v<VAL> || std::is_floating_point_v<X>, long double, __int128_t>
+class LARGE = conditional_t<is_floating_point_v<VAL> || is_floating_point_v<X>, long double, __int128_t>
 >
 struct MonotoneConvexHullTrick {
     struct Line {
@@ -123,7 +53,11 @@ struct MonotoneConvexHullTrick {
     // basic functions
     bool empty() const { return lines.empty(); }
     int size() const { return (int)lines.size(); }  // 現在保持している候補直線数を返す
-    void clear() { iter = 0, lines.clear(), last_x.reset(); }
+    void clear() { 
+        iter = 0;
+        lines.clear();
+        last_x.reset();
+    }
     
     // insert(ax + b), in amortized O(1)
     void insert(VAL a, VAL b) {
@@ -180,46 +114,34 @@ private:
             <= (LARGE(q.a) - LARGE(l.a)) * (LARGE(q.b) - LARGE(p.b));
     }
 };
-#line 8 "sample.cpp"
+#line 5 "sample.cpp"
 
-// yukicoder No.952 危険な火薬庫
+// AtCoder EDPC Z - Frog 3
 /*
-    末尾にドアを追加する。
-    ノード 0, 1, ..., N, N+1
-    f(i, j) = (S[j-1] - S[i])^2
-    選ぶドアが k 個 → 区間の個数は、N+1-k
+    H は単調増加数列
+    chmin(dp[j], dp[i] + (H[j] - H[i])^2 + C)
+    i -> j のコスト：(H[j] - H[i])^2 ...... 差の凸関数は Monge
+    スタート: 0, ゴール: N-1
 */
 int main() {
-    int N;
-    cin >> N;
-    N++;
-    vector<i128> A(N, 0), S(N+1, 0);
-    for (int i = 0; i < N; i++) {
-        if (i) cin >> A[i];
-        S[i+1] = S[i] + A[i];
+    long long N, C;
+    cin >> N >> C;
+    vector<long long> H(N), dp2(N, INFTY<long long>);
+    for (int i = 0; i < N; i++) cin >> H[i];
+
+    /*
+    　　dp[i] = min_j(dp[j] + (H[j] - H[i])² + C)
+    　　dp2[i] = dp[i] + H[i]² とすると
+    　　dp2[i] = min_j(-2 H[j] × H[i] + dp2[j]) + 2 H[i]² + C
+    */
+    dp2[0] = H[0] * H[0];
+    MonotoneConvexHullTrick<long long> cht;
+    cht.insert(-H[0] * 2, dp2[0]);
+    for (int i = 1; i < N; i++) {
+        auto [val, id] = cht.query_monotone(H[i]);
+        dp2[i] = min(dp2[i], val + H[i] * H[i] * 2 + C);
+        cht.insert(-H[i] * 2, dp2[i]);
     }
-
-    vector chts(N+1, MonotoneConvexHullTrick<i128>());
-    
-    i128 INF = i128(1)<<100;
-    vector dp(N+1, vector(N+1, INF));
-
-    auto push = [&](int i, int j) -> void {
-        if (i-1 >= 0) chts[i-j].insert(-S[i]*2, S[i]*S[i] + dp[i-1][j]);
-    };
-
-    dp[0][0] = 0;
-    push(0, 0);
-
-    for (int i = 1; i <= N; i++) {
-        for (int j = 0; j < i; j++) {
-            dp[i][j] = min(dp[i][j], dp[i-1][j]);
-            dp[i][j] = min(dp[i][j], chts[i-j].query_monotone(S[i]).first + S[i] * S[i]);
-            push(i, j);
-        }
-    }
-
-    for (int k = 1; k < N; k++) {
-        cout << dp[N][k] << endl;
-    }
+    long long res = dp2[N-1] - H[N-1] * H[N-1];
+    cout << res << endl;
 }

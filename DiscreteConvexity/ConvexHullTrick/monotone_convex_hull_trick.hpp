@@ -4,6 +4,7 @@
 #include <limits>
 #include <optional>
 #include <type_traits>
+#include <utility>
 using namespace std;
 
 // Convex Hull Trick
@@ -17,7 +18,7 @@ using namespace std;
 template<
 class VAL, 
 class X = long long, 
-class LARGE = conditional_t<std::is_floating_point_v<VAL> || std::is_floating_point_v<X>, long double, __int128_t>
+class LARGE = conditional_t<is_floating_point_v<VAL> || is_floating_point_v<X>, long double, __int128_t>
 >
 struct MonotoneConvexHullTrick {
     struct Line {
@@ -33,7 +34,11 @@ struct MonotoneConvexHullTrick {
     // basic functions
     bool empty() const { return lines.empty(); }
     int size() const { return (int)lines.size(); }  // 現在保持している候補直線数を返す
-    void clear() { iter = 0, lines.clear(), last_x.reset(); }
+    void clear() { 
+        iter = 0;
+        lines.clear();
+        last_x.reset();
+    }
     
     // insert(ax + b), in amortized O(1)
     void insert(VAL a, VAL b) {

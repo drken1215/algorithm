@@ -1,5 +1,5 @@
 ---
-title: General Li Chao Tree (一般関数対応)
+title: General Li Chao Tree (一般関数の区間挿入対応, in O(log^2 X))
 documentation_of: ./general_li_chao_tree.hpp
 ---
 
@@ -67,7 +67,7 @@ DynamicGeneralLiChaoTree<long long, decltype(make_func(0, 0))> cht(LX, RX);
 cht.insert_segment(make_func(a, b), l, r);
 
 // クエリ取得
-auto [res, id] = cht.query(p);
+auto [res, id] = cht.query(x);
 ```
 
 
@@ -114,7 +114,7 @@ DynamicGeneralLiChaoTree<long long, decltype(make_func(0, 0))> cht(xs);
 cht.insert_segment(make_func(a, b), l, r);
 
 // クエリ取得
-auto [res, id] = cht.query(p);
+auto [res, id] = cht.query(x);
 ```
 
 
