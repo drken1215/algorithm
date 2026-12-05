@@ -38,7 +38,7 @@ int main() {
     for (int i = 1; i <= N; i++) {
         for (int j = 0; j < i; j++) {
             dp[i][j] = min(dp[i][j], dp[i-1][j]);
-            dp[i][j] = min(dp[i][j], chts[i-j].query_monotone(S[i]) + S[i] * S[i]);
+            dp[i][j] = min(dp[i][j], chts[i-j].query_monotone(S[i]).first + S[i] * S[i]);
             push(i, j);
         }
     }

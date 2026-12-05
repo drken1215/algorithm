@@ -1,46 +1,49 @@
-#define PROBLEM "https://yukicoder.me/problems/no/2764"
+#define PROBLEM "https://yukicoder.me/problems/no/952"
 
 #include <bits/stdc++.h>
 using namespace std;
 
-#include "template.hpp"
-#include "graph.hpp"
-#include "dijkstra.hpp"
-#include "general_li_chao_tree.hpp"
+#include "int128.hpp"
+#include "monotone_convex_hull_trick.hpp"
 
+// yukicoder No.952 危険な火薬庫
+/*
+    末尾にドアを追加する。
+    ノード 0, 1, ..., N, N+1
+    f(i, j) = (S[j-1] - S[i])^2
+    選ぶドアが k 個 → 区間の個数は、N+1-k
+*/
 int main() {
-    ll N, M, MAX = 1LL << 31;
-    cin >> N >> M;
-    vll W(N);
-    cin >> W;
-    Graph<ll> G(N);
-    REP(i, M) {
-        ll u, v, w;
-        cin >> u >> v >> w, u--, v--;
-        G.add_bidirected_edge(u, v, w);
+    int N;
+    cin >> N;
+    N++;
+    vector<i128> A(N, 0), S(N+1, 0);
+    for (int i = 0; i < N; i++) {
+        if (i) cin >> A[i];
+        S[i+1] = S[i] + A[i];
     }
 
-    // dp1 step
-    Dijkstra dijkstra(G, 0);
-    vll dp = dijkstra.get_dp();
-    auto make_func = [&](ll a, ll b) {
-        return [&, a, b](ll x) -> ll {
-            return a * x + b;
-        };
+    vector chts(N+1, MonotoneConvexHullTrick<i128>());
+    
+    i128 INF = i128(1)<<100;
+    vector dp(N+1, vector(N+1, INF));
+
+    auto push = [&](int i, int j) -> void {
+        if (i-1 >= 0) chts[i-j].insert(-S[i]*2, S[i]*S[i] + dp[i-1][j]);
     };
-    DynamicGeneralLiChaoTree<ll, decltype(make_func(0, 0))> cht(0, MAX);
-    for (int v = 0; v < N; v++) {
-        cht.insert(make_func(W[v], dp[v]));
+
+    dp[0][0] = 0;
+    push(0, 0);
+
+    for (int i = 1; i <= N; i++) {
+        for (int j = 0; j < i; j++) {
+            dp[i][j] = min(dp[i][j], dp[i-1][j]);
+            dp[i][j] = min(dp[i][j], chts[i-j].query_monotone(S[i]).first + S[i] * S[i]);
+            push(i, j);
+        }
     }
 
-    // dp1 -> dp2
-    vll dp2(N, INFTY<ll>);
-    for (int v = 0; v < N; v++) {
-        chmin(dp2[v], cht.query(W[v]).first);
+    for (int k = 1; k < N; k++) {
+        cout << dp[N][k] << endl;
     }
-
-    // dp2 step
-    dp2 = dijkstra.solve(G, dp2);
-    ll res = min(dp[N-1], dp2[N-1]);
-    cout << res << endl;
 }

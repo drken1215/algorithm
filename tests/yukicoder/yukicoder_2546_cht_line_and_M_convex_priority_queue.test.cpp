@@ -29,7 +29,7 @@ int main() {
     for (auto i : ids) cht.insert(-PD[i], PD[i] - PA[i] * 2);
     plus[0] = minus[0] = 0;
     for (int m = 1; m <= M; m++) {
-        if (PA.size()) plus[m] = -cht.query_monotone(m) * m / 2;
+        if (PA.size()) plus[m] = -cht.query_monotone(m).first * m / 2;
         if (!que.empty()) {
             auto [s, d] = que.top();
             que.pop();

@@ -12,6 +12,6 @@ int main() {
     for (int i = 0; i < N; ++i) cin >> a[i];
     MonotoneConvexHullTrick<long long> cht;
     for (long long i = 0; i < N; ++i) cht.insert(-2LL * i, a[i] + i*i);
-    for (long long i = 0; i < N; ++i) res[i] = cht.query_monotone(i) + i*i;
+    for (long long i = 0; i < N; ++i) res[i] = cht.query_monotone(i).first + i*i;
     for (int i = 0; i < N; ++i) cout << res[i] << endl;
 }
