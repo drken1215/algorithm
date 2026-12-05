@@ -1,25 +1,36 @@
 ---
-title: Monotone 単一始点最短路問題 (D&D Monotone Minima, in $O(N \log^{2} N)$)
+title: Monotone 単一始点最短路問題 (分割統治 Monotone Minima 法, in $O(N \log^{2} N)$)
 documentation_of: ./dd_monotone_minima.hpp
 ---
 
 ## 概要
-Monotone Minima 法に対して、オンライン・オフライン変換を施して得られる分割統治 Monotone Minima 法。単一始点最短路問題を解く。
+Monotone Minima 法に対して、オンライン・オフライン変換を施して得られる分割統治 Monotone Minima 法。
 
 DP が
 
 `dp[j] = min_{i < j} (dp[i] + func(i, j))`
 
-の形で表されるとする。ここで、
+の形で表されるときに、`dp[0]` の値を初期条件として `dp[N]` の値を求めたいとする。ここで、
 
 `g(j, i) = dp[i] + func(i, j)` 
 
-が Monotone であるならば、上記の DP が分割統治 Monotone Minima 法によって、$O(N \log^{2} N)$ の計算量で DP テーブルを求めることができる。
+とする。
+
+分割統治 Monotone Minima 法の各再帰段階で Monotone Minima 法を適用する $g$ の長方形部分行列が Monotone であるならば、$O(N \log^{2} N)$ の計算量で DP テーブルを求めることができる。
+
+なお、上記の DP は、次の DAG 上で頂点 0 を始点とする単一始点最短路問題を解くものともみなせる。
+
+- 頂点：$0, 1, 2, \dots, N$ の $N+1$ 個
+- 辺：$0 \le i < j \le N$ となる $i, j$ に対して、重み $f(i, j)$ の有向辺が張られている
+
 
 ## 注意点
 
 - `func(i, j)` が Monotone であっても、`g(j, i) = dp[i] + func(i, j)` が Monotone であるとは限らない
-- `func(i, j)` が Monge であるとき、`g(j, i) = dp[i] + func(i, j)` も Monge である
+  - その場合には、分割統治 Monotone Minima 法を適用できない
+  - さらに、`g(j, i)` 全体が Monotone であっても、各再帰段階で Monotone Minima 法を適用する `g` の長方形部分行列が Monotone であるとは限らない
+- `g(j, i)` 全体が Totally Monotone であれば、各再帰段階で Monotone Minima 法を適用する `g` の長方形部分行列が Monotone であることが保証され、分割統治 Monotone Minima 法を適用できる
+- `func(i, j)` が Monge であるとき、`g(j, i) = dp[i] + func(i, j)` も Monge である (事実上の適用条件)
 
 上記のことから、多くの場合、コストが Monge 性を満たすときに適用できるアルゴリズムであるとされる。
 
@@ -41,7 +52,7 @@ template<class VAL> struct DDMonotoneMinima;
   - `dp[v]`: 頂点 $0$ から頂点 $v$ への最短路の重み
   - `cnt[v]`: 頂点 $0$ から頂点 $v$ への最短路に含まれる辺の本数
   - `prev[v]`: 頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
-- メンバ関数 `reconstruct()` を呼ぶことで、頂点 $0$ から頂点 $N$ への最短路が復元される
+- メンバ関数 `reconstruct(v)` を呼ぶことで、頂点 $0$ から頂点 $v$ への最短路が復元される
 
 
 ### ランダムアクセス版
@@ -65,6 +76,8 @@ template<class ADD, class DEL, class GETCOST> vector<vector<pair<VAL, int>>> sol
 - 関数 `add(i)`: 辺 $(l, r)$ のコストが、区間 $[l, r)$ についての値に対応するとして、区間に index $i$ の分を追加するときのコストの差分を記述する関数
 - 関数 `del(i)`: 辺 $(l, r)$ のコストが、区間 $[l, r)$ についての値に対応するとして、区間から index $i$ の分を削除するときのコストの差分を記述する関数
 - 関数 `get()`: 辺 $(l, r)$ のコストを返す関数
+
+呼び出し時には、空区間に対応する状態に初期化しておく。
 
 
 ## 問題例

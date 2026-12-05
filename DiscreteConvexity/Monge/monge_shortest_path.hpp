@@ -66,7 +66,7 @@ template<class VAL> struct MongeShortestPath {
             };
             res = opt.solve(N, f);
             dp = opt.dp, cnt = opt.cnt, prev = opt.prev;
-        }else {
+        } else {
             cout << "no solver" << endl;
             assert(true);
         }

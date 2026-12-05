@@ -1,25 +1,34 @@
 #pragma once
-#include <bits/stdc++.h>
 #include <cassert>
+#include <functional>
+#include <utility>
+#include <vector>
 using namespace std;
 
 // find min_j f(i, j) for all i, by Monotone Minima, O(H + W log H)
 // f(i, j) must be monotone (argmin is not decreasing)
 // slide access OK
-template<class VAL, class FUNC> void MonotoneMinimaRec
-(int HL, int HR, int WL, int WR, const FUNC &f, vector<pair<VAL, int>> &res) {
-    if (HR - HL <= 0) return;
-    int HM = (HL + HR) / 2;
-    res[HM].second = WL;
-    for (int i = WL; i < WR; i++) {
-        VAL val = f(HM, i);
-        if (res[HM].first > val) res[HM] = make_pair(val, i);
+template<class VAL, class FUNC, class COMP = std::less<VAL>> 
+void MonotoneMinimaRec(int hl, int hr, int wl, int wr, 
+const FUNC &f, vector<pair<VAL, int>> &res, const COMP &cmp = COMP()) {
+    if (hr - hl <= 0) return;
+    assert(wl < wr);
+    int hm = hl + (hr - hl) / 2, pos = wl;
+    VAL best = f(hm, wl);
+    for (int j = wl + 1; j < wr; j++) {
+        VAL val = f(hm, j);
+        if (cmp(val, best)) best = val, pos = j;
     }
-    MonotoneMinimaRec(HL, HM, WL, res[HM].second + 1, f, res);
-    MonotoneMinimaRec(HM + 1, HR, res[HM].second, WR, f, res);
+    res[hm] = {best, pos};
+    MonotoneMinimaRec(hl, hm, wl, pos + 1, f, res, cmp);
+    MonotoneMinimaRec(hm + 1, hr, pos, wr, f, res, cmp);
 }
-template<class VAL, class FUNC> vector<pair<VAL, int>> MonotoneMinima(int H, int W, const FUNC &f) {
-    vector<pair<VAL, int>> res(H, make_pair(numeric_limits<VAL>::max() / 2, -1));
-    MonotoneMinimaRec(0, H, 0, W, f, res);
+
+template<class VAL, class FUNC, class COMP = std::less<VAL>> 
+vector<pair<VAL, int>> MonotoneMinima(int H, int W, const FUNC &f, const COMP &cmp = COMP()) {
+    assert(H >= 0 && W >= 0);
+    assert(H == 0 || W > 0);    
+    vector<pair<VAL, int>> res(H);
+    MonotoneMinimaRec(0, H, 0, W, f, res, cmp);
     return res;
 }

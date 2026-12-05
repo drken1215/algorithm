@@ -1,34 +1,32 @@
-#define PROBLEM "https://atcoder.jp/contests/dp/tasks/dp_z"
+#define PROBLEM "https://codeforces.com/contest/868/problem/F"
 
-#include "infty.hpp"
-#include "monotone_convex_hull_trick.hpp"
+#include <bits/stdc++.h>
+using namespace std;
 
-// AtCoder EDPC Z - Frog 3
-/*
-    H は単調増加数列
-    chmin(dp[j], dp[i] + (H[j] - H[i])^2 + C)
-    i -> j のコスト：(H[j] - H[i])^2 ...... 差の凸関数は Monge
-    スタート: 0, ゴール: N-1
-*/
+#include "monge_enum_d_shortest_paths.hpp"
+
+// Codeforces Round 438 (Div. 1 + Div. 2 combined) F. Yet Another Minimization Problem
+// by Monge 単一始点 d-辺最短路の d = 1, 2, ..., D における列挙 (by SMAWK 法, in O(ND))
 int main() {
-    long long N, C;
-    cin >> N >> C;
-    vector<long long> H(N), dp2(N, INFTY<long long>);
-    for (int i = 0; i < N; i++) cin >> H[i];
+    long long N, K;
+    cin >> N >> K;
+    vector<long long> A(N);
+    for (int i = 0; i < N; i++) cin >> A[i];
 
-    /*
-    　　dp[i] = min_j(dp[j] + (H[j] - H[i])² + C)
-    　　dp2[i] = dp[i] + H[i]² とすると
-    　　dp2[i] = min_j(-2 H[j] × H[i] + dp2[j]) + 2 H[i]² + C
-    */
-    dp2[0] = H[0] * H[0];
-    MonotoneConvexHullTrick<long long> cht;
-    cht.insert(-H[0] * 2, dp2[0]);
-    for (int i = 1; i < N; i++) {
-        auto [val, id] = cht.query_monotone(H[i]);
-        dp2[i] = min(dp2[i], val + H[i] * H[i] * 2 + C);
-        cht.insert(-H[i] * 2, dp2[i]);
-    }
-    long long res = dp2[N-1] - H[N-1] * H[N-1];
-    cout << res << endl;
+    vector<long long> nums(N + 1, 0);
+    long long score = 0;
+    auto add = [&](int i) -> void {
+        score += nums[A[i]];
+        nums[A[i]]++;
+    };
+    auto del = [&](int i) -> void {
+        nums[A[i]]--;
+        score -= nums[A[i]];
+    };
+    auto get = [&]() -> long long {
+        return score;
+    };
+    MongeShortestPathWithDEdges<long long> msp;
+    auto res = msp.solve(N, add, del, get, K, "monotone");  // we should use slide access
+    cout << res[N][K].first << endl;
 }

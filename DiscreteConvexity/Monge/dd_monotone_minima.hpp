@@ -22,7 +22,7 @@ template<class VAL> struct DDMonotoneMinima {
     template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f) {
         dp.assign(N + 1, INF);
         cnt.assign(N + 1, CNT_INF);
-        prev.assign(N + 1, 0);
+        prev.assign(N + 1, -1);
         dp[0] = 0, cnt[0] = 0;
         vector<pair<VAL, int>> res(N + 1, make_pair(INF, -1));
         vector<pair<VAL, int>> tmp(N + 1, make_pair(INF, -1));
@@ -32,7 +32,6 @@ template<class VAL> struct DDMonotoneMinima {
             if (right - left <= 1) return;
             int mid = (left + right) / 2;
             rec(rec, left, mid);
-            for (int i = mid; i < right; i++) tmp[i] = {INF, -1};
             MonotoneMinimaRec(mid, right, left, mid, f2, tmp);
             for (int i = mid; i < right; i++) if (tmp[i].first < res[i].first) res[i] = tmp[i];
             rec(rec, mid, right);
@@ -50,23 +49,28 @@ template<class VAL> struct DDMonotoneMinima {
     template<class ADD, class DEL, class GETCOST> vector<pair<VAL, int>> solve
     (int N, const ADD &add, const DEL &del, const GETCOST &get) {
         int left = 0, right = 0;
-        auto f = [&](int i, int j) -> long long {
-            while (left < i) del(left++);
+        auto f = [&](int i, int j) -> VAL {
+            assert(i <= j);
             while (i < left) add(--left);
             while (right < j) add(right++);
+            while (left < i) del(left++);
             while (j < right) del(--right);
             return get();
         };
-        auto f2 = [&](int i, int j) -> VAL { return (j < i ? dp[j] + f(j, i) : INF); };
-        return solve(N, f2);
+        return solve(N, f);
     }
 
     // reconstruct the shortest path
-    vector<int> reconstruct() {
-        int N = (int)dp.size() - 1;
+    vector<int> reconstruct(int v = -1) const {
+        if (dp.empty()) return {};
+        if (v == -1) v = (int)dp.size() - 1;
+        assert(0 <= v && v < (int)dp.size());
+        if (dp[v] == INF) return {};
         vector<int> path;
-        for (int v = N; v > 0; v = prev[v]) path.emplace_back(v);
-        path.emplace_back(0);
+        while (v != -1) {
+            path.emplace_back(v);
+            v = prev[v];
+        }
         reverse(path.begin(), path.end());
         return path;
     }

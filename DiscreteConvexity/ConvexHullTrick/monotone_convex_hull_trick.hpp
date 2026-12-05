@@ -12,8 +12,8 @@ using namespace std;
     追加クエリの直線の傾きが単調減少 (単調非増加) の場合
  
     - insert(a, b): add y = ax + b, ならし O(1)
-    - query(x): min_i{a[i]*x + b}, O(log N)
-    - query_monotone(x): min_i{a[i]*x + b}, ならし O(1), x も単調増加 (単調非減少) であることを仮定
+    - query(x): min_i{a[i]*x + b[i]}, O(log N)
+    - query_monotone(x): min_i{a[i]*x + b[i]}, ならし O(1), x も単調増加 (単調非減少) であることを仮定
 */
 template<
 class VAL, 
