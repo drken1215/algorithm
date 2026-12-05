@@ -1,0 +1,60 @@
+/* Shared layout for the algorithm documentation site.
+   Keep the existing Minimal theme colors. */
+
+body .wrapper {
+    width: calc(100% - 48px);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+body .wrapper > header {
+    position: static;
+    float: none;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    padding: 0 0 30px;
+    margin: 0 0 40px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+body .wrapper > header h1,
+body .wrapper > header p {
+    width: 100%;
+    max-width: none;
+}
+
+body .wrapper > header .view {
+    margin-top: 20px;
+}
+
+body .wrapper > section {
+    position: static;
+    float: none;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    padding: 0 0 40px;
+}
+
+body .wrapper > footer {
+    position: static;
+    float: none;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e5e5;
+}
+
+@media screen and (max-width: 720px) {
+    body .wrapper {
+        width: calc(100% - 32px);
+    }
+
+    body .wrapper > header {
+        padding-bottom: 20px;
+        margin-bottom: 24px;
+    }
+}

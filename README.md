@@ -1,30 +1,22 @@
-<div style="margin-top: 2rem;"></div>
-
 # 概要
-データ構造やネットワークフローなど、さまざまな分野のアルゴリズムを C++20 で実装しています。  
-リンクが付いていないものは、実装予定であることを意味します。  
-アルゴリズム系の研究開発やプログラミングコンテストへの参加といった場面で、「実装例」「ライブラリ」として使用することを想定しています。
-
-→ [本アルゴリズム集を動かすための環境構築方法 (mac OS)](#setup)
-
-ㅤ
-## 目次
 
 |分類|内容|具体例|
 |---|---|---|
-|**[COMBINATORICS](#comb)**|組合せ論的アルゴリズム|modint、Nim など|
-|**[DATA STRUCTURE](#ds)**|データ構造|Union-Find など|
-|**[DISCRETE CONVEXITY](#convex)**|離散凸性に関するアルゴリズム|slope trick など|
-|**[FLOW](#flow)**|フローに関するアルゴリズム|Dinic 法など|
-|**[GEOMETRY](#ge)**|計算幾何アルゴリズム|円の交点など|
-|**[GRAPH](#graph)**|グラフに関するアルゴリズム|強連結成分分解など|
-|**[LINEAR ALGEBRA](#linear)**|線形代数のアルゴリズム|行列計算など|
-|**[NUMBER THEORY](#number)**|整数論的アルゴリズム|素因数分解など|
-|**[OPTIMIZATION](#search)**|探索ベースの最適化アルゴリズム|二分探索など|
-|**[POLYNOMIAL](#fps)**|FPS や多項式のアルゴリズム|多項式補間、FPS 合成など|
-|**[STRING](#st)**|文字列に関するアルゴリズム|Suffix Array など|
-|**[TREE](#tr)**|木上のデータ構造とアルゴリズム|Euler ツアーなど|
-|**[OTHERS](#ot)**|その他|サイコロなど|
+|→ **[COMBINATORICS](#comb)**|組合せ論的アルゴリズム|modint、Nim など|
+|→ **[DATA STRUCTURE](#ds)**|データ構造|Union-Find など|
+|→ **[DISCRETE CONVEXITY](#convex)**|離散凸性に関するアルゴリズム|slope trick など|
+|→ **[FLOW](#flow)**|フローに関するアルゴリズム|Dinic 法など|
+|→ **[GEOMETRY](#ge)**|計算幾何アルゴリズム|円の交点など|
+|→ **[GRAPH](#graph)**|グラフに関するアルゴリズム|強連結成分分解など|
+|→ **[LINEAR ALGEBRA](#linear)**|線形代数のアルゴリズム|行列計算など|
+|→ **[NUMBER THEORY](#number)**|整数論的アルゴリズム|素因数分解など|
+|→ **[OPTIMIZATION](#search)**|探索ベースの最適化アルゴリズム|二分探索など|
+|→ **[POLYNOMIAL](#fps)**|FPS や多項式のアルゴリズム|多項式補間、FPS 合成など|
+|→ **[STRING](#st)**|文字列に関するアルゴリズム|Suffix Array など|
+|→ **[TREE](#tr)**|木上のデータ構造とアルゴリズム|Euler ツアーなど|
+|→ **[OTHERS](#ot)**|その他|サイコロなど|
+
+下のアルゴリズム集のリンクが付いていないものは、実装予定であることを意味します。  
 
 ㅤ
 ## 難易度表記の目安
@@ -36,7 +28,10 @@
 
 → [NoviSteps グレード基準表](https://docs.google.com/spreadsheets/d/1s16tFRvwbzUkp0EccO3f0R69ABQbMi4Hh1T_dr3ndjg)
 
+ㅤ
+## 使用方法
 
+→ [本アルゴリズム集を動かすための環境構築方法 (mac OS)](#setup)
 
 
 
