@@ -45,7 +45,7 @@ struct MonotoneConvexHullTrick {
         Line l(a, b, iter++);
         assert(lines.empty() || lines.back().a >= a);
         if (!lines.empty() && lines.back().a == a) {
-            // 傾きが等しい場合には切片が小さい直線だけを残す
+            // 傾きが等しい場合には下側の直線だけを残す
             if (lines.back().b <= b) return;
             lines.pop_back();
         }
