@@ -38,10 +38,21 @@ DP が
 ## 仕様
 
 ```cpp
-template<class VAL> struct DDMonotoneMinima;
+template<class VAL, bool PREFER_SMALL_ID = true> 
+struct DDMonotoneMinima;
 ```
 
-構造体 `DDMonotoneMinima<VAL>` を宣言して、関数 `solve(N, f)` を呼び出す。
+### テンプレート引数
+
+- `VAL`：辺コストの型
+- `PREFER_SMALL_ID`：最小値を達成する列のうち、最左のものを返すかどうか
+  - デフォルトでは `true`
+  - `false` のときは、最小値を達成する列のうち、最右のものを返すか
+
+
+### メンバ
+
+構造体 `DDMonotoneMinima<VAL>` を宣言して、関数 `solve()` を呼び出す。
 
 - 整数 `N`: 頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
 - 関数 `f(l, r)`: 辺 $(l, r)$ のコストを返す関数
@@ -50,26 +61,33 @@ template<class VAL> struct DDMonotoneMinima;
   - `res[v].second`: 頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
 - また、構造体のメンバ変数にも結果が格納される
   - `dp[v]`: 頂点 $0$ から頂点 $v$ への最短路の重み
-  - `cnt[v]`: 頂点 $0$ から頂点 $v$ への最短路に含まれる辺の本数
+  - `cnt[v]`: 頂点 $0$ から頂点 $v$ への最短路に含まれる辺の本数 (`reconstruct(v)` で復元されるものについて)
   - `prev[v]`: 頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
-- メンバ関数 `reconstruct(v)` を呼ぶことで、頂点 $0$ から頂点 $v$ への最短路が復元される
+- その後、メンバ関数 `reconstruct(v)` を呼ぶことで、頂点 $0$ から頂点 $v$ への最短路が復元される
 
 
-### ランダムアクセス版
+|応用|解法|
+|---|---|
+|辺数 `cnt[v]` を最小化したい| `f` が Monge であれば、`PREFER_SMALL_ID = true` として解けばよい |
+|辺数 `cnt[v]` を最大化したい| `f` が Monge であれば、`PREFER_SMALL_ID = false` として解けばよい |
+|辞書順最小な経路を求めたい| 「[EDPC Z - Frog 3 において、コスト最小な経路のうち辞書順最小のものを求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp)」を参照 |
+
+
+### ランダムアクセス版の関数 `solve()`
 
 ```cpp
-template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &)
+template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f)
 ```
 
 - 整数 `N`: 頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
 - 関数 `f(l, r)`: 辺 $(l, r)$ のコストを返す関数
 
 
-### スライドアクセス版
+### スライドアクセス版の関数 `solve()`
 
 ```cpp
-template<class ADD, class DEL, class GETCOST> vector<vector<pair<VAL, int>>> solve
-(int N, const ADD &add, const DEL &del, const GETCOST &get)
+template<class ADD, class DEL, class GETCOST> 
+vector<pair<VAL, int>> solve(int N, const ADD &add, const DEL &del, const GETCOST &get)
 ```
 
 - 整数 `N`: 頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)

@@ -31,14 +31,14 @@
     "tests/AOJ/ICPC/AOJ_2865_dual_slope_trick.test.cpp": "a7406ff445ac2ce772ea7d8b4717847a3d240d6636fc3943be7e85455e9cafb3"
   },
   "tests/AOJ/xUPC/AOJ_2353_mongomery_modint.test.cpp": {
-    "Combinatorics/Modint/mongomery_modint.hpp": "e76bdd5306f2264ff3d6dcbb7315d3f13cc162f37272ccac557034eb68eaeb4f",
+    "EnumerativeCombinatorics/Modint/mongomery_modint.hpp": "e76bdd5306f2264ff3d6dcbb7315d3f13cc162f37272ccac557034eb68eaeb4f",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
     "tests/AOJ/xUPC/AOJ_2353_mongomery_modint.test.cpp": "b613d24031e0993673e9dd5074dcc7c441c6448dc753201dfed2660ce60d2196"
   },
   "tests/LibraryChecker/LibraryChecker_Binomial_Coefficient_Prime_Mod.test.cpp": {
-    "Combinatorics/CombinatorialNumbers/bicoef.hpp": "fb979070ca6fc12d6605d5d9b44e1b356b2ddd6999b689498844a72779ba74a5",
-    "Combinatorics/Modint/dynamic_modint.hpp": "864caf10dc1e13bd1a5a1b71557816fd20839a916905729b1c91a7b344629cd3",
-    "Combinatorics/Modint/modint.hpp": "553be5f8e5e6d0958c65b988926ef2d3f67f5872507612ebf2d6d8e22d89fc3f",
+    "EnumerativeCombinatorics/CombinatorialNumbers/bicoef.hpp": "fb979070ca6fc12d6605d5d9b44e1b356b2ddd6999b689498844a72779ba74a5",
+    "EnumerativeCombinatorics/Modint/dynamic_modint.hpp": "864caf10dc1e13bd1a5a1b71557816fd20839a916905729b1c91a7b344629cd3",
+    "EnumerativeCombinatorics/Modint/modint.hpp": "553be5f8e5e6d0958c65b988926ef2d3f67f5872507612ebf2d6d8e22d89fc3f",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
     "tests/LibraryChecker/LibraryChecker_Binomial_Coefficient_Prime_Mod.test.cpp": "fc495e8551118e1332c62df3633dda2bd839cf15c0c1f8dc2adad65338faed21"
   },
@@ -89,12 +89,19 @@
     "tests/LibraryChecker/LibraryChecker_shortest_path.test.cpp": "5a50bd343241950890b06b2a908d1900c9bbabe083cf31dbf5823a3e564aa0ce"
   },
   "tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp": {
-    "DiscreteConvexity/ConvexHullTrick/monotone_convex_hull_trick.hpp": "e7f50e84fc2445a83129e38ec2bc2065b73d5662d7c460f0fe577a7c2935a25b",
+    "DiscreteConvexity/ConvexHullTrick/monotone_convex_hull_trick.hpp": "c6bddcfe23f24d9a13d477cce7f0edbde62241f651ab090ba91bb18fccd777f1",
+    "DiscreteConvexity/Monge/dd_monotone_minima.hpp": "ace2e27c6d05be228924ef58f45a353edc37fbbd53d4e13e02ed8955076a36be",
+    "DiscreteConvexity/Monge/monotone_minima.hpp": "4e27c531c359cff74fd69b6b487989e140674e503174e934cb885460ffab143d",
+    "Others/infty.hpp": "97fcc05cc497b4d5717a77ffeb8dcca647560010f4bb252a6343278cee145e65",
+    "Others/macro.hpp": "5f207c05163426fa52d449e2129f56f54824f40025fc6b0ab149dec7363aa64f",
+    "Others/stl_container_stream.hpp": "b80dd1236f19d137f9eb5f4976f57b7f2309d6f90f5a89f3aa1d7841f13e21dd",
+    "Others/template.hpp": "448beefd29b205c53a2cc0ef581961d6739b35c0a1dde842871ec1b4ea177abc",
+    "Others/xorshift.hpp": "0d22b13a51efc829c6023b213b796481b16fa8498ae2e71f71cdee9f51aa9263",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
-    "tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp": "99b8c75be56f833798b3401845989acd415d32b6a033e4a64495c6bc0de2b710"
+    "tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp": "27170a21e35b7f14e69e80c07e495323d63143baaab4cbcead4780a717d2ac21"
   },
   "tests/MyTests/mytest_modint.test.cpp": {
-    "Combinatorics/Modint/modint.hpp": "553be5f8e5e6d0958c65b988926ef2d3f67f5872507612ebf2d6d8e22d89fc3f",
+    "EnumerativeCombinatorics/Modint/modint.hpp": "553be5f8e5e6d0958c65b988926ef2d3f67f5872507612ebf2d6d8e22d89fc3f",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
     "tests/MyTests/mytest_modint.test.cpp": "ae9ea5ff574ebd30d91deee4e3dc928d4ffdf89cce84720b7d7757750fc461b4"
   },
@@ -123,11 +130,11 @@
     "tests/yukicoder/yukicoder_0409_monge_shortest_path_by_li_chao_tree.test.cpp": "1d3637e76a3b43a417fa6c23f555b8aaca4f9244e93c4af98d624058a0e8aec1"
   },
   "tests/yukicoder/yukicoder_0409_monge_shortest_path_simple_larsch.test.cpp": {
-    "DiscreteConvexity/Monge/dd_monotone_minima.hpp": "1514cdc95e1c10524f2335904d5e7e386c4046e0fc2cb3218b485622cd268555",
+    "DiscreteConvexity/Monge/dd_monotone_minima.hpp": "ace2e27c6d05be228924ef58f45a353edc37fbbd53d4e13e02ed8955076a36be",
     "DiscreteConvexity/Monge/dd_smawk.hpp": "82c306579f087330d6806889629e6eb7c7ca5426b95d5ad795edbfbbae7ce33d",
     "DiscreteConvexity/Monge/larsch.hpp": "04fe26b652453c658c7b0c6c09c75c98076d5520fd8f6e2f4540e01dac8054f7",
     "DiscreteConvexity/Monge/monge_shortest_path.hpp": "e2fd29a536f4c81a7869b673e385ddd1da4e9699b25e83413ebe38fe5f31f6a2",
-    "DiscreteConvexity/Monge/monotone_minima.hpp": "29ea0c43675566c5c7317f17b7e99d9dad0068f71b710a85776e704f633bf83a",
+    "DiscreteConvexity/Monge/monotone_minima.hpp": "4e27c531c359cff74fd69b6b487989e140674e503174e934cb885460ffab143d",
     "DiscreteConvexity/Monge/simple_larsch.hpp": "a0378d3234d27702e02d0b21dc80e1ba00385cf6ff33e986bc8a4f9a84c4fa78",
     "DiscreteConvexity/Monge/smawk.hpp": "645e9d60bb3d687a67713f9a88b074ee8331182a059e58eacd60ba8b40ec1b0d",
     "Others/macro.hpp": "5f207c05163426fa52d449e2129f56f54824f40025fc6b0ab149dec7363aa64f",
@@ -148,8 +155,8 @@
     "tests/yukicoder/yukicoder_0704_monge_shortest_path_by_li_chao_tree.test.cpp": "acd8c604bd858489a167381712c7f7cea89325562ee08df65fc73917068ba416"
   },
   "tests/yukicoder/yukicoder_0705_dd_monotone_minima.test.cpp": {
-    "DiscreteConvexity/Monge/dd_monotone_minima.hpp": "1514cdc95e1c10524f2335904d5e7e386c4046e0fc2cb3218b485622cd268555",
-    "DiscreteConvexity/Monge/monotone_minima.hpp": "29ea0c43675566c5c7317f17b7e99d9dad0068f71b710a85776e704f633bf83a",
+    "DiscreteConvexity/Monge/dd_monotone_minima.hpp": "ace2e27c6d05be228924ef58f45a353edc37fbbd53d4e13e02ed8955076a36be",
+    "DiscreteConvexity/Monge/monotone_minima.hpp": "4e27c531c359cff74fd69b6b487989e140674e503174e934cb885460ffab143d",
     "tests/yukicoder/yukicoder_0705_dd_monotone_minima.test.cpp": "7636811c09d45500ae0d9c5754aa09443719967c35b09c3d3977e6336f8e6d6e"
   },
   "tests/yukicoder/yukicoder_0705_dd_smawk.test.cpp": {
@@ -169,11 +176,11 @@
     "tests/yukicoder/yukicoder_0705_larsch.test.cpp": "ad9cd9cb06694218d3794bd4c357560b37ce7344f5a738cd20396c6aaedded11"
   },
   "tests/yukicoder/yukicoder_0705_monge_shortest_path.test.cpp": {
-    "DiscreteConvexity/Monge/dd_monotone_minima.hpp": "1514cdc95e1c10524f2335904d5e7e386c4046e0fc2cb3218b485622cd268555",
+    "DiscreteConvexity/Monge/dd_monotone_minima.hpp": "ace2e27c6d05be228924ef58f45a353edc37fbbd53d4e13e02ed8955076a36be",
     "DiscreteConvexity/Monge/dd_smawk.hpp": "82c306579f087330d6806889629e6eb7c7ca5426b95d5ad795edbfbbae7ce33d",
     "DiscreteConvexity/Monge/larsch.hpp": "04fe26b652453c658c7b0c6c09c75c98076d5520fd8f6e2f4540e01dac8054f7",
     "DiscreteConvexity/Monge/monge_shortest_path.hpp": "e2fd29a536f4c81a7869b673e385ddd1da4e9699b25e83413ebe38fe5f31f6a2",
-    "DiscreteConvexity/Monge/monotone_minima.hpp": "29ea0c43675566c5c7317f17b7e99d9dad0068f71b710a85776e704f633bf83a",
+    "DiscreteConvexity/Monge/monotone_minima.hpp": "4e27c531c359cff74fd69b6b487989e140674e503174e934cb885460ffab143d",
     "DiscreteConvexity/Monge/simple_larsch.hpp": "a0378d3234d27702e02d0b21dc80e1ba00385cf6ff33e986bc8a4f9a84c4fa78",
     "DiscreteConvexity/Monge/smawk.hpp": "645e9d60bb3d687a67713f9a88b074ee8331182a059e58eacd60ba8b40ec1b0d",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
@@ -192,13 +199,13 @@
   },
   "tests/yukicoder/yukicoder_0952_monge_d_enum_shortest_path.test.cpp": {
     "DiscreteConvexity/Monge/monge_enum_d_shortest_paths.hpp": "ab353e594c30493390d313ec8afa005cc557acec96c696d85fe84707dc3c4865",
-    "DiscreteConvexity/Monge/monotone_minima.hpp": "29ea0c43675566c5c7317f17b7e99d9dad0068f71b710a85776e704f633bf83a",
+    "DiscreteConvexity/Monge/monotone_minima.hpp": "4e27c531c359cff74fd69b6b487989e140674e503174e934cb885460ffab143d",
     "DiscreteConvexity/Monge/smawk.hpp": "645e9d60bb3d687a67713f9a88b074ee8331182a059e58eacd60ba8b40ec1b0d",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
     "tests/yukicoder/yukicoder_0952_monge_d_enum_shortest_path.test.cpp": "0dbb23b8f89c5a8be47ce93b1d36520738d87626d321b12e3db354512cf40490"
   },
   "tests/yukicoder/yukicoder_0952_monotone_convex_hull_trick.test.cpp": {
-    "DiscreteConvexity/ConvexHullTrick/monotone_convex_hull_trick.hpp": "e7f50e84fc2445a83129e38ec2bc2065b73d5662d7c460f0fe577a7c2935a25b",
+    "DiscreteConvexity/ConvexHullTrick/monotone_convex_hull_trick.hpp": "c6bddcfe23f24d9a13d477cce7f0edbde62241f651ab090ba91bb18fccd777f1",
     "Others/int128.hpp": "f9e2ba488953718d5c2a51c3e79de13f46c749f81b6030d161a26dfb2bd6332b",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
     "tests/yukicoder/yukicoder_0952_monotone_convex_hull_trick.test.cpp": "f22e452a04eaffd7318fae212234e6b8a0fe5328152336e1603bc7fd89a7b469"
@@ -210,11 +217,11 @@
     "tests/yukicoder/yukicoder_2078_monge_shortest_path_by_li_chao_tree.test.cpp": "962f663848593a89961d3d780069acae9b40023d03c1495c403f7eb7edd82223"
   },
   "tests/yukicoder/yukicoder_2078_monge_shortest_path_simple_larsch.test.cpp": {
-    "DiscreteConvexity/Monge/dd_monotone_minima.hpp": "1514cdc95e1c10524f2335904d5e7e386c4046e0fc2cb3218b485622cd268555",
+    "DiscreteConvexity/Monge/dd_monotone_minima.hpp": "ace2e27c6d05be228924ef58f45a353edc37fbbd53d4e13e02ed8955076a36be",
     "DiscreteConvexity/Monge/dd_smawk.hpp": "82c306579f087330d6806889629e6eb7c7ca5426b95d5ad795edbfbbae7ce33d",
     "DiscreteConvexity/Monge/larsch.hpp": "04fe26b652453c658c7b0c6c09c75c98076d5520fd8f6e2f4540e01dac8054f7",
     "DiscreteConvexity/Monge/monge_shortest_path.hpp": "e2fd29a536f4c81a7869b673e385ddd1da4e9699b25e83413ebe38fe5f31f6a2",
-    "DiscreteConvexity/Monge/monotone_minima.hpp": "29ea0c43675566c5c7317f17b7e99d9dad0068f71b710a85776e704f633bf83a",
+    "DiscreteConvexity/Monge/monotone_minima.hpp": "4e27c531c359cff74fd69b6b487989e140674e503174e934cb885460ffab143d",
     "DiscreteConvexity/Monge/simple_larsch.hpp": "a0378d3234d27702e02d0b21dc80e1ba00385cf6ff33e986bc8a4f9a84c4fa78",
     "DiscreteConvexity/Monge/smawk.hpp": "645e9d60bb3d687a67713f9a88b074ee8331182a059e58eacd60ba8b40ec1b0d",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
@@ -251,7 +258,7 @@
     "tests/yukicoder/yukicoder_2546_cht_general_and_M_convex_priority_queue.test.cpp": "a7e11a9044a4ee6e0b0dfcbe655344a4a7832a1dc2476ef5363f915dde5a22bd"
   },
   "tests/yukicoder/yukicoder_2546_cht_line_and_M_convex_priority_queue.test.cpp": {
-    "DiscreteConvexity/ConvexHullTrick/monotone_convex_hull_trick.hpp": "e7f50e84fc2445a83129e38ec2bc2065b73d5662d7c460f0fe577a7c2935a25b",
+    "DiscreteConvexity/ConvexHullTrick/monotone_convex_hull_trick.hpp": "c6bddcfe23f24d9a13d477cce7f0edbde62241f651ab090ba91bb18fccd777f1",
     "Others/infty.hpp": "97fcc05cc497b4d5717a77ffeb8dcca647560010f4bb252a6343278cee145e65",
     "Others/macro.hpp": "5f207c05163426fa52d449e2129f56f54824f40025fc6b0ab149dec7363aa64f",
     "Others/stl_container_stream.hpp": "b80dd1236f19d137f9eb5f4976f57b7f2309d6f90f5a89f3aa1d7841f13e21dd",

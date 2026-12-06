@@ -2,18 +2,20 @@
 
 |分類|内容|具体例|
 |---|---|---|
-|→ **[COMBINATORICS](#comb)**|組合せ論的アルゴリズム|modint、Nim など|
 |→ **[DATA STRUCTURE](#ds)**|データ構造|Union-Find など|
+|→ **[DATA STRUCTURE (ALG)](#dsalg)**|代数的データ構造|モノイドなど|
+|→ **[DATA STRUCTURE (SEG)](#dsseg)**|区間についてのデータ構造|セグメント木など|
 |→ **[DISCRETE CONVEXITY](#convex)**|離散凸性に関するアルゴリズム|slope trick など|
+|→ **[ENUMERATIVE COMBINATORICS](#comb)**|数え上げ組合せ論|modint、二項係数など|
 |→ **[FLOW](#flow)**|フローに関するアルゴリズム|Dinic 法など|
-|→ **[GEOMETRY](#ge)**|計算幾何アルゴリズム|円の交点など|
+|→ **[GEOMETRY](#geo)**|計算幾何アルゴリズム|円の交点など|
 |→ **[GRAPH](#graph)**|グラフに関するアルゴリズム|強連結成分分解など|
 |→ **[LINEAR ALGEBRA](#linear)**|線形代数のアルゴリズム|行列計算など|
 |→ **[NUMBER THEORY](#number)**|整数論的アルゴリズム|素因数分解など|
 |→ **[OPTIMIZATION](#search)**|探索ベースの最適化アルゴリズム|二分探索など|
 |→ **[POLYNOMIAL](#fps)**|FPS や多項式のアルゴリズム|多項式補間、FPS 合成など|
-|→ **[STRING](#st)**|文字列に関するアルゴリズム|Suffix Array など|
-|→ **[TREE](#tr)**|木上のデータ構造とアルゴリズム|Euler ツアーなど|
+|→ **[STRING](#string)**|文字列に関するアルゴリズム|Suffix Array など|
+|→ **[TREE](#tree)**|木上のデータ構造とアルゴリズム|Euler ツアーなど|
 |→ **[OTHERS](#ot)**|その他|サイコロなど|
 
 下のアルゴリズム集のリンクが付いていないものは、実装予定であることを意味します。  
@@ -33,55 +35,6 @@
 
 
 
-　
-<a name="comb"></a>
-# 組合せ数学 (COMBINATORICS)
-数え上げやゲームなど、組合せ数学に関するアルゴリズムです。
-
-## Modint
-
-- (★☆☆☆) [Modint](https://drken1215.github.io/algorithm/Combinatorics/Modint/modint.hpp.html)
-- (★★☆☆) [実行時に法が決まる Modint](https://drken1215.github.io/algorithm/Combinatorics/Modint/dynamic_modint.hpp.html)
-- (★★★☆) [モンゴメリ乗算を用いた Modint (mod は 2^62 未満の奇数)](https://drken1215.github.io/algorithm/Combinatorics/Modint/mongomery_modint.hpp.html)
-
-## 二項係数
-
-- (★☆☆☆) [二項係数 (オーソドックス, n<=10^7, r<=10^7, p<=10^9)](https://drken1215.github.io/algorithm/Combinatorics/CombinatorialNumbers/bicoef.hpp.html)
-- (★☆☆☆) [二項係数 (愚直計算, n<=10^9, r<=10^7, p<=10^9)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Combinatorics/mod_binomial_coefficient_naive.cpp)
-- (★☆☆☆) [二項係数 (漸化式計算, n<=5000, r<=5000, p<=10^9)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Combinatorics/mod_binomial_coefficient_dp.cpp)
-- (★★★☆) [二項係数 (任意 mod, n<=10^7, r<=10^7, m<=10^9)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Combinatorics/mod_binomial_coefficient_any_mod.cpp)
-
-## 写像12相
-
-- (★★☆☆) [重複組合せ](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Combinatorics/combination_with_repetition.cpp)
-- (★★★☆) [カタラン数](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Combinatorics/catalan_number.cpp)
-- (★★★☆) [分割数 P(N, K) (in O(NK))](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Combinatorics/partition_number_pnk.cpp)
-- (★★★★) [分割数 P(N) (in O(N√N))](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Combinatorics/partition_number_pn.cpp)
-- (★★★☆) 第一種スターリング数
-- (★★★☆) 第二種スターリング数
-- (★★★☆) ベル数
-
-## その他の数
-
-- (★★★☆) ベルヌーイ数
-- (★★★☆) モンモール数
-
-## ゲーム
-
-- (★★☆☆) [Nim](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Combinatorics/nim.cpp)
-- (★★☆☆) Grundy 数
-- (★★★★) Nim Product
-- (★★★★) Grundy 数と多項式環の変換
-- (★★★★) 超現実数
-
-## その他
-
-- (★★☆☆) [LIS and LDS](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Combinatorics/LIS_and_LDS.cpp)
-- (★★★★) プリューファーコード
-- (★★★★) 半環
-
-
-
 
 　
 <a name="ds"></a>
@@ -96,6 +49,10 @@ Union-Find やセグメント木など、データ構造の実装です。
 - (★★☆☆) [列挙可能 Union-Find](https://drken1215.github.io/algorithm/tests/AtCoder/ABC_F/ABC_328_F_enumerable_union_find.cpp)
 - (★★★☆) [undo 付き Union-Find](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/union_find_can_undo.cpp)
 - (★★★☆) [部分永続 Union-Find](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/partially_persistent_union_find.cpp)
+- (★★★★) 動的 Union-Find
+- (★★★★) 並列 Union-Find
+- (★★★★) 領域 Union-Find
+- (★★★★) 完全永続 Union-Find
 
 ## ヒープ・キュー
 
@@ -106,6 +63,7 @@ Union-Find やセグメント木など、データ構造の実装です。
 - (★★★★) Paring Heap (マージ可能ヒープ)
 - (★★★★) Radix Heap
 - (★★★★) Fibonacci Heap
+- (★★★★) 永続 queue
 
 ## ハッシュ・ハッシュテーブル
 
@@ -122,12 +80,67 @@ Union-Find やセグメント木など、データ構造の実装です。
 - (★★★☆) [区間の集合を set で管理するテク (del と add が互いに逆操作である必要がある場合)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/intervals_set.cpp)
 - (★★★☆) [区間の集合を set で管理するテク (del と add が互いに逆操作でなくてもよい場合)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/intervals_set_with_noninvertible_del.cpp)
 
-## セグメント木
+## Sparse Table
+
+- (★★★☆) [Sparse Table](https://drken1215.github.io/algorithm/DataStructure/sparse_table.hpp.html)
+- (★★★★) [Disjoint Sparse Table](https://drken1215.github.io/algorithm/DataStructure/disjoint_sparse_table.hpp.html)
+
+## ウェーブレット行列
+
+- (★★★☆) [ウェーブレット行列](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/wavelet_matrix.cpp)
+- (★★★★) [BIT on ウェーブレット行列 (一点加算対応)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/BIT_on_wavelet_matrix.cpp)
+- (★★★★) [セグメント木 on ウェーブレット行列](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/segment_tree_on_wavelet_matrix.cpp)
+
+## 動的データ構造
+
+- (★★★★) 動的セグメント木
+- (★★★★) 動的 BIT
+- (★★★★) 動的ウェーブレット行列
+- (★★★★) 動的二次元セグメント木
+- (★★★★) 動的二次元 BIT
+
+## 永続データ構造
+
+- (★★★★) 永続配列
+- (★★★★) 永続赤黒木
+
+## その他
+
+- (★☆☆☆) [累積和](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/cumulative_sum.cpp)
+- (★★★☆) [スライド最小値](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/sliding_minimum.cpp)
+- (★★★☆) [SWAG](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/swag.cpp)
+- (★★★☆) [Mo 法](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/mo.cpp)
+- (★★★☆) [並列二分探索](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/parallel_binary_search.cpp)
+- (★★★☆) 根付き木のハッシュ
+- (★★★★) [動的 bitset](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/dynamic_bitset.cpp)
+- (★★★★) Dynamic Connectivity
+
+
+
+　
+<a name="dsalg"></a>
+# 代数的データ構造 (DATA STRUCTURE (ALG))
+モノイドなど、代数的データ構造の実装です。
+
+## モノイド
+
+
+## 作用付きモノイド
+
+
+
+
+
+ㅤ
+<a name="dsseg"></a>
+# 区間操作系のデータ構造 (DATA STRUCTURE (SEG))
+セグメント木など、区間操作系のデータ構造の実装です。
+
+## 抽象的なセグメント木
 
 - (★★☆☆) [セグメント木](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/segment_tree.cpp)
 - (★★★☆) 双対セグメント木
 - (★★★☆) [遅延評価セグメント木](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/segment_tree_lazy.cpp)
-- (★★★☆) [二次元セグメント木](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/segment_tree_2d.cpp)
 - (★★★★) Segment Tree Beats (俗称)
 
 ## さまざまなセグメント木
@@ -135,13 +148,12 @@ Union-Find やセグメント木など、データ構造の実装です。
 - (★★☆☆) [RMQ (by セグメント木)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/range_minimum_query.cpp)
 - (★★★☆) [Starry Sky 木 (俗称)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/starry_sky_tree.cpp)
 - (★★★☆) [マージソート過程木 (領域木)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/merge_sort_tree.cpp)
+- (★★★★) 永続セグメント木
 
 ## BIT (Binary Indexed Tree)
 
 - (★★☆☆) [BIT](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/binary_indexed_tree.cpp)
 - (★★★☆) [BIT (区間加算, 区間和取得に両対応)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/binary_indexed_tree_RAQ.cpp)
-- (★★★☆) [二次元 BIT](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/binary_indexed_tree_2D.cpp)
-- (★★★★) [二次元 BIT (領域加算, 領域和取得に両対応)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/binary_indexed_tree_2D_RAQ.cpp)
 
 ## セグメント木・BIT の応用
 
@@ -149,17 +161,13 @@ Union-Find やセグメント木など、データ構造の実装です。
 - (★★★☆) [転倒距離 (多重集合として一致する 2 系列)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/inversion_number_general.cpp)
 - (★★★☆) [長方形の和集合](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/union_of_rectangles.cpp)
 
-## Sparse Table
+## 二次元データ構造
 
-- (★★★☆) [Sparse Table](https://drken1215.github.io/algorithm/DataStructure/sparse_table.hpp.html)
-- (★★★★) [Disjoint Sparse Table](https://drken1215.github.io/algorithm/DataStructure/disjoint_sparse_table.hpp.html)
+- (★☆☆☆) [二次元累積和](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/cumulative_sum_2D.cpp)
+- (★★★☆) [二次元セグメント木](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/segment_tree_2d.cpp)
+- (★★★☆) [二次元 BIT](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/binary_indexed_tree_2D.cpp)
+- (★★★★) [二次元 BIT (領域加算, 領域和取得に両対応)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/binary_indexed_tree_2D_RAQ.cpp)
 - (★★★★) 二次元 Sparse Table
-
-## ウェーブレット行列
-
-- (★★★☆) [ウェーブレット行列](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/wavelet_matrix.cpp)
-- (★★★★) [BIT on ウェーブレット行列 (一点加算対応)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/BIT_on_wavelet_matrix.cpp)
-- (★★★★) [セグメント木 on ウェーブレット行列](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/segment_tree_on_wavelet_matrix.cpp)
 
 ## Splay 木
 
@@ -178,40 +186,6 @@ Union-Find やセグメント木など、データ構造の実装です。
 - (★★★★) 遅延伝播反転可能 RBST
 - (★★★★) 遅延伝播反転可能 Treap
 
-## 動的データ構造
-
-- (★★★★) [動的 bitset](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/dynamic_bitset.cpp)
-- (★★★★) 動的 Union-Find
-- (★★★★) 動的セグメント木
-- (★★★★) 動的二次元セグメント木
-- (★★★★) 動的 BIT
-- (★★★★) 動的二次元 BIT
-- (★★★★) 動的ウェーブレット行列
-
-## 並列データ構造
-
-- (★★★☆) [並列二分探索](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/parallel_binary_search.cpp)
-- (★★★★) 並列 Union-Find
-
-## 永続データ構造
-
-- (★★★★) 永続配列
-- (★★★★) 永続 queue
-- (★★★★) 永続セグメント木
-- (★★★★) 完全永続 Union-Find
-- (★★★★) 永続赤黒木
-
-## その他
-
-- (★☆☆☆) [累積和](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/cumulative_sum.cpp)
-- (★☆☆☆) [二次元累積和](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/cumulative_sum_2D.cpp)
-- (★★★☆) [スライド最小値](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/sliding_minimum.cpp)
-- (★★★☆) [SWAG](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/swag.cpp)
-- (★★★☆) [Mo 法](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/mo.cpp)
-- (★★★☆) 根付き木のハッシュ
-- (★★★★) 領域 Union-Find
-- (★★★★) Dynamic Connectivity
-
 
 
 
@@ -219,6 +193,8 @@ Union-Find やセグメント木など、データ構造の実装です。
 <a name="convex"></a>
 # 離散凸性 (DISCRETE CONVEXITY)
 離散凸性に関するアルゴリズムです。
+
+## 全部乗せシリーズ
 
 - (★★★★) [Convex Hull Trick 全部乗せ](https://drken1215.github.io/algorithm/DiscreteConvexity/ConvexHullTrick/convex_hull_trick_all.hpp.html)
 - (★★★★) Min Plus Convolution 全部乗せ
@@ -300,6 +276,57 @@ Union-Find やセグメント木など、データ構造の実装です。
 
 
 
+
+
+　
+<a name="comb"></a>
+# 数え上げ組合せ論 (ENUMERATIVE COMBINATORICS)
+Modint や二項係数など、数え上げ組合せ論に関するアルゴリズムです。組合せゲーム理論などの話題も含めています。
+
+## Modint
+
+- (★☆☆☆) [Modint](https://drken1215.github.io/algorithm/EnumerativeCombinatorics/Modint/modint.hpp.html)
+- (★★☆☆) [実行時に法が決まる Modint](https://drken1215.github.io/algorithm/EnumerativeCombinatorics/Modint/dynamic_modint.hpp.html)
+- (★★★☆) [モンゴメリ乗算を用いた Modint (mod は 2^62 未満の奇数)](https://drken1215.github.io/algorithm/EnumerativeCombinatorics/Modint/mongomery_modint.hpp.html)
+
+## 二項係数
+
+- (★☆☆☆) [二項係数 (オーソドックス, n<=10^7, r<=10^7, p<=10^9)](https://drken1215.github.io/algorithm/EnumerativeCombinatorics/CombinatorialNumbers/bicoef.hpp.html)
+- (★☆☆☆) [二項係数 (愚直計算, n<=10^9, r<=10^7, p<=10^9)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/EnumerativeCombinatorics/mod_binomial_coefficient_naive.cpp)
+- (★☆☆☆) [二項係数 (漸化式計算, n<=5000, r<=5000, p<=10^9)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/EnumerativeCombinatorics/mod_binomial_coefficient_dp.cpp)
+- (★★★☆) [二項係数 (任意 mod, n<=10^7, r<=10^7, m<=10^9)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/EnumerativeCombinatorics/mod_binomial_coefficient_any_mod.cpp)
+
+## 写像12相
+
+- (★★☆☆) [重複組合せ](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/EnumerativeCombinatorics/combination_with_repetition.cpp)
+- (★★★☆) [カタラン数](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/EnumerativeCombinatorics/catalan_number.cpp)
+- (★★★☆) [分割数 P(N, K) (in O(NK))](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/EnumerativeCombinatorics/partition_number_pnk.cpp)
+- (★★★★) [分割数 P(N) (in O(N√N))](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/EnumerativeCombinatorics/partition_number_pn.cpp)
+- (★★★☆) 第一種スターリング数
+- (★★★☆) 第二種スターリング数
+- (★★★☆) ベル数
+
+## その他の数
+
+- (★★★☆) ベルヌーイ数
+- (★★★☆) モンモール数
+
+## ゲーム
+
+- (★★☆☆) [Nim](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/EnumerativeCombinatorics/nim.cpp)
+- (★★☆☆) Grundy 数
+- (★★★★) Nim Product
+- (★★★★) Grundy 数と多項式環の変換
+- (★★★★) 超現実数
+
+## その他
+
+- (★★☆☆) [LIS and LDS](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/EnumerativeCombinatorics/LIS_and_LDS.cpp)
+- (★★★★) プリューファーコード
+- (★★★★) 半環
+
+
+
 ㅤ
 <a name="flow"></a>
 # フロー (FLOW)
@@ -375,7 +402,7 @@ Union-Find やセグメント木など、データ構造の実装です。
 
 
 　
-<a name="ge"></a>
+<a name="geo"></a>
 # 幾何 (GEOMETRY)
 幾何アルゴリズムです。
 
@@ -759,8 +786,8 @@ Union-Find やセグメント木など、データ構造の実装です。
 
 ## 集合冪級数 (SPS)
 
-- (★★★☆) [高速ゼータ変換・高速メビウス変換](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Combinatorics/fast_zeta_transform.cpp)
-- (★★★★) [高速アダマール変換](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Combinatorics/fast_hadmard_transform.cpp)
+- (★★★☆) [高速ゼータ変換・高速メビウス変換](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/EnumerativeCombinatorics/fast_zeta_transform.cpp)
+- (★★★★) [高速アダマール変換](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/EnumerativeCombinatorics/fast_hadmard_transform.cpp)
 - (★★★★) AND Convolution
 - (★★★★) OR Convolution
 - (★★★★) XOR Convolution
@@ -781,8 +808,9 @@ Union-Find やセグメント木など、データ構造の実装です。
 
 
 
+
 　
-<a name="st"></a>
+<a name="string"></a>
 # 文字列 (String)
 文字列アルゴリズムです。
 
@@ -828,9 +856,9 @@ Union-Find やセグメント木など、データ構造の実装です。
 
 
 
-　
 
-<a name="tr"></a>
+　
+<a name="tree"></a>
 # 木 (Tree)
 木上のクエリに答えるデータ構造や、木に関する問題を解くアルゴリズムの実装です
 
@@ -904,6 +932,8 @@ Union-Find やセグメント木など、データ構造の実装です。
 <a name="ot"></a>
 # その他 (OTHERS)
 その他のアルゴリズムです
+
+## コードテンプレート
 
 - (★★☆☆) [けんちょんの競プロ用コードテンプレート](https://drken1215.github.io/algorithm/Others/template.hpp.html)
 - (★★★☆) [AtCoder Library 全展開コード (ペースト用)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Others/acl.cpp)

@@ -16,10 +16,10 @@ using namespace std;
     - query_monotone(x): min_i{a[i]*x + b[i]}, ならし O(1), x も単調増加 (単調非減少) であることを仮定
 */
 template<
-class VAL, 
-class X = long long, 
-bool PREFER_SMALL_ID = true,
-class LARGE = conditional_t<is_floating_point_v<VAL> || is_floating_point_v<X>, long double, __int128_t>
+    class VAL, 
+    class X = long long, 
+    bool PREFER_SMALL_ID = true,
+    class LARGE = conditional_t<is_floating_point_v<VAL> || is_floating_point_v<X>, long double, __int128_t>
 >
 struct MonotoneConvexHullTrick {
     struct Line {

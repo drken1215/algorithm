@@ -5,6 +5,152 @@
 #include <cassert>
 using namespace std;
 
+#line 3 "https://drken1215.github.io/algorithm/Others/template.hpp.html"
+#include <cassert>
+using namespace std;
+
+// My library is in https://github.com/drken1215/algorithm
+#line 3 "https://drken1215.github.io/algorithm/Others/macro.hpp.html"
+#include <cassert>
+using namespace std;
+
+using ll = long long;
+using i128 = __int128_t;
+using u128 = __uint128_t;
+using pint = pair<int, int>;
+using pll = pair<long long, long long>;
+using tll = array<long long, 3>;
+using fll = array<long long, 4>;
+using vint = vector<int>;
+using vll = vector<long long>;
+using dint = deque<int>;
+using dll = deque<long long>;
+using vvint = vector<vector<int>>;
+using vvll = vector<vector<long long>>;
+using vpll = vector<pair<long long, long long>>;
+template<class T> using min_priority_queue = priority_queue<T, vector<T>, greater<T>>;
+
+template<class S, class T> inline bool chmax(S &a, T b) { return (a < b ? a = b, 1 : 0); }
+template<class S, class T> inline bool chmin(S &a, T b) { return (a > b ? a = b, 1 : 0); }
+template<class S, class T> inline auto maxll(S a, T b) { return max(ll(a), ll(b)); }
+template<class S, class T> inline auto minll(S a, T b) { return min(ll(a), ll(b)); }
+template<class T> auto max(const T &a) { return *max_element(a.begin(), a.end()); }
+template<class T> auto min(const T &a) { return *min_element(a.begin(), a.end()); }
+template<class T> auto argmax(const T &a) { return max_element(a.begin(), a.end()) - a.begin(); }
+template<class T> auto argmin(const T &a) { return min_element(a.begin(), a.end()) - a.begin(); }
+template<class T> auto accum(const vector<T> &a) { return accumulate(a.begin(), a.end(), T()); }
+template<class T> auto accum(const deque<T> &a) { return accumulate(a.begin(), a.end(), T()); }
+
+#define REP(i, a) for (long long i = 0; i < (long long)(a); i++)
+#define REP2(i, a, b) for (long long i = a; i < (long long)(b); i++)
+#define RREP(i, a) for (long long i = (a)-1; i >= (long long)(0); --i)
+#define RREP2(i, a, b) for (long long i = (b)-1; i >= (long long)(a); --i)
+#define EB emplace_back
+#define PF push_front
+#define PB push_back
+#define MP make_pair
+#define FI first
+#define SE second
+#define ALL(x) x.begin(), x.end()
+#line 3 "https://drken1215.github.io/algorithm/Others/stl_container_stream.hpp.html"
+using namespace std;
+
+// input stream
+template<class T> istream& operator >> (istream &is, vector<T> &P)
+{ for (int i = 0; i < (int)P.size(); ++i) cin >> P[i]; return is; }
+template<class T> istream& operator >> (istream &is, deque<T> &P)
+{ for (int i = 0; i < (int)P.size(); ++i) cin >> P[i]; return is; }
+template<class T> istream& operator >> (istream &is, vector<vector<T>> &P)
+{ for (int i = 0; i < (int)P.size(); ++i) cin >> P[i]; return is; }
+
+// output stream
+#define COUT(x) cout << #x << " = " << (x) << " (L" << __LINE__ << ")" << endl
+template<class S, class T> ostream& operator << (ostream &s, const pair<S, T> &P)
+{ return s << '<' << P.first << ", " << P.second << '>'; }
+template<class T> ostream& operator << (ostream &s, const array<T, 2> &P)
+{ return s << '<' << P[0] << "," << P[1] << '>'; }
+template<class T> ostream& operator << (ostream &s, const array<T, 3> &P)
+{ return s << '<' << P[0] << "," << P[1] << "," << P[2] << '>'; }
+template<class T> ostream& operator << (ostream &s, const array<T, 4> &P)
+{ return s << '<' << P[0] << "," << P[1] << "," << P[2] << "," << P[3] << '>'; }
+template<class T> ostream& operator << (ostream &s, const vector<string> &P)
+{ for (int i = 0; i < P.size(); ++i) { s << P[i] << endl; } return s; }
+template<class T> ostream& operator << (ostream &s, const vector<T> &P)
+{ for (int i = 0; i < P.size(); ++i) { if (i > 0) { s << " "; } s << P[i]; } return s; }
+template<class T> ostream& operator << (ostream &s, const deque<T> &P)
+{ for (int i = 0; i < P.size(); ++i) { if (i > 0) { s << " "; } s << P[i]; } return s; }
+template<class T> ostream& operator << (ostream &s, const vector<vector<T>> &P)
+{ for (int i = 0; i < P.size(); ++i) { s << endl << P[i]; } return s << endl; }
+template<class T> ostream& operator << (ostream &s, const set<T> &P)
+{ for (auto it : P) { s << "<" << it << "> "; } return s; }
+template<class T> ostream& operator << (ostream &s, const multiset<T> &P)
+{ for (auto it : P) { s << "<" << it << "> "; } return s; }
+template<class T> ostream& operator << (ostream &s, const unordered_set<T> &P)
+{ for (auto it : P) { s << "<" << it << "> "; } return s; }
+template<class S, class T> ostream& operator << (ostream &s, const map<S, T> &P)
+{ for (auto it : P) { s << "<" << it.first << "->" << it.second << "> "; } return s; }
+template<class S, class T> ostream& operator << (ostream &s, const unordered_map<S, T> &P)
+{ for (auto it : P) { s << "<" << it.first << "->" << it.second << "> "; } return s; }
+
+// Yes/No
+void yes(bool a) { cout << (a ? "yes" : "no") << endl; }
+void YES(bool a) { cout << (a ? "YES" : "NO") << endl; }
+void Yes(bool a) { cout << (a ? "Yes" : "No") << endl; }
+#line 3 "https://drken1215.github.io/algorithm/Others/infty.hpp.html"
+#include <cassert>
+using namespace std;
+
+template<class T> constexpr T INFTY = [] {
+    static_assert(!std::is_same_v<T, T>, "INFTY<T> is not defined");
+    return T{};
+}();
+template<> constexpr int INFTY<int> = numeric_limits<int>::max() / 2;
+template<> constexpr long long INFTY<long long> = numeric_limits<long long>::max() / 2;
+template<> constexpr __int128 INFTY<__int128> = numeric_limits<__int128>::max() / 2;
+template<> constexpr uint32_t INFTY<uint32_t> = (uint32_t)INFTY<int>;
+template<> constexpr uint64_t INFTY<uint64_t> = (uint64_t)INFTY<long long>;
+template<> constexpr unsigned __int128 INFTY<unsigned __int128> = INFTY<__int128>;
+template<> constexpr double INFTY<double> = (double)INFTY<__int128>;
+template<> constexpr long double INFTY<long double> = (long double)INFTY<__int128>;
+#line 3 "https://drken1215.github.io/algorithm/Others/xorshift.hpp.html"
+#include <cassert>
+using namespace std;
+
+// xorshift による乱数生成、周期は2^128-1
+struct xorshift {
+    unsigned int tx, ty, tz, tw;
+    xorshift() : tx(123456789), ty(362436069), tz(521288629), tw(88675123) {}
+
+    // integer
+    unsigned int rand_int() {
+        unsigned int tt = tx ^ (tx << 11);
+        tx = ty, ty = tz, tz = tw;
+        return tw = (tw ^ (tw >> 19)) ^ (tt ^ (tt >> 8));
+    }
+    int rand_int(int left, int right) {
+        assert(left < right);
+        return rand_int() % (right - left) + left;
+    }
+    long long rand_ll(long long left, long long right) {
+        assert(left < right);
+        long long a = rand_int(), b = rand_int();
+        return (a * (numeric_limits<int>::max() / 2) + b) % (right - left) + left;
+    }
+
+    // double
+    double rand_double() {
+        return (double)rand_int() / numeric_limits<unsigned int>::max();
+    }
+
+    // random shffle
+    template<class T> void shuffle(vector<T> &vec) {
+        int n = (int)vec.size();
+        for (int i = n - 1; i > 0; i--) {
+            int k = rand_int() % (i + 1);
+            swap(vec[i], vec[k]);
+        }
+    }
+};
 #line 2 "https://drken1215.github.io/algorithm/DiscreteConvexity/ConvexHullTrick/monotone_convex_hull_trick.hpp.html"
 #include <cassert>
 #line 5 "https://drken1215.github.io/algorithm/DiscreteConvexity/ConvexHullTrick/monotone_convex_hull_trick.hpp.html"
@@ -22,10 +168,10 @@ using namespace std;
     - query_monotone(x): min_i{a[i]*x + b[i]}, ならし O(1), x も単調増加 (単調非減少) であることを仮定
 */
 template<
-class VAL, 
-class X = long long, 
-bool PREFER_SMALL_ID = true,
-class LARGE = conditional_t<is_floating_point_v<VAL> || is_floating_point_v<X>, long double, __int128_t>
+    class VAL, 
+    class X = long long, 
+    bool PREFER_SMALL_ID = true,
+    class LARGE = conditional_t<is_floating_point_v<VAL> || is_floating_point_v<X>, long double, __int128_t>
 >
 struct MonotoneConvexHullTrick {
     struct Line {
@@ -108,9 +254,140 @@ private:
             <= (LARGE(q.a) - LARGE(l.a)) * (LARGE(q.b) - LARGE(p.b));
     }
 };
-#line 8 "sample.cpp"
+#line 2 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_monotone_minima.hpp.html"
+#include <cassert>
+#line 8 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_monotone_minima.hpp.html"
+using namespace std;
 
-vector<int> solve(int N, long long C, vector<long long> H) {
+#line 2 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monotone_minima.hpp.html"
+#include <cassert>
+#line 6 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monotone_minima.hpp.html"
+using namespace std;
+
+// find min_j f(i, j) for all i, by Monotone Minima, O(H + W log H)
+// f(i, j) must be monotone (the leftmost argmin is not decreasing)
+// slide access OK
+template<
+    class VAL, 
+    bool PREFER_SMALL_ID = true,
+    class COMP = less<VAL>,
+    class FUNC
+> 
+void MonotoneMinimaRec(int hl, int hr, int wl, int wr, 
+const FUNC &f, vector<pair<VAL, int>> &res, const COMP &cmp = COMP()) {
+    if (hr - hl <= 0) return;
+    assert(wl < wr);
+    int hm = hl + (hr - hl) / 2, pos = wl;
+    VAL best = f(hm, wl);
+    for (int j = wl + 1; j < wr; j++) {
+        VAL val = f(hm, j);
+        bool update = true;
+        if constexpr (PREFER_SMALL_ID) update = cmp(val, best);
+        else update = !cmp(best, val);
+        if (update) best = val, pos = j;
+    }
+    res[hm] = {best, pos};
+    MonotoneMinimaRec<VAL, PREFER_SMALL_ID>(hl, hm, wl, pos + 1, f, res, cmp);
+    MonotoneMinimaRec<VAL, PREFER_SMALL_ID>(hm + 1, hr, pos, wr, f, res, cmp);
+}
+
+template<
+    class VAL, 
+    bool PREFER_SMALL_ID = true,
+    class COMP = less<VAL>,
+    class FUNC
+> 
+vector<pair<VAL, int>> MonotoneMinima(int H, int W, const FUNC &f, const COMP &cmp = COMP()) {
+    assert(H >= 0 && W >= 0);
+    assert(H == 0 || W > 0);    
+    vector<pair<VAL, int>> res(H);
+    MonotoneMinimaRec<VAL, PREFER_SMALL_ID>(0, H, 0, W, f, res, cmp);
+    return res;
+}
+#line 11 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_monotone_minima.hpp.html"
+
+// find shortest path on DAG by D&D Monotone Minima, O(N (log N)^2)
+// vertex: 0, 1, 2, ..., N
+// every rectangular transition matrix searched by Monotone Minima must be monotone.
+// in particular, this condition holds if f is Monge.
+// slide access OK
+template<class VAL, bool PREFER_SMALL_ID = true> 
+struct DDMonotoneMinima {
+    static constexpr VAL INF = numeric_limits<VAL>::max() / 2;
+    static constexpr int CNT_INF = numeric_limits<int>::max() / 2;
+
+    // results
+    vector<VAL> dp;
+    vector<int> cnt, prev;
+
+    // solver (random access ver)
+    template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f) {
+        assert(N >= 0);
+        dp.assign(N + 1, INF);
+        cnt.assign(N + 1, CNT_INF);
+        prev.assign(N + 1, -1);
+        dp[0] = 0, cnt[0] = 0;
+        vector<pair<VAL, int>> res(N + 1, make_pair(INF, -1));
+        vector<pair<VAL, int>> tmp(N + 1);
+        res[0].first = VAL(0);
+        auto f2 = [&](int i, int j) -> VAL { return res[j].first + f(j, i); };
+        auto rec = [&](auto &&rec, int left, int right) -> void {
+            if (right - left <= 1) return;
+            int mid = left + (right - left) / 2;
+            rec(rec, left, mid);
+            MonotoneMinimaRec<VAL, PREFER_SMALL_ID>(mid, right, left, mid, f2, tmp);
+            for (int i = mid; i < right; i++) {
+                bool update = true;
+                if constexpr (PREFER_SMALL_ID) update = (tmp[i].first < res[i].first);
+                else update = (tmp[i].first <= res[i].first);
+                if (update) res[i] = tmp[i];
+            }
+            rec(rec, mid, right);
+        };
+        rec(rec, 0, N + 1);
+        for (int r = 1; r <= N; r++) {
+            dp[r] = res[r].first;
+            prev[r] = res[r].second;
+            if (prev[r] != -1) cnt[r] = cnt[prev[r]] + 1;
+        }
+        return res;
+    }
+
+    // solver (slide access ver)
+    template<class ADD, class DEL, class GETCOST> 
+    vector<pair<VAL, int>> solve(int N, const ADD &add, const DEL &del, const GETCOST &get) {
+        int left = 0, right = 0;
+        auto f = [&](int i, int j) -> VAL {
+            assert(i <= j);
+            while (i < left) add(--left);
+            while (right < j) add(right++);
+            while (left < i) del(left++);
+            while (j < right) del(--right);
+            return get();
+        };
+        return solve(N, f);
+    }
+
+    // reconstruct the shortest path
+    vector<int> reconstruct(int v = -1) const {
+        if (dp.empty()) return {};
+        if (v == -1) v = (int)dp.size() - 1;
+        assert(0 <= v && v < (int)dp.size());
+        if (dp[v] == INF) return {};
+        vector<int> path;
+        while (v != -1) {
+            path.emplace_back(v);
+            v = prev[v];
+        }
+        reverse(path.begin(), path.end());
+        return path;
+    }
+};
+#line 11 "sample.cpp"
+
+
+// Monotone Convex Hull Trick による解法
+vector<int> solve_by_monotone_cht(int N, long long C, const vector<long long> &H) {
     // dp[i]: 頂点 i から終点までの最短距離
     vector<long long> dp(N);
 
@@ -130,19 +407,63 @@ vector<int> solve(int N, long long C, vector<long long> H) {
         cht.insert(H[i] * 2, dp[i] + H[i] * H[i]);
     }
     vector<int> path;
-    for (int v = 0; v != -1; v = nxt[v]) {
-        path.push_back(v);
-    }
+    for (int v = 0; v != -1; v = nxt[v]) path.push_back(v);
     return path;
 }
 
+// Monotone Minima による解法
+vector<int> solve_by_monotone_minima(int N, long long C, const vector<long long> &H) {
+    // 辺の向きと頂点番号を反転
+    auto func = [&](int i, int j) -> long long {
+        return (H[j] - H[i]) * (H[j] - H[i]) + C;
+    };
+    auto g = [&](int i, int j) -> long long {
+        return func(N - 1 - j, N - 1 - i);
+    };
+
+    // 反転後の頂点番号について最大 ID を優先
+    DDMonotoneMinima<long long, false> solver;
+    solver.solve(N - 1, g);
+
+    // 反転後の DAG における最短路を復元
+    auto path = solver.reconstruct();
+
+    // 元の頂点番号・経路順序に戻す
+    for (auto &v : path) v = N - 1 - v;
+    reverse(path.begin(), path.end());
+    return path;
+}
+
+// 単体テスト
 void my_test() {
-    assert(solve(8, 5, vector<long long>({1, 3, 4, 5, 10, 11, 12, 13})) 
-        == vector<int>({-1, 1, 3, 4, 7}));
+    assert(solve_by_monotone_cht(8, 5, vector<long long>({1, 3, 4, 5, 10, 11, 12, 13})) 
+        == vector<int>({0, 1, 3, 4, 7}));
+    assert(solve_by_monotone_minima(8, 5, vector<long long>({1, 3, 4, 5, 10, 11, 12, 13})) 
+        == vector<int>({0, 1, 3, 4, 7}));
+
+    xorshift rng;
+    for (int iter = 0; iter < 10000; iter++) {
+        int N = rng.rand_int(5, 200001);
+        long long C = rng.rand_ll(1, 1000000000001);
+        vector<long long> H(N);
+        set<long long> already;
+        for (int i = 0; i < N; i++) {
+            do {
+                H[i] = rng.rand_int(1, 1000001);
+            } while (already.count(H[i]));
+            already.insert(H[i]);
+        }
+        sort(H.begin(), H.end());
+
+        auto res_monotone_cht = solve_by_monotone_cht(N, C, H);
+        auto res_monotone_minima = solve_by_monotone_minima(N, C, H);
+        COUT(iter);
+        assert(res_monotone_cht == res_monotone_minima);
+    }
 }
 
 void librarychecker() {
-    int A, B;
+    long long A, B;
     cin >> A >> B;
     cout << A + B << endl;
 }

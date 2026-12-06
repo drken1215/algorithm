@@ -4,9 +4,14 @@
 #include <cassert>
 using namespace std;
 
+#include "template.hpp"
+#include "xorshift.hpp"
 #include "monotone_convex_hull_trick.hpp"
+#include "dd_monotone_minima.hpp"
 
-vector<int> solve(int N, long long C, vector<long long> H) {
+
+// Monotone Convex Hull Trick による解法
+vector<int> solve_by_monotone_cht(int N, long long C, const vector<long long> &H) {
     // dp[i]: 頂点 i から終点までの最短距離
     vector<long long> dp(N);
 
@@ -26,15 +31,59 @@ vector<int> solve(int N, long long C, vector<long long> H) {
         cht.insert(H[i] * 2, dp[i] + H[i] * H[i]);
     }
     vector<int> path;
-    for (int v = 0; v != -1; v = nxt[v]) {
-        path.push_back(v);
-    }
+    for (int v = 0; v != -1; v = nxt[v]) path.push_back(v);
     return path;
 }
 
+// Monotone Minima による解法
+vector<int> solve_by_monotone_minima(int N, long long C, const vector<long long> &H) {
+    // 辺の向きと頂点番号を反転
+    auto func = [&](int i, int j) -> long long {
+        return (H[j] - H[i]) * (H[j] - H[i]) + C;
+    };
+    auto g = [&](int i, int j) -> long long {
+        return func(N - 1 - j, N - 1 - i);
+    };
+
+    // 反転後の頂点番号について最大 ID を優先
+    DDMonotoneMinima<long long, false> solver;
+    solver.solve(N - 1, g);
+
+    // 反転後の DAG における最短路を復元
+    auto path = solver.reconstruct();
+
+    // 元の頂点番号・経路順序に戻す
+    for (auto &v : path) v = N - 1 - v;
+    reverse(path.begin(), path.end());
+    return path;
+}
+
+// 単体テスト
 void my_test() {
-    assert(solve(8, 5, vector<long long>({1, 3, 4, 5, 10, 11, 12, 13})) 
+    assert(solve_by_monotone_cht(8, 5, vector<long long>({1, 3, 4, 5, 10, 11, 12, 13})) 
         == vector<int>({0, 1, 3, 4, 7}));
+    assert(solve_by_monotone_minima(8, 5, vector<long long>({1, 3, 4, 5, 10, 11, 12, 13})) 
+        == vector<int>({0, 1, 3, 4, 7}));
+
+    xorshift rng;
+    for (int iter = 0; iter < 10; iter++) {
+        int N = rng.rand_int(5, 200001);
+        long long C = rng.rand_ll(1, 1000000000001);
+        vector<long long> H(N);
+        set<long long> already;
+        for (int i = 0; i < N; i++) {
+            do {
+                H[i] = rng.rand_int(1, 1000001);
+            } while (already.count(H[i]));
+            already.insert(H[i]);
+        }
+        sort(H.begin(), H.end());
+
+        auto res_monotone_cht = solve_by_monotone_cht(N, C, H);
+        auto res_monotone_minima = solve_by_monotone_minima(N, C, H);
+        cerr << iter << ": " << res_monotone_cht << ", " << res_monotone_minima << endl;
+        assert(res_monotone_cht == res_monotone_minima);
+    }
 }
 
 void librarychecker() {

@@ -14,7 +14,8 @@ using namespace std;
 // every rectangular transition matrix searched by Monotone Minima must be monotone.
 // in particular, this condition holds if f is Monge.
 // slide access OK
-template<class VAL> struct DDMonotoneMinima {
+template<class VAL, bool PREFER_SMALL_ID = true> 
+struct DDMonotoneMinima {
     static constexpr VAL INF = numeric_limits<VAL>::max() / 2;
     static constexpr int CNT_INF = numeric_limits<int>::max() / 2;
 
@@ -30,15 +31,20 @@ template<class VAL> struct DDMonotoneMinima {
         prev.assign(N + 1, -1);
         dp[0] = 0, cnt[0] = 0;
         vector<pair<VAL, int>> res(N + 1, make_pair(INF, -1));
-        vector<pair<VAL, int>> tmp(N + 1, make_pair(INF, -1));
+        vector<pair<VAL, int>> tmp(N + 1);
         res[0].first = VAL(0);
         auto f2 = [&](int i, int j) -> VAL { return res[j].first + f(j, i); };
         auto rec = [&](auto &&rec, int left, int right) -> void {
             if (right - left <= 1) return;
             int mid = left + (right - left) / 2;
             rec(rec, left, mid);
-            MonotoneMinimaRec(mid, right, left, mid, f2, tmp);
-            for (int i = mid; i < right; i++) if (tmp[i].first < res[i].first) res[i] = tmp[i];
+            MonotoneMinimaRec<VAL, PREFER_SMALL_ID>(mid, right, left, mid, f2, tmp);
+            for (int i = mid; i < right; i++) {
+                bool update = true;
+                if constexpr (PREFER_SMALL_ID) update = (tmp[i].first < res[i].first);
+                else update = (tmp[i].first <= res[i].first);
+                if (update) res[i] = tmp[i];
+            }
             rec(rec, mid, right);
         };
         rec(rec, 0, N + 1);
@@ -51,8 +57,8 @@ template<class VAL> struct DDMonotoneMinima {
     }
 
     // solver (slide access ver)
-    template<class ADD, class DEL, class GETCOST> vector<pair<VAL, int>> solve
-    (int N, const ADD &add, const DEL &del, const GETCOST &get) {
+    template<class ADD, class DEL, class GETCOST> 
+    vector<pair<VAL, int>> solve(int N, const ADD &add, const DEL &del, const GETCOST &get) {
         int left = 0, right = 0;
         auto f = [&](int i, int j) -> VAL {
             assert(i <= j);
