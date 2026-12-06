@@ -38,7 +38,7 @@ struct MonotoneConvexHullTrick;
 ### テンプレート引数
 
 - `VAL`：直線の係数 $a, b$ および取得クエリの返り値の型
-  - $ax + b$ の値が `VAL` 型の範囲に収まるように設定する
+  - 取得クエリの最適値が `VAL` 型の範囲に収まるように設定する
 - `X`：$x$ 座標の型
   - デフォルトでは `long long` 型
 - `PREFER_SMALL_ID`：最小値を達成する関数のうち、ID が最小のものを返すかどうか 
@@ -46,8 +46,9 @@ struct MonotoneConvexHullTrick;
   - `false` のときは、最小値を達成する関数のうち ID 最大のものを返す
     - 使用例は「[EDPC Z - Frog 3 において、コスト最小な経路のうち辞書順最小のものを求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp)」を参照
 - `LARGE`：直線評価・外積判定に使用する中間計算型
-  - デフォルトでは `__int128_t` 型
-  - `VAL` や `X` に対して浮動小数点型を使用する場合は、中間計算型 `LARGE` も適切な浮動小数点型に設定する必要がある
+  - `VAL` または `X` が浮動小数点型である場合は、デフォルトで `long double` 型
+  - それ以外の場合は、デフォルトで `__int128_t` 型
+  - 中間計算の結果が `LARGE` 型の範囲に収まるように設定する
 
 ### メンバ
 

@@ -36,7 +36,6 @@ DP が
 - `g(j, i)` 全体が Totally Monotone であるとき、`g` の長方形部分行列が Monotone であることが保証される
 - `func(i, j)` が Monge であるとき、`g(j, i) = dp[i] + func(i, j)` も Monge であることが保証される
   - **`func` の Monge 性が「事実上の適用条件」**だといえる
-  - 辺のない部分のコストを `INF` とする使い方でも動作するが、Monge 性が壊れないように注意
 
 
 ## 仕様
@@ -70,11 +69,20 @@ struct DDMonotoneMinima;
 - その後、メンバ関数 `reconstruct(v)` を呼ぶことで、頂点 $0$ から頂点 $v$ への最短路が復元される
 
 
+### 応用
+
 |応用|解法|
 |---|---|
 |辺数 `cnt[v]` を最小化したい| `f` が Monge であれば、`PREFER_SMALL_ID = true` として解けばよい |
 |辺数 `cnt[v]` を最大化したい| `f` が Monge であれば、`PREFER_SMALL_ID = false` として解けばよい |
 |辞書順最小な経路を求めたい| 「[EDPC Z - Frog 3 において、コスト最小な経路のうち辞書順最小のものを求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp)」を参照 |
+
+$f$ が Monge であれば、下のように整理できる。
+
+|DP の方向|`PREFER_SMALL_ID = true`|`PREFER_SMALL_ID = false`|
+|---|---|---|
+|順方向|辺数最小|辺数最大|
+|逆方向|辺数最小・辞書順最大|辺数最大・辞書順最小|
 
 
 ## 関数 `solve()` の仕様
@@ -101,7 +109,7 @@ vector<pair<VAL, int>> solve(int N, const ADD &add, const DEL &del, const GETCOS
 - 関数 `del(i)`: 辺 $(l, r)$ のコストが、区間 $[l, r)$ についての値に対応するとして、区間から index $i$ の分を削除するときのコストの差分を記述する関数
 - 関数 `get()`: 辺 $(l, r)$ のコストを返す関数
 
-呼び出し時には、空区間に対応する状態に初期化しておく。
+呼び出し時には、空区間に対応する状態に初期化しておく。また、終了時に管理区間が空区間に戻っていることは保証しない。
 
 
 
@@ -135,6 +143,7 @@ int main() {
 - [AtCoder EDPC Z - Frog 3](https://atcoder.jp/contests/dp/tasks/dp_z)
 - [Codeforces Round 189 (Div. 1) C. Kalila and Dimna in the Logging Industry](https://codeforces.com/contest/319/problem/C)
 - [yukicoder No.705 ゴミ拾い Hard](https://yukicoder.me/problems/no/705)
+
 
 ## 参考文献
 

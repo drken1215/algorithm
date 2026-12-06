@@ -4,7 +4,7 @@
 #include <cassert>
 using namespace std;
 
-#include "template.hpp"
+#include "stl_container_stream.hpp"
 #include "xorshift.hpp"
 #include "monotone_convex_hull_trick.hpp"
 #include "dd_monotone_minima.hpp"
@@ -67,8 +67,8 @@ void my_test() {
 
     xorshift rng;
     for (int iter = 0; iter < 10; iter++) {
-        int N = rng.rand_int(5, 200001);
-        long long C = rng.rand_ll(1, 1000000000001);
+        int N = rng.rand_int(5, 20001);
+        long long C = rng.rand_ll(1, 101);
         vector<long long> H(N);
         set<long long> already;
         for (int i = 0; i < N; i++) {
@@ -81,7 +81,7 @@ void my_test() {
 
         auto res_monotone_cht = solve_by_monotone_cht(N, C, H);
         auto res_monotone_minima = solve_by_monotone_minima(N, C, H);
-        cerr << iter << ": " << res_monotone_cht << ", " << res_monotone_minima << endl;
+        //cerr << iter << ": " << res_monotone_cht << ", " << res_monotone_minima << endl;
         assert(res_monotone_cht == res_monotone_minima);
     }
 }

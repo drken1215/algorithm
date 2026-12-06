@@ -1,0 +1,84 @@
+#define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
+
+#include <bits/stdc++.h>
+using namespace std;
+
+#include "stl_container_stream.hpp"
+#include "xorshift.hpp"
+#include "monotone_convex_hull_trick.hpp"
+#include "dd_monotone_minima.hpp"
+
+// Monotone Convex Hull Trick による解法
+pair<int,int> solve_by_monotone_cht(int N, long long C, const vector<long long> &H) {
+    // dp[i]: 頂点 i から終点までの最短距離
+    vector<long long> dp1(N), dp2(N);
+    vector<int> cmp1(N, 0), cmp2(N, 0);
+
+    // 最小 ID・最大 ID を優先
+    MonotoneConvexHullTrick<long long, long long, true> cht1;
+    MonotoneConvexHullTrick<long long, long long, false> cht2;
+    for (int i = N - 1; i >= 0; --i) {
+        if (i == N - 1) {
+            dp1[i] = dp2[i] = 0;
+        } else {
+            auto [val1, id1] = cht1.query_monotone(-H[i]);
+            auto [val2, id2] = cht2.query_monotone(-H[i]);
+            dp1[i] = val1 + H[i] * H[i] + C, dp2[i] = val2 + H[i] * H[i] + C;
+            cmp1[i] = cmp1[N-1-id1] + 1, cmp2[i] = cmp2[N-1-id2] + 1;
+        }
+        cht1.insert(H[i] * 2, dp1[i] + H[i] * H[i]);
+        cht2.insert(H[i] * 2, dp2[i] + H[i] * H[i]);
+    }
+    return {cmp1[0], cmp2[0]};
+}
+
+// Monotone Minima による解法
+pair<int,int> solve_by_monotone_minima(int N, long long C, const vector<long long> &H) {
+    auto func = [&](int i, int j) -> long long {
+        return (H[j] - H[i]) * (H[j] - H[i]) + C;
+    };
+
+    // 最小 ID・最大 ID を優先
+    DDMonotoneMinima<long long, true> opt1;
+    DDMonotoneMinima<long long, false> opt2;
+    opt1.solve(N - 1, func);
+    opt2.solve(N - 1, func);
+    return {opt1.cnt[N-1], opt2.cnt[N-1]};
+}
+
+// 単体テスト
+void my_test() {
+    assert(solve_by_monotone_cht(8, 5, vector<long long>({1, 3, 4, 5, 10, 11, 12, 13})) == make_pair(4, 4)); 
+    assert(solve_by_monotone_minima(8, 5, vector<long long>({1, 3, 4, 5, 10, 11, 12, 13})) == make_pair(4, 4)); 
+
+    xorshift rng;
+    for (int iter = 0; iter < 10; iter++) {
+        int N = rng.rand_int(5, 20001);
+        long long C = rng.rand_ll(1, 101);
+        vector<long long> H(N);
+        set<long long> already;
+        for (int i = 0; i < N; i++) {
+            do {
+                H[i] = rng.rand_int(1, 1000001);
+            } while (already.count(H[i]));
+            already.insert(H[i]);
+        }
+        sort(H.begin(), H.end());
+
+        auto res_monotone_cht = solve_by_monotone_cht(N, C, H);
+        auto res_monotone_minima = solve_by_monotone_minima(N, C, H);
+        cerr << iter << ": " << res_monotone_cht << ", " << res_monotone_minima << endl;
+        assert(res_monotone_cht == res_monotone_minima);
+    }
+}
+
+void librarychecker() {
+    int A, B;
+    cin >> A >> B;
+    cout << A + B << endl;
+}
+
+int main() {
+    my_test();
+    librarychecker();
+}

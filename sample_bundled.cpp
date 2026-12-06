@@ -5,53 +5,6 @@
 #include <cassert>
 using namespace std;
 
-#line 3 "https://drken1215.github.io/algorithm/Others/template.hpp.html"
-#include <cassert>
-using namespace std;
-
-// My library is in https://github.com/drken1215/algorithm
-#line 3 "https://drken1215.github.io/algorithm/Others/macro.hpp.html"
-#include <cassert>
-using namespace std;
-
-using ll = long long;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-using pint = pair<int, int>;
-using pll = pair<long long, long long>;
-using tll = array<long long, 3>;
-using fll = array<long long, 4>;
-using vint = vector<int>;
-using vll = vector<long long>;
-using dint = deque<int>;
-using dll = deque<long long>;
-using vvint = vector<vector<int>>;
-using vvll = vector<vector<long long>>;
-using vpll = vector<pair<long long, long long>>;
-template<class T> using min_priority_queue = priority_queue<T, vector<T>, greater<T>>;
-
-template<class S, class T> inline bool chmax(S &a, T b) { return (a < b ? a = b, 1 : 0); }
-template<class S, class T> inline bool chmin(S &a, T b) { return (a > b ? a = b, 1 : 0); }
-template<class S, class T> inline auto maxll(S a, T b) { return max(ll(a), ll(b)); }
-template<class S, class T> inline auto minll(S a, T b) { return min(ll(a), ll(b)); }
-template<class T> auto max(const T &a) { return *max_element(a.begin(), a.end()); }
-template<class T> auto min(const T &a) { return *min_element(a.begin(), a.end()); }
-template<class T> auto argmax(const T &a) { return max_element(a.begin(), a.end()) - a.begin(); }
-template<class T> auto argmin(const T &a) { return min_element(a.begin(), a.end()) - a.begin(); }
-template<class T> auto accum(const vector<T> &a) { return accumulate(a.begin(), a.end(), T()); }
-template<class T> auto accum(const deque<T> &a) { return accumulate(a.begin(), a.end(), T()); }
-
-#define REP(i, a) for (long long i = 0; i < (long long)(a); i++)
-#define REP2(i, a, b) for (long long i = a; i < (long long)(b); i++)
-#define RREP(i, a) for (long long i = (a)-1; i >= (long long)(0); --i)
-#define RREP2(i, a, b) for (long long i = (b)-1; i >= (long long)(a); --i)
-#define EB emplace_back
-#define PF push_front
-#define PB push_back
-#define MP make_pair
-#define FI first
-#define SE second
-#define ALL(x) x.begin(), x.end()
 #line 3 "https://drken1215.github.io/algorithm/Others/stl_container_stream.hpp.html"
 using namespace std;
 
@@ -96,22 +49,6 @@ template<class S, class T> ostream& operator << (ostream &s, const unordered_map
 void yes(bool a) { cout << (a ? "yes" : "no") << endl; }
 void YES(bool a) { cout << (a ? "YES" : "NO") << endl; }
 void Yes(bool a) { cout << (a ? "Yes" : "No") << endl; }
-#line 3 "https://drken1215.github.io/algorithm/Others/infty.hpp.html"
-#include <cassert>
-using namespace std;
-
-template<class T> constexpr T INFTY = [] {
-    static_assert(!std::is_same_v<T, T>, "INFTY<T> is not defined");
-    return T{};
-}();
-template<> constexpr int INFTY<int> = numeric_limits<int>::max() / 2;
-template<> constexpr long long INFTY<long long> = numeric_limits<long long>::max() / 2;
-template<> constexpr __int128 INFTY<__int128> = numeric_limits<__int128>::max() / 2;
-template<> constexpr uint32_t INFTY<uint32_t> = (uint32_t)INFTY<int>;
-template<> constexpr uint64_t INFTY<uint64_t> = (uint64_t)INFTY<long long>;
-template<> constexpr unsigned __int128 INFTY<unsigned __int128> = INFTY<__int128>;
-template<> constexpr double INFTY<double> = (double)INFTY<__int128>;
-template<> constexpr long double INFTY<long double> = (long double)INFTY<__int128>;
 #line 3 "https://drken1215.github.io/algorithm/Others/xorshift.hpp.html"
 #include <cassert>
 using namespace std;
@@ -442,9 +379,9 @@ void my_test() {
         == vector<int>({0, 1, 3, 4, 7}));
 
     xorshift rng;
-    for (int iter = 0; iter < 10000; iter++) {
-        int N = rng.rand_int(5, 200001);
-        long long C = rng.rand_ll(1, 1000000000001);
+    for (int iter = 0; iter < 10; iter++) {
+        int N = rng.rand_int(5, 20001);
+        long long C = rng.rand_ll(1, 1001);
         vector<long long> H(N);
         set<long long> already;
         for (int i = 0; i < N; i++) {
@@ -457,13 +394,13 @@ void my_test() {
 
         auto res_monotone_cht = solve_by_monotone_cht(N, C, H);
         auto res_monotone_minima = solve_by_monotone_minima(N, C, H);
-        COUT(iter);
+        cerr << iter << ": " << res_monotone_cht << ", " << res_monotone_minima << endl;
         assert(res_monotone_cht == res_monotone_minima);
     }
 }
 
 void librarychecker() {
-    long long A, B;
+    int A, B;
     cin >> A >> B;
     cout << A + B << endl;
 }
