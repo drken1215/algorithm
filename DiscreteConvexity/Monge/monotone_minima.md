@@ -40,7 +40,7 @@ vector<pair<VAL, int>> MonotoneMinima(int H, int W, const FUNC &f, const COMP &c
 - `VAL`：行列の成分の型
 - `PREFER_SMALL_ID`：最小値を達成する列のうち、最左のものを返すかどうか
   - デフォルトでは `true`
-  - `false` のときは、最小値を達成する列のうち、最右のものを返すか
+  - `false` のときは、最小値を達成する列のうち、最右のものを返す
 - `COMP`：大小関係を判定する関数の型
 - `FUNC`：行列の成分の値を返す関数の型
 

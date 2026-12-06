@@ -21,17 +21,21 @@ DP が
 なお、上記の DP は、次の DAG 上で頂点 0 を始点とする単一始点最短路問題を解くものともみなせる。
 
 - 頂点：$0, 1, 2, \dots, N$ の $N+1$ 個
-- 辺：$0 \le i < j \le N$ となる $i, j$ に対して、重み $f(i, j)$ の有向辺が張られている
+- 辺：$0 \le i < j \le N$ となる $i, j$ に対して、重み $f(i, j)$ の有向辺 $(i, j)$ が張られている
 
 
 ## 注意点
 
+### 適用できない場合
+
 - `func(i, j)` が Monotone であっても、`g(j, i) = dp[i] + func(i, j)` が Monotone であるとは限らない
-  - その場合には、分割統治 Monotone Minima 法を適用できない
-  - さらに、`g(j, i)` 全体が Monotone であっても、各再帰段階で Monotone Minima 法を適用する `g` の長方形部分行列が Monotone であるとは限らない
-- `g(j, i)` 全体が Totally Monotone であれば、各再帰段階で Monotone Minima 法を適用する `g` の長方形部分行列が Monotone であることが保証され、分割統治 Monotone Minima 法を適用できる
-- `func(i, j)` が Monge であるとき、`g(j, i) = dp[i] + func(i, j)` も Monge である
-  - `func` の **Monge 性が「事実上の適用条件」である**といえる
+- さらに、`g(j, i)` 全体が Monotone であっても、各再帰段階で Monotone Minima 法を適用する `g` の長方形部分行列が Monotone であるとは限らない
+
+### 適用できる場合
+
+- `g(j, i)` 全体が Totally Monotone であるとき、`g` の長方形部分行列が Monotone であることが保証される
+- `func(i, j)` が Monge であるとき、`g(j, i) = dp[i] + func(i, j)` も Monge であることが保証される
+  - **`func` の Monge 性が「事実上の適用条件」**だといえる
   - 辺のない部分のコストを `INF` とする使い方でも動作するが、Monge 性が壊れないように注意
 
 
@@ -73,7 +77,9 @@ struct DDMonotoneMinima;
 |辞書順最小な経路を求めたい| 「[EDPC Z - Frog 3 において、コスト最小な経路のうち辞書順最小のものを求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp)」を参照 |
 
 
-### ランダムアクセス版の関数 `solve()`
+## 関数 `solve()` の仕様
+
+### ランダムアクセス版
 
 ```cpp
 template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f)
@@ -83,7 +89,7 @@ template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f)
 - 関数 `f(l, r)`: 辺 $(l, r)$ のコストを返す関数
 
 
-### スライドアクセス版の関数 `solve()`
+### スライドアクセス版
 
 ```cpp
 template<class ADD, class DEL, class GETCOST> 

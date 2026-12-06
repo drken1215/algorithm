@@ -49,8 +49,6 @@ struct MonotoneConvexHullTrick;
   - デフォルトでは `__int128_t` 型
   - `VAL` や `X` に対して浮動小数点型を使用する場合は、中間計算型 `LARGE` も適切な浮動小数点型に設定する必要がある
 
-`VAL` 以外は、一部の特殊な問題を除き、デフォルト値を変更する必要性が生じる機会は少ないと考えられる。
-
 ### メンバ
 
 - コンストラクタ：`MonotoneConvexHullTrick(VAL inf = numeric_limits<VAL>::max() / 2)`
