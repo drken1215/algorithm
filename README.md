@@ -18,7 +18,6 @@
 
 下のアルゴリズム集のリンクが付いていないものは、実装予定であることを意味します。  
 
-ㅤ
 ## 難易度表記の目安
 
 - (★☆☆☆)：一般教養、NoviSteps グレード基準で 2Q 以下相当
@@ -28,7 +27,6 @@
 
 → [NoviSteps グレード基準表](https://docs.google.com/spreadsheets/d/1s16tFRvwbzUkp0EccO3f0R69ABQbMi4Hh1T_dr3ndjg)
 
-ㅤ
 ## 使用方法
 
 → [本アルゴリズム集を動かすための環境構築方法 (mac OS)](#setup)
