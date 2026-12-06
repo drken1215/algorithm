@@ -1,5 +1,11 @@
-/* Shared layout for the algorithm documentation site.
-   Keep the existing Minimal theme colors. */
+
+/* =========================================
+   共通：全体のレイアウト
+   ========================================= */
+
+   body {
+    background: #edf5ef;
+}
 
 body .wrapper {
     width: calc(100% - 48px);
@@ -7,46 +13,101 @@ body .wrapper {
     margin: 0 auto;
 }
 
+/* ヘッダー */
 body .wrapper > header {
     position: static;
     float: none;
     width: 100%;
     max-width: none;
     box-sizing: border-box;
-    padding: 0 0 30px;
-    margin: 0 0 40px;
-    border-bottom: 1px solid #e5e5e5;
+    background: transparent;
 }
 
+/* タイトル・説明文 */
 body .wrapper > header h1,
 body .wrapper > header p {
     width: 100%;
     max-width: none;
 }
 
-body .wrapper > header .view {
-    margin-top: 20px;
-}
-
+/* 本文 */
 body .wrapper > section {
     position: static;
     float: none;
     width: 100%;
     max-width: none;
     box-sizing: border-box;
-    padding: 0 0 40px;
+    background: #ffffff;
+    padding: 36px 40px 48px;
+    border-radius: 6px;
 }
 
+/* フッター */
 body .wrapper > footer {
     position: static;
     float: none;
     width: 100%;
     max-width: none;
     box-sizing: border-box;
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px solid #e5e5e5;
+    background: transparent;
+    margin-top: 32px;
+    padding: 20px 0;
+    border-top: 1px solid #dce5df;
 }
+
+
+/* =========================================
+   トップページ
+   ========================================= */
+
+body:not(:has(#library-document-page)) .wrapper > header {
+    padding: 0 0 16px;
+    margin: 0 0 20px;
+    border-bottom: 1px solid #dce5df;
+}
+
+body:not(:has(#library-document-page)) .wrapper > header .view {
+    margin-top: 16px;
+}
+
+
+/* =========================================
+   個別ライブラリページ
+   ========================================= */
+
+/* タイトル以外を非表示 */
+body:has(#library-document-page) .wrapper > header p,
+body:has(#library-document-page) .wrapper > header .view {
+    display: none;
+}
+
+/* タイトルのみのコンパクトなヘッダー */
+body:has(#library-document-page) .wrapper > header {
+    padding: 0;
+    margin: 0 0 16px;
+    border-bottom: none;
+}
+
+/* トップページへ戻るタイトルリンク */
+body:has(#library-document-page) .wrapper > header h1 {
+    font-size: 26px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+body:has(#library-document-page) .wrapper > header h1 a {
+    color: #267cb9;
+    text-decoration: none;
+}
+
+body:has(#library-document-page) .wrapper > header h1 a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   スマートフォン
+   ========================================= */
 
 @media screen and (max-width: 720px) {
     body .wrapper {
@@ -54,61 +115,15 @@ body .wrapper > footer {
     }
 
     body .wrapper > header {
-        padding-bottom: 20px;
-        margin-bottom: 24px;
+        width: 100%;
     }
-}
 
-
-/* =========================================
-   個別ライブラリページのヘッダー
-   ========================================= */
-
-/* 個別ページでは説明文と GitHub リンクを隠す */
-body:has(#library-document-page) .wrapper > header p {
-    display: none;
-}
-
-/* サイト名はトップページへのリンクとして残す */
-body:has(#library-document-page) .wrapper > header {
-    padding-bottom: 16px;
-    margin-bottom: 30px;
-}
-
-body:has(#library-document-page) .wrapper > header h1 {
-    font-size: 26px;
-    line-height: 1.4;
-    margin-bottom: 0;
-}
-
-/* =========================================
-   サイト全体の背景と本文
-   ========================================= */
-
-body {
-    background: #edf5ef;
-}
-
-/* ヘッダーは背景の上に直接配置 */
-body .wrapper > header {
-    background: transparent;
-}
-
-/* 本文だけを白い領域にする */
-body .wrapper > section {
-    background: #fff;
-    padding: 36px 40px 48px;
-    border-radius: 6px;
-}
-
-/* フッターは背景の上に配置 */
-body .wrapper > footer {
-    background: transparent;
-}
-
-/* モバイルでは余白を狭くする */
-@media screen and (max-width: 720px) {
     body .wrapper > section {
+        width: 100%;
         padding: 24px 20px 32px;
+    }
+
+    body:has(#library-document-page) .wrapper > header h1 {
+        font-size: 22px;
     }
 }
