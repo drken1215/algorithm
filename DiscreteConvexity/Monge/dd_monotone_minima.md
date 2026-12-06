@@ -104,6 +104,32 @@ vector<pair<VAL, int>> solve(int N, const ADD &add, const DEL &del, const GETCOS
 呼び出し時には、空区間に対応する状態に初期化しておく。
 
 
+
+## 使用例
+
+```cpp
+// AtCoder EDPC Z - Frog 3
+/*
+    H は単調増加数列
+    chmin(dp[j], dp[i] + (H[j] - H[i])^2 + C)
+    i -> j のコスト：(H[j] - H[i])^2 ...... 差の凸関数は Monge
+    スタート: 0, ゴール: N-1
+*/
+int main() {
+    long long N, C;
+    cin >> N >> C;
+    vector<long long> H(N);
+    for (long long i = 0; i < N; i++) cin >> H[i];
+    auto func = [&](int i, int j) -> long long {
+        return (H[j] - H[i]) * (H[j] - H[i]) + C;
+    };
+    DDMonotoneMinima<long long> opt;
+    auto res = opt.solve(N-1, func);
+    cout << res[N-1].first << endl;
+}
+```
+
+
 ## 問題例
 
 - [AtCoder EDPC Z - Frog 3](https://atcoder.jp/contests/dp/tasks/dp_z)
