@@ -31,14 +31,14 @@
     "tests/AOJ/ICPC/AOJ_2865_dual_slope_trick.test.cpp": "a7406ff445ac2ce772ea7d8b4717847a3d240d6636fc3943be7e85455e9cafb3"
   },
   "tests/AOJ/xUPC/AOJ_2353_mongomery_modint.test.cpp": {
-    "Combinatorics/Modint/mongomery_modint.hpp": "e76bdd5306f2264ff3d6dcbb7315d3f13cc162f37272ccac557034eb68eaeb4f",
+    "EnumerativeCombinatorics/Modint/mongomery_modint.hpp": "e76bdd5306f2264ff3d6dcbb7315d3f13cc162f37272ccac557034eb68eaeb4f",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
     "tests/AOJ/xUPC/AOJ_2353_mongomery_modint.test.cpp": "b613d24031e0993673e9dd5074dcc7c441c6448dc753201dfed2660ce60d2196"
   },
   "tests/LibraryChecker/LibraryChecker_Binomial_Coefficient_Prime_Mod.test.cpp": {
-    "Combinatorics/CombinatorialNumbers/bicoef.hpp": "fb979070ca6fc12d6605d5d9b44e1b356b2ddd6999b689498844a72779ba74a5",
-    "Combinatorics/Modint/dynamic_modint.hpp": "864caf10dc1e13bd1a5a1b71557816fd20839a916905729b1c91a7b344629cd3",
-    "Combinatorics/Modint/modint.hpp": "553be5f8e5e6d0958c65b988926ef2d3f67f5872507612ebf2d6d8e22d89fc3f",
+    "EnumerativeCombinatorics/CombinatorialNumbers/bicoef.hpp": "fb979070ca6fc12d6605d5d9b44e1b356b2ddd6999b689498844a72779ba74a5",
+    "EnumerativeCombinatorics/Modint/dynamic_modint.hpp": "864caf10dc1e13bd1a5a1b71557816fd20839a916905729b1c91a7b344629cd3",
+    "EnumerativeCombinatorics/Modint/modint.hpp": "553be5f8e5e6d0958c65b988926ef2d3f67f5872507612ebf2d6d8e22d89fc3f",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
     "tests/LibraryChecker/LibraryChecker_Binomial_Coefficient_Prime_Mod.test.cpp": "fc495e8551118e1332c62df3633dda2bd839cf15c0c1f8dc2adad65338faed21"
   },
@@ -107,7 +107,7 @@
     "tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp": "12e2868c2a92c39da2d2f10da820b9c8e4a4c991fe9b061e48cffa82bc301473"
   },
   "tests/MyTests/mytest_modint.test.cpp": {
-    "Combinatorics/Modint/modint.hpp": "553be5f8e5e6d0958c65b988926ef2d3f67f5872507612ebf2d6d8e22d89fc3f",
+    "EnumerativeCombinatorics/Modint/modint.hpp": "553be5f8e5e6d0958c65b988926ef2d3f67f5872507612ebf2d6d8e22d89fc3f",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
     "tests/MyTests/mytest_modint.test.cpp": "ae9ea5ff574ebd30d91deee4e3dc928d4ffdf89cce84720b7d7757750fc461b4"
   },

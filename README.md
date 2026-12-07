@@ -285,13 +285,13 @@ Modint や二項係数など、数え上げ組合せ論に関するアルゴリ�
 
 ## Modint
 
-- (★☆☆☆) [Modint](https://drken1215.github.io/algorithm/Combinatorics/Modint/modint.hpp.html)
-- (★★☆☆) [実行時に法が決まる Modint](https://drken1215.github.io/algorithm/Combinatorics/Modint/dynamic_modint.hpp.html)
-- (★★★☆) [モンゴメリ乗算を用いた Modint (mod は 2^62 未満の奇数)](https://drken1215.github.io/algorithm/Combinatorics/Modint/mongomery_modint.hpp.html)
+- (★☆☆☆) [Modint](https://drken1215.github.io/algorithm/EnumerativeCombinatorics/Modint/modint.hpp.html)
+- (★★☆☆) [実行時に法が決まる Modint](https://drken1215.github.io/algorithm/EnumerativeCombinatorics/Modint/dynamic_modint.hpp.html)
+- (★★★☆) [モンゴメリ乗算を用いた Modint (mod は 2^62 未満の奇数)](https://drken1215.github.io/algorithm/EnumerativeCombinatorics/Modint/mongomery_modint.hpp.html)
 
 ## 二項係数
 
-- (★☆☆☆) [二項係数 (オーソドックス, n<=10^7, r<=10^7, p<=10^9)](https://drken1215.github.io/algorithm/Combinatorics/CombinatorialNumbers/bicoef.hpp.html)
+- (★☆☆☆) [二項係数 (オーソドックス, n<=10^7, r<=10^7, p<=10^9)](https://drken1215.github.io/algorithm/EnumerativeCombinatorics/CombinatorialNumbers/bicoef.hpp.html)
 - (★☆☆☆) [二項係数 (愚直計算, n<=10^9, r<=10^7, p<=10^9)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/EnumerativeCombinatorics/mod_binomial_coefficient_naive.cpp)
 - (★☆☆☆) [二項係数 (漸化式計算, n<=5000, r<=5000, p<=10^9)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/EnumerativeCombinatorics/mod_binomial_coefficient_dp.cpp)
 - (★★★☆) [二項係数 (任意 mod, n<=10^7, r<=10^7, m<=10^9)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/EnumerativeCombinatorics/mod_binomial_coefficient_any_mod.cpp)
