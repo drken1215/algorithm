@@ -6,7 +6,7 @@
 using namespace std;
 
 // find min_j f(i, j) for all i, by Monotone Minima, in O(H + W log H)
-// f(i, j) must be monotone (the leftmost argmin is not decreasing)
+// f(i, j) must be monotone with respect to COMP and PREFER_SMALL_ID
 // slide access OK
 template<
     class VAL, 

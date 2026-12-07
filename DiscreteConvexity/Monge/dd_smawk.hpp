@@ -11,8 +11,8 @@ using namespace std;
 
 // find shortest path on DAG by D&D SMAWK, in O(N log N)
 // vertex: 0, 1, 2, ..., N
-// A(j, i) = dp[i] + f(i, j) must be totally monotone
-// Attention: Even if f is totally monotone, A is not necessarily totally monotone
+// every rectangular transition matrix searched by SMAWK must be totally monotone
+// in particular, this condition holds if f is Monge
 // slide access NG
 template<class VAL, bool PREFER_SMALL_ID = true> 
 struct DDSMAWK {

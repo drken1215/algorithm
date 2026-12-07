@@ -80,7 +80,8 @@ vector<pair<VAL, int>> SMAWK(int H, int W, const FUNC &f, const COMP &cmp = COMP
   - `res[l].first`：$l$ 行目の最小値 (最適値)
   - `res[l].second`：$l$ 行目の値が最小値 (最適値) を達成する最左 (`PREFER_SMALL_ID = false` の場合は最右) の列番号
 
-### 応用
+
+## 応用
 
 | 実現したいこと | `PREFER_SMALL_ID` | `cmp` |
 |---|---|---|

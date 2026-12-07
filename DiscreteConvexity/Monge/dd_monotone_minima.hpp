@@ -9,8 +9,8 @@ using namespace std;
 
 // find shortest path on DAG by D&D Monotone Minima, in O(N (log N)^2)
 // vertex: 0, 1, 2, ..., N
-// every rectangular transition matrix searched by Monotone Minima must be monotone.
-// in particular, this condition holds if f is Monge.
+// every rectangular transition matrix searched by Monotone Minima must be monotone
+// in particular, this condition holds if f is Monge
 // slide access OK
 template<class VAL, bool PREFER_SMALL_ID = true> 
 struct DDMonotoneMinima {

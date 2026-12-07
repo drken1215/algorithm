@@ -8,7 +8,7 @@
 using namespace std;
 
 // find min_j f(i, j) for all i, by SMAWK, in O(H + W)
-// f(i, j) must be totally monotone
+// f(i, j) must be totally monotone with respect to COMP and PREFER_SMALL_ID
 // X: row indices (increasing), Y: col indices (increasing)
 // slide access NG
 template<
