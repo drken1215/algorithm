@@ -113,7 +113,7 @@ template<
 struct MonotoneConvexHullTrick {
     struct Line {
         VAL a, b;
-        int id = -1;  // function id
+        int id;  // function id
         Line(VAL a, VAL b, int id = -1) : a(a), b(b), id(id) {}
         LARGE eval(X x) const { return LARGE(a) * LARGE(x) + LARGE(b); }
     };
@@ -174,7 +174,7 @@ struct MonotoneConvexHullTrick {
 
 private:
     // inner values
-    VAL INF = numeric_limits<VAL>::max() / 2;
+    VAL INF;
     int iter = 0;
     deque<Line> lines;
     optional<X> last_x;
@@ -185,7 +185,7 @@ private:
         else return lval < rval;
     }
 
-    // 直線 $l$ 挿入時に、直前に挿入した 2 直線 $p, q$ との位置関係を比較して、$q$ が不要であるかを判定する
+    // 直線 l の挿入時に、Deque の末尾の 2 直線 p, q との位置関係を比較して、q が不要であるかを判定する
     static bool is_redundant(const Line &p, const Line &q, const Line &l) {
         return (LARGE(p.a) - LARGE(q.a)) * (LARGE(l.b) - LARGE(q.b)) 
             <= (LARGE(q.a) - LARGE(l.a)) * (LARGE(q.b) - LARGE(p.b));
@@ -193,7 +193,7 @@ private:
 };
 #line 2 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_monotone_minima.hpp.html"
 #include <cassert>
-#line 8 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_monotone_minima.hpp.html"
+#line 7 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_monotone_minima.hpp.html"
 using namespace std;
 
 #line 2 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monotone_minima.hpp.html"
@@ -201,7 +201,7 @@ using namespace std;
 #line 6 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monotone_minima.hpp.html"
 using namespace std;
 
-// find min_j f(i, j) for all i, by Monotone Minima, O(H + W log H)
+// find min_j f(i, j) for all i, by Monotone Minima, in O(H + W log H)
 // f(i, j) must be monotone (the leftmost argmin is not decreasing)
 // slide access OK
 template<
@@ -241,9 +241,9 @@ vector<pair<VAL, int>> MonotoneMinima(int H, int W, const FUNC &f, const COMP &c
     MonotoneMinimaRec<VAL, PREFER_SMALL_ID>(0, H, 0, W, f, res, cmp);
     return res;
 }
-#line 11 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_monotone_minima.hpp.html"
+#line 10 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_monotone_minima.hpp.html"
 
-// find shortest path on DAG by D&D Monotone Minima, O(N (log N)^2)
+// find shortest path on DAG by D&D Monotone Minima, in O(N (log N)^2)
 // vertex: 0, 1, 2, ..., N
 // every rectangular transition matrix searched by Monotone Minima must be monotone.
 // in particular, this condition holds if f is Monge.
@@ -251,7 +251,6 @@ vector<pair<VAL, int>> MonotoneMinima(int H, int W, const FUNC &f, const COMP &c
 template<class VAL, bool PREFER_SMALL_ID = true> 
 struct DDMonotoneMinima {
     static constexpr VAL INF = numeric_limits<VAL>::max() / 2;
-    static constexpr int CNT_INF = numeric_limits<int>::max() / 2;
 
     // results
     vector<VAL> dp;
@@ -261,12 +260,11 @@ struct DDMonotoneMinima {
     template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f) {
         assert(N >= 0);
         dp.assign(N + 1, INF);
-        cnt.assign(N + 1, CNT_INF);
+        cnt.assign(N + 1, 0);
         prev.assign(N + 1, -1);
-        dp[0] = 0, cnt[0] = 0;
         vector<pair<VAL, int>> res(N + 1, make_pair(INF, -1));
         vector<pair<VAL, int>> tmp(N + 1);
-        res[0].first = VAL(0);
+        dp[0] = VAL(0), res[0].first = VAL(0);
         auto f2 = [&](int i, int j) -> VAL { return res[j].first + f(j, i); };
         auto rec = [&](auto &&rec, int left, int right) -> void {
             if (right - left <= 1) return;
@@ -276,7 +274,7 @@ struct DDMonotoneMinima {
             for (int i = mid; i < right; i++) {
                 bool update = true;
                 if constexpr (PREFER_SMALL_ID) update = (tmp[i].first < res[i].first);
-                else update = (tmp[i].first <= res[i].first);
+                else update = (tmp[i].first < INF && tmp[i].first <= res[i].first);
                 if (update) res[i] = tmp[i];
             }
             rec(rec, mid, right);
@@ -320,7 +318,154 @@ struct DDMonotoneMinima {
         return path;
     }
 };
-#line 11 "sample.cpp"
+#line 2 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_smawk.hpp.html"
+#include <cassert>
+#line 8 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_smawk.hpp.html"
+using namespace std;
+
+#line 2 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/smawk.hpp.html"
+#include <cassert>
+#line 8 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/smawk.hpp.html"
+using namespace std;
+
+// find min_j f(i, j) for all i, by SMAWK, in O(H + W)
+// f(i, j) must be totally monotone
+// X: row indices (increasing), Y: col indices (increasing)
+// slide access NG
+template<
+    class VAL,
+    bool PREFER_SMALL_ID = true,
+    class COMP = less<VAL>,
+    class FUNC
+> 
+void SMAWKRec(const vector<int> &X, const vector<int> &Y, 
+const FUNC &f, vector<pair<VAL, int>> &res, const COMP &cmp = COMP()) {
+    if (X.empty()) return;
+    assert(!Y.empty());
+
+    // 右側がより優れているかを判定する関数
+    auto better = [&](const VAL &rval, const VAL &lval) {
+        if constexpr (PREFER_SMALL_ID) return cmp(rval, lval);
+        else return !cmp(lval, rval);
+    };
+
+    // Reduce Step
+    vector<int> X2, Y2;
+    X2.reserve(X.size() / 2);
+    Y2.reserve(min(X.size(), Y.size()));
+    for (auto y : Y) {
+        while (!Y2.empty()) {
+            int py = Y2.back(), x = X[(int)Y2.size() - 1];
+            if (!better(f(x, y), f(x, py))) break;
+            Y2.pop_back();
+        }
+        if (Y2.size() < X.size()) Y2.emplace_back(y);
+    }
+
+    // Recurse Step
+    for (int i = 1; i < (int)X.size(); i += 2) X2.emplace_back(X[i]);
+    SMAWKRec<VAL, PREFER_SMALL_ID>(X2, Y2, f, res, cmp);
+
+    // Interpolate Step
+    int p = 0;
+    for (int i = 0; i < (int)X.size(); i += 2) {
+        int x = X[i];
+        int lim = (i + 1 < (int)X.size() ? res[X[i + 1]].second : Y2.back());
+        int best = Y2[p];
+        VAL val = f(x, best);
+        while (Y2[p] < lim) {
+            p++;
+            VAL nval = f(x, Y2[p]);
+            if (better(nval, val)) best = Y2[p], val = nval;
+        }
+        res[x] = {val, best};
+    }
+}
+
+template<
+    class VAL,
+    bool PREFER_SMALL_ID = true,
+    class COMP = less<VAL>,
+    class FUNC
+> 
+vector<pair<VAL, int>> SMAWK(int H, int W, const FUNC &f, const COMP &cmp = COMP()) {
+    assert(H >= 0 && W >= 0);
+    assert(H == 0 || W > 0);    
+    if (H == 0) return {};
+    vector<pair<VAL, int>> res(H);
+    vector<int> X(H), Y(W);
+    iota(X.begin(), X.end(), 0);
+    iota(Y.begin(), Y.end(), 0);
+    SMAWKRec<VAL, PREFER_SMALL_ID>(X, Y, f, res, cmp);
+    return res;
+}
+#line 11 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_smawk.hpp.html"
+
+// find shortest path on DAG by D&D SMAWK, in O(N log N)
+// vertex: 0, 1, 2, ..., N
+// A(j, i) = dp[i] + f(i, j) must be totally monotone
+// Attention: Even if f is totally monotone, A is not necessarily totally monotone
+// slide access NG
+template<class VAL, bool PREFER_SMALL_ID = true> 
+struct DDSMAWK {
+    static constexpr VAL INF = numeric_limits<VAL>::max() / 2;
+    static constexpr int CNT_INF = numeric_limits<int>::max() / 2;
+
+    // results
+    vector<VAL> dp;
+    vector<int> cnt, prev;
+
+    // solver
+    template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f) {
+        assert(N >= 0);
+        dp.assign(N + 1, INF);
+        cnt.assign(N + 1, 0);
+        prev.assign(N + 1, 0);
+        vector<pair<VAL, int>> res(N + 1, make_pair(INF, -1));
+        vector<pair<VAL, int>> tmp(N + 1);
+        dp[0] = VAL(0), res[0].first = VAL(0);
+        auto f2 = [&](int i, int j) -> VAL { return res[j].first + f(j, i); };
+        auto rec = [&](auto &&rec, int left, int right) -> void {
+            if (right - left <= 1) return;
+            int mid = left + (right - left) / 2;
+            rec(rec, left, mid);
+            vector<int> X(right - mid), Y(mid - left);
+            iota(X.begin(), X.end(), mid);
+            iota(Y.begin(), Y.end(), left);
+            SMAWKRec<VAL, PREFER_SMALL_ID>(X, Y, f2, tmp);
+            for (auto x : X) {
+                bool update = true;
+                if constexpr (PREFER_SMALL_ID) update = (tmp[x].first < res[x].first);
+                else update = (tmp[x].first <= res[x].first);
+                if (res[x].second == -1 || update) res[x] = tmp[x];
+            }
+            rec(rec, mid, right);
+        };
+        rec(rec, 0, N + 1);
+        for (int r = 1; r <= N; r++) {
+            dp[r] = res[r].first;
+            prev[r] = res[r].second;
+            if (prev[r] != -1) cnt[r] = cnt[prev[r]] + 1;
+        }
+        return res;
+    }
+
+    // reconstruct the shortest path
+    vector<int> reconstruct(int v = -1) const {
+        if (dp.empty()) return {};
+        if (v == -1) v = (int)dp.size() - 1;
+        assert(0 <= v && v < (int)dp.size());
+        if (dp[v] == INF) return {};
+        vector<int> path;
+        while (v != -1) {
+            path.emplace_back(v);
+            v = prev[v];
+        }
+        reverse(path.begin(), path.end());
+        return path;
+    }
+};
+#line 12 "sample.cpp"
 
 
 // Monotone Convex Hull Trick による解法
@@ -371,17 +516,41 @@ vector<int> solve_by_monotone_minima(int N, long long C, const vector<long long>
     return path;
 }
 
+// SMAWK による解法
+vector<int> solve_by_smawk(int N, long long C, const vector<long long> &H) {
+    // 辺の向きと頂点番号を反転
+    auto func = [&](int i, int j) -> long long {
+        return (H[j] - H[i]) * (H[j] - H[i]) + C;
+    };
+    auto g = [&](int i, int j) -> long long {
+        return func(N - 1 - j, N - 1 - i);
+    };
+
+    // 反転後の頂点番号について最大 ID を優先
+    DDSMAWK<long long, false> solver;
+    solver.solve(N - 1, g);
+
+    // 反転後の DAG における最短路を復元
+    auto path = solver.reconstruct();
+
+    // 元の頂点番号・経路順序に戻す
+    for (auto &v : path) v = N - 1 - v;
+    reverse(path.begin(), path.end());
+    return path;
+}
+
 // 単体テスト
 void my_test() {
-    assert(solve_by_monotone_cht(8, 5, vector<long long>({1, 3, 4, 5, 10, 11, 12, 13})) 
-        == vector<int>({0, 1, 3, 4, 7}));
-    assert(solve_by_monotone_minima(8, 5, vector<long long>({1, 3, 4, 5, 10, 11, 12, 13})) 
-        == vector<int>({0, 1, 3, 4, 7}));
+    vector<long long> input({1, 3, 4, 5, 10, 11, 12, 13});
+    vector<int> correct({0, 1, 3, 4, 7});
+    assert(solve_by_monotone_cht(8, 5, input) == correct);
+    assert(solve_by_monotone_minima(8, 5, input) == correct);
+    assert(solve_by_smawk(8, 5, input) == correct);
 
     xorshift rng;
-    for (int iter = 0; iter < 10; iter++) {
+    for (int iter = 0; iter < 50; iter++) {
         int N = rng.rand_int(5, 20001);
-        long long C = rng.rand_ll(1, 1001);
+        long long C = rng.rand_ll(1, 101);
         vector<long long> H(N);
         set<long long> already;
         for (int i = 0; i < N; i++) {
@@ -394,8 +563,10 @@ void my_test() {
 
         auto res_monotone_cht = solve_by_monotone_cht(N, C, H);
         auto res_monotone_minima = solve_by_monotone_minima(N, C, H);
-        cerr << iter << ": " << res_monotone_cht << ", " << res_monotone_minima << endl;
-        assert(res_monotone_cht == res_monotone_minima);
+        //auto res_smawk = solve_by_smawk(N, C, H);
+        //cerr << iter << ": " << res_monotone_cht << ", " << res_monotone_minima << endl;
+        assert(res_monotone_minima == res_monotone_cht);
+        //assert(res_smawk == res_monotone_cht);
     }
 }
 

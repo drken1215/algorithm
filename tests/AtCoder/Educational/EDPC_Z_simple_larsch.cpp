@@ -1,5 +1,8 @@
 #define PROBLEM "https://atcoder.jp/contests/dp/tasks/dp_z"
 
+#include <bits/stdc++.h>
+using namespace std;
+
 #include "simple_larsch.hpp"
 
 // AtCoder EDPC Z - Frog 3

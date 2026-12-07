@@ -1,5 +1,8 @@
 #define PROBLEM "https://beta.atcoder.jp/contests/colopl2018-final-open/tasks/colopl2018_final_c"
 
+#include <bits/stdc++.h>
+using namespace std;
+
 #include "smawk.hpp"
 
 int main() {

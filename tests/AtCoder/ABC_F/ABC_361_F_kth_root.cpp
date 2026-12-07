@@ -1,5 +1,8 @@
 #define PROBLEM "https://atcoder.jp/contests/abc361/tasks/abc361_f"
 
+#include <bits/stdc++.h>
+using namespace std;
+
 #include "kth_root.hpp"
 
 int main() {

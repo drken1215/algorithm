@@ -50,8 +50,8 @@ vector<pair<VAL, int>> MonotoneMinima(int H, int W, const FUNC &f, const COMP &c
 - `cmp(a, b)`：$a$ が $b$ より優れているかを判定する関数 (狭義弱順序とする)
   - デフォルトでは、$a$ が $b$ より小さいかを判定する
 - 返り値：受け取る変数を `res` として
-  - `res[l].first`: $l$ 行目の最小値 (最適値)
-  - `res[l].second`: $l$ 行目の値が最小値 (最適値) を達成する最左 (`PREFER_SMALL_ID = false` の場合は最右) の列番号
+  - `res[l].first`：$l$ 行目の最小値 (最適値)
+  - `res[l].second`：$l$ 行目の値が最小値 (最適値) を達成する最左 (`PREFER_SMALL_ID = false` の場合は最右) の列番号
 
 
 ### 応用
@@ -63,6 +63,20 @@ vector<pair<VAL, int>> MonotoneMinima(int H, int W, const FUNC &f, const COMP &c
 | 最大値のうちの左端 | `true` | `greater<VAL>()` |
 | 最大値のうちの右端 | `false` | `greater<VAL>()` |
 
+```cpp
+// 最小化・左端
+auto res = SMAWK<long long>(H, W, f);
+
+// 最小化・右端
+auto res = SMAWK<long long, false>(H, W, f);
+
+// 最大化・左端
+auto res = SMAWK<long long>(H, W, f, greater<long long>());
+
+// 最大化・右端
+auto res = SMAWK<long long, false>(H, W, f, greater<long long>());
+```
+
 
 ## 問題例
 
@@ -71,4 +85,4 @@ vector<pair<VAL, int>> MonotoneMinima(int H, int W, const FUNC &f, const COMP &c
 
 ## 参考文献
 
-- tatyam: [Monge の手引き書](https://speakerdeck.com/tatyam_prime/monge-noshou-yin-shu)
+- tatyam：[Monge の手引き書](https://speakerdeck.com/tatyam_prime/monge-noshou-yin-shu)

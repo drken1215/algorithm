@@ -1,5 +1,8 @@
 #define PROBLEM "https://atcoder.jp/contests/abc480/tasks/abc480_g"
 
+#include <bits/stdc++.h>
+using namespace std;
+
 #include "sparse_table.hpp"
 #include "monge_shortest_path_by_cht.hpp"
 

@@ -1,5 +1,8 @@
 #define PROBLEM "https://www.codechef.com/problems/SEGPROD"
 
+#include <bits/stdc++.h>
+using namespace std;
+
 #include "disjoint_sparse_table.hpp"
 
 int main() {

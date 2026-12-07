@@ -5,7 +5,7 @@
 #include <vector>
 using namespace std;
 
-// find min_j f(i, j) for all i, by Monotone Minima, O(H + W log H)
+// find min_j f(i, j) for all i, by Monotone Minima, in O(H + W log H)
 // f(i, j) must be monotone (the leftmost argmin is not decreasing)
 // slide access OK
 template<

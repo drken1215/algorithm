@@ -96,7 +96,7 @@ private:
         else return lval < rval;
     }
 
-    // 直線 $l$ 挿入時に、直前に挿入した 2 直線 $p, q$ との位置関係を比較して、$q$ が不要であるかを判定する
+    // 直線 l の挿入時に、Deque の末尾の 2 直線 p, q との位置関係を比較して、q が不要であるかを判定する
     static bool is_redundant(const Line &p, const Line &q, const Line &l) {
         return (LARGE(p.a) - LARGE(q.a)) * (LARGE(l.b) - LARGE(q.b)) 
             <= (LARGE(q.a) - LARGE(l.a)) * (LARGE(q.b) - LARGE(p.b));

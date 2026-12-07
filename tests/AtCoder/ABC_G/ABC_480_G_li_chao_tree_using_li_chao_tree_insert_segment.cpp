@@ -1,5 +1,8 @@
 #define PROBLEM "https://atcoder.jp/contests/abc480/tasks/abc480_g"
 
+#include <bits/stdc++.h>
+using namespace std;
+
 #include "template.hpp"
 #include "sparse_table.hpp"
 #include "general_li_chao_tree.hpp"

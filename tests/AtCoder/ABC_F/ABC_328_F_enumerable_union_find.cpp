@@ -1,5 +1,8 @@
 #define PROBLEM "https://atcoder.jp/contests/abc328/tasks/abc328_f"
 
+#include <bits/stdc++.h>
+using namespace std;
+
 #include "union_find.hpp"
 
 int main() {

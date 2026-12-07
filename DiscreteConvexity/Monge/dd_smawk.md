@@ -4,49 +4,77 @@ documentation_of: ./dd_smawk.hpp
 ---
 
 ## 概要
-SMAWK 法に対して、オンライン・オフライン変換を施して得られる分割統治 SMAWK 法。単一始点最短路問題を解く。
+SMAWK 法に対して、オンライン・オフライン変換を施して得られる分割統治 SMAWK 法。
 
 DP が
 
 `dp[j] = min_{i < j} (dp[i] + func(i, j))`
 
-の形で表されるとする。ここで、
+の形で表されるときに、`dp[0] = 0` として `dp[N]` の値を求めたいとする。ここで、
 
 `g(j, i) = dp[i] + func(i, j)` 
 
-が Totally Monotone であるならば、上記の DP が分割統治 SMAWK 法によって、$O(N \log N)$ の計算量で DP テーブルを求めることができる。
+とする。
+
+$g$ 全体が Totally Monotone であるならば、$O(N \log N)$ の計算量で DP テーブルを求めることができる。
+
+なお、上記の DP は、次の DAG 上で頂点 0 を始点とする単一始点最短路問題を解くものともみなせる。
+
+- 頂点：$0, 1, 2, \dots, N$ の $N+1$ 個
+- 辺：$0 \le i < j \le N$ となる $i, j$ に対して、重み $f(i, j)$ の有向辺 $(i, j)$ が張られている
+
 
 ## 注意点
 
 - `func(i, j)` が Totally Monotone であっても、`g(j, i) = dp[i] + func(i, j)` が Totally Monotone であるとは限らない
 - `func(i, j)` が Monge であるとき、`g(j, i) = dp[i] + func(i, j)` も Monge である
 
-上記のことから、多くの場合、コストが Monge 性を満たすときに適用できるアルゴリズムであるとされる。
+上記のことから、**`func` の Monge 性が「事実上の適用条件」**だといえる
+
 
 ## 仕様
 
 ```cpp
-template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f)
+template<class VAL, bool PREFER_SMALL_ID = true> 
+struct DDMonotoneMinima;
 ```
 
-構造体 `DDSMAWK<VAL>` を宣言して、関数 `solve(N, f)` を呼び出す。
+### テンプレート引数
 
-- 整数 `N`: 頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
-- 関数 `f(l, r)`: 辺 $(l, r)$ のコストを返す関数
+- `VAL`：辺コストの型
+- `PREFER_SMALL_ID`：内部の Monotone Minima 法において、最小値を達成する列のうち、最左のものを返すかどうか
+  - デフォルトでは `true`
+  - `false` のときは、最小値を達成する列のうち、最右のものを返す
+
+
+### メンバ
+
+構造体 `DDMonotoneMinima<VAL>` を宣言して、関数 `solve()` を呼び出す。
+
+- 整数 `N`：頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
+- 関数 `f(l, r)`：辺 $(l, r)$ のコストを返す関数
 - 返り値: 受け取る変数を `res` として
-  - `res[v].first`: 頂点 $0$ から頂点 $v$ への最短路の重み
-  - `res[v].second`: 頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
+  - `res[v].first`：頂点 $0$ から頂点 $v$ への最短路の重み
+  - `res[v].second`：頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
 - また、構造体のメンバ変数にも結果が格納される
-  - `dp[v]`: 頂点 $0$ から頂点 $v$ への最短路の重み
-  - `cnt[v]`: 頂点 $0$ から頂点 $v$ への最短路に含まれる辺の本数
-  - `prev[v]`: 頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
+  - `dp[v]`：頂点 $0$ から頂点 $v$ への最短路の重み
+  - `cnt[v]`：頂点 $0$ から頂点 $v$ への最短路に含まれる辺の本数 (`reconstruct(v)` で復元されるものについて)
+  - `prev[v]`：頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
+- その後、メンバ関数 `reconstruct(v)` を呼ぶことで、頂点 $0$ から頂点 $v$ への最短路が復元される
 
 
-```cpp
-vector<int> reconstruct()
-```
+### 応用
+辺コスト関数 $f$ が Monge である場合には、`PREFER_SMALL_ID` の値や、DP の向きを適切に設定することによって、下表に示すバリエーションに対応できる。
 
-- `solve(N, f)` 実行後に呼び出すことで、頂点 $0$ から頂点 $N$ への最短路が復元される
+|DP の方向|`PREFER_SMALL_ID = true`|`PREFER_SMALL_ID = false`|
+|---|---|---|
+|順方向|辺数最小|辺数最大|
+|逆方向|辺数最小・辞書順最大|辺数最大・辞書順最小|
+
+具体的な実現方法については、以下を参照。
+
+- [EDPC Z - Frog 3 において、コスト最小な経路のうち辞書順最小のものを求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp)
+- [EDPC Z - Frog 3 において、コスト最小な経路についての、辺数の最小値と最大値を求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_find_range_edge_num.test.cpp)
 
 
 ## 問題例

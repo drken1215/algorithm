@@ -77,7 +77,7 @@ struct DDMonotoneMinima;
 |順方向|辺数最小|辺数最大|
 |逆方向|辺数最小・辞書順最大|辺数最大・辞書順最小|
 
-詳細は以下を参照。
+具体的な実現方法については、以下を参照。
 
 - [EDPC Z - Frog 3 において、コスト最小な経路のうち辞書順最小のものを求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp)
 - [EDPC Z - Frog 3 において、コスト最小な経路についての、辺数の最小値と最大値を求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_find_range_edge_num.test.cpp)
@@ -145,4 +145,4 @@ int main() {
 
 ## 参考文献
 
-- tatyam: [Monge の手引き書](https://speakerdeck.com/tatyam_prime/monge-noshou-yin-shu)
+- tatyam：[Monge の手引き書](https://speakerdeck.com/tatyam_prime/monge-noshou-yin-shu)

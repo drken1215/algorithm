@@ -1,5 +1,8 @@
 #define PROBLEM "https://atcoder.jp/contests/past202203-open/tasks/past202203_h"
 
+#include <bits/stdc++.h>
+using namespace std;
+
 #include "union_find.hpp"
 
 int main() {

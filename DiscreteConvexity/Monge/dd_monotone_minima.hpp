@@ -1,6 +1,5 @@
 #pragma once
 #include <cassert>
-#include <iostream>
 #include <vector>
 #include <utility>
 #include <limits>
@@ -9,7 +8,7 @@ using namespace std;
 
 #include "monotone_minima.hpp"
 
-// find shortest path on DAG by D&D Monotone Minima, O(N (log N)^2)
+// find shortest path on DAG by D&D Monotone Minima, in O(N (log N)^2)
 // vertex: 0, 1, 2, ..., N
 // every rectangular transition matrix searched by Monotone Minima must be monotone.
 // in particular, this condition holds if f is Monge.
@@ -17,7 +16,6 @@ using namespace std;
 template<class VAL, bool PREFER_SMALL_ID = true> 
 struct DDMonotoneMinima {
     static constexpr VAL INF = numeric_limits<VAL>::max() / 2;
-    static constexpr int CNT_INF = numeric_limits<int>::max() / 2;
 
     // results
     vector<VAL> dp;
@@ -27,12 +25,11 @@ struct DDMonotoneMinima {
     template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f) {
         assert(N >= 0);
         dp.assign(N + 1, INF);
-        cnt.assign(N + 1, CNT_INF);
+        cnt.assign(N + 1, 0);
         prev.assign(N + 1, -1);
-        dp[0] = 0, cnt[0] = 0;
         vector<pair<VAL, int>> res(N + 1, make_pair(INF, -1));
         vector<pair<VAL, int>> tmp(N + 1);
-        res[0].first = VAL(0);
+        dp[0] = VAL(0), res[0].first = VAL(0);
         auto f2 = [&](int i, int j) -> VAL { return res[j].first + f(j, i); };
         auto rec = [&](auto &&rec, int left, int right) -> void {
             if (right - left <= 1) return;
@@ -79,6 +76,7 @@ struct DDMonotoneMinima {
         if (dp[v] == INF) return {};
         vector<int> path;
         while (v != -1) {
+            assert(-1 <= prev[v] && prev[v] < v);
             path.emplace_back(v);
             v = prev[v];
         }

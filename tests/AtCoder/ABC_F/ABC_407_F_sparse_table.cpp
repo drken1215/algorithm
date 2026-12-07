@@ -1,5 +1,8 @@
 #define PROBLEM "https://atcoder.jp/contests/abc407/tasks/abc407_f"
 
+#include <bits/stdc++.h>
+using namespace std;
+
 #include "sparse_table.hpp"
 
 int main() {

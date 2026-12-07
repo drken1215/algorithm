@@ -1,5 +1,8 @@
 #define PROBLEM "https://atcoder.jp/contests/dp/tasks/dp_z"
 
+#include <bits/stdc++.h>
+using namespace std;
+
 #include "infty.hpp"
 #include "monotone_convex_hull_trick.hpp"
 

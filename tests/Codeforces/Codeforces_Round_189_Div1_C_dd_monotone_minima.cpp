@@ -1,5 +1,8 @@
 #define PROBLEM "https://codeforces.com/contest/319/problem/C"
 
+#include <bits/stdc++.h>
+using namespace std;
+
 #include "dd_monotone_minima.hpp"
 
 // Codeforces Round 189 (Div. 1) C. Kalila and Dimna in the Logging Industry

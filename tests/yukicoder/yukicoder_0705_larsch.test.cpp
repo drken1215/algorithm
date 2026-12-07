@@ -1,5 +1,8 @@
 #define PROBLEM "https://yukicoder.me/problems/no/705"
 
+#include <bits/stdc++.h>
+using namespace std;
+
 #include "larsch.hpp"
 
 // yukicoder No.705 ゴミ拾い Hard
