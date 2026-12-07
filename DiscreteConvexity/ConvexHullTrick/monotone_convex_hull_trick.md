@@ -1,5 +1,5 @@
 ---
-title: Convex Hull Trick (直線, 傾き単調, by Deque, in O(log N), クエリも単調ならならし O(1))
+title: Convex Hull Trick (直線, 傾き単調, by Deque)
 documentation_of: ./monotone_convex_hull_trick.hpp
 ---
 
@@ -38,16 +38,14 @@ struct MonotoneConvexHullTrick;
 ### テンプレート引数
 
 - `VAL`：直線の係数 $a, b$ および取得クエリの返り値の型
-  - `VAL` 型の範囲に収まるように設定する
+  - `VAL` 型の範囲に収まるように設定する (多くの場合 `long long` 型で差し支えない)
 - `X`：$x$ 座標の型
   - デフォルトでは `long long` 型
+  - `X` を整数型とし、`VAL` を浮動小数点型にするようなケースも考えられる
 - `PREFER_SMALL_ID`：最小値を達成する関数のうち、ID が最小のものを返すかどうか 
-  - デフォルトでは `true`
-  - `false` のときは、最小値を達成する関数のうち ID 最大のものを返す
-    - 使用例は「[EDPC Z - Frog 3 において、コスト最小な経路のうち辞書順最小のものを求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp)」を参照
+  - デフォルトでは `true` (`false` のときは、最小値を達成する関数のうち ID 最大のものを返す)
 - `LARGE`：直線評価・外積判定に使用する中間計算型
-  - `VAL` または `X` が浮動小数点型である場合は、デフォルトで `long double` 型
-  - それ以外の場合は、デフォルトで `__int128_t` 型
+  - `VAL` または `X` が浮動小数点型である場合はデフォルトで `long double` 型、それ以外の場合はデフォルトで `__int128_t` 型
   - 中間計算の結果が `LARGE` 型の範囲に収まるように設定する
 
 ### メンバ
@@ -59,11 +57,24 @@ struct MonotoneConvexHullTrick;
     - $a$ は挿入順について単調減少 (単調非増加) であることを課す
     - 挿入した関数には、`insert()` の呼び出し順に $0, 1, 2, \dots$ と ID が割り当てられる
 - 1 点取得
-  - `query(x)`：{$\min_{i} f_{i}(x)$, 最小を達成する $i$} を返す。計算量は $O(\log N)$
-    - 直線が存在しない場合は {$\infty$, $-1$} を返す
-  - `query_monotone(x)`：{$\min_{i} f_{i}(x)$, 最小を達成する $i$} を返す。計算量はならし $O(1)$
-    - 直線が存在しない場合は {$\infty$, $-1$} を返す
+  - `query(x)`：{$\min_{i} f_{i}(x)$, 最小を達成する $i$} を返す (直線が存在しない場合は {$\infty$, $-1$})。計算量は $O(\log N)$
+  - `query_monotone(x)`：{$\min_{i} f_{i}(x)$, 最小を達成する $i$} を返す (直線が存在しない場合は {$\infty$, $-1$})。計算量はならし $O(1)$
     - $x$ がクエリ呼び出し順について単調増加 (単調非減少) であることを課す
+
+
+### 応用
+本アルゴリズムは、Monge 単一始点最短路問題を解くのに使用できることがある。その際には `PREFER_SMALL_ID` の値や、DP の向きを適切に設定することによって、下表に示すバリエーションに対応できる。
+
+|DP の方向|`PREFER_SMALL_ID = true`|`PREFER_SMALL_ID = false`|
+|---|---|---|
+|順方向|辺数最小|辺数最大|
+|逆方向|辺数最小・辞書順最大|辺数最大・辞書順最小|
+
+詳細は以下を参照。
+
+- [EDPC Z - Frog 3 において、コスト最小な経路のうち辞書順最小のものを求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp)
+- [EDPC Z - Frog 3 において、コスト最小な経路についての、辺数の最小値と最大値を求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_find_range_edge_num.test.cpp)
+
 
 ### 注意事項
 

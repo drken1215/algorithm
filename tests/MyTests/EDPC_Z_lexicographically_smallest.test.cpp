@@ -66,7 +66,7 @@ void my_test() {
         == vector<int>({0, 1, 3, 4, 7}));
 
     xorshift rng;
-    for (int iter = 0; iter < 10; iter++) {
+    for (int iter = 0; iter < 50; iter++) {
         int N = rng.rand_int(5, 20001);
         long long C = rng.rand_ll(1, 101);
         vector<long long> H(N);

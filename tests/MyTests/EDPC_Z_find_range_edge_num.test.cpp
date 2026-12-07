@@ -8,15 +8,15 @@ using namespace std;
 #include "monotone_convex_hull_trick.hpp"
 #include "dd_monotone_minima.hpp"
 
-// Monotone Convex Hull Trick による解法
+// Monotone Convex Hull Trick による解法 (ここでは、後ろから解いてみる)
 pair<int,int> solve_by_monotone_cht(int N, long long C, const vector<long long> &H) {
     // dp[i]: 頂点 i から終点までの最短距離
     vector<long long> dp1(N), dp2(N);
     vector<int> cmp1(N, 0), cmp2(N, 0);
 
-    // 最小 ID・最大 ID を優先
-    MonotoneConvexHullTrick<long long, long long, true> cht1;
-    MonotoneConvexHullTrick<long long, long long, false> cht2;
+    // それぞれ最小 ID (辺数最小になる)・最大 ID (辺数最大になる) を優先する CHT
+    MonotoneConvexHullTrick<long long, long long, true> cht1;  // 最小 ID
+    MonotoneConvexHullTrick<long long, long long, false> cht2;  // 最大 ID
     for (int i = N - 1; i >= 0; --i) {
         if (i == N - 1) {
             dp1[i] = dp2[i] = 0;
@@ -29,21 +29,21 @@ pair<int,int> solve_by_monotone_cht(int N, long long C, const vector<long long> 
         cht1.insert(H[i] * 2, dp1[i] + H[i] * H[i]);
         cht2.insert(H[i] * 2, dp2[i] + H[i] * H[i]);
     }
-    return {cmp1[0], cmp2[0]};
+    return {cmp1[0], cmp2[0]};  // {辺数最小値, 辺数最大値}
 }
 
-// Monotone Minima による解法
+// Monotone Minima による解法 (前から解く)
 pair<int,int> solve_by_monotone_minima(int N, long long C, const vector<long long> &H) {
     auto func = [&](int i, int j) -> long long {
         return (H[j] - H[i]) * (H[j] - H[i]) + C;
     };
 
-    // 最小 ID・最大 ID を優先
+    // それぞれ最小 ID (辺数最小になる)・最大 ID (辺数最大になる) を優先するソルバー
     DDMonotoneMinima<long long, true> opt1;
     DDMonotoneMinima<long long, false> opt2;
     opt1.solve(N - 1, func);
     opt2.solve(N - 1, func);
-    return {opt1.cnt[N-1], opt2.cnt[N-1]};
+    return {opt1.cnt[N-1], opt2.cnt[N-1]};  // {辺数最小値, 辺数最大値}
 }
 
 // 単体テスト
@@ -52,7 +52,7 @@ void my_test() {
     assert(solve_by_monotone_minima(8, 5, vector<long long>({1, 3, 4, 5, 10, 11, 12, 13})) == make_pair(4, 4)); 
 
     xorshift rng;
-    for (int iter = 0; iter < 10; iter++) {
+    for (int iter = 0; iter < 50; iter++) {
         int N = rng.rand_int(5, 20001);
         long long C = rng.rand_ll(1, 101);
         vector<long long> H(N);

@@ -24,7 +24,7 @@ template<
 struct MonotoneConvexHullTrick {
     struct Line {
         VAL a, b;
-        int id = -1;  // function id
+        int id;  // function id
         Line(VAL a, VAL b, int id = -1) : a(a), b(b), id(id) {}
         LARGE eval(X x) const { return LARGE(a) * LARGE(x) + LARGE(b); }
     };
@@ -85,7 +85,7 @@ struct MonotoneConvexHullTrick {
 
 private:
     // inner values
-    VAL INF = numeric_limits<VAL>::max() / 2;
+    VAL INF;
     int iter = 0;
     deque<Line> lines;
     optional<X> last_x;

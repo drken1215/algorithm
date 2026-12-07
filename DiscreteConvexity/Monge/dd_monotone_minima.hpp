@@ -42,7 +42,7 @@ struct DDMonotoneMinima {
             for (int i = mid; i < right; i++) {
                 bool update = true;
                 if constexpr (PREFER_SMALL_ID) update = (tmp[i].first < res[i].first);
-                else update = (tmp[i].first <= res[i].first);
+                else update = (tmp[i].first < INF && tmp[i].first <= res[i].first);
                 if (update) res[i] = tmp[i];
             }
             rec(rec, mid, right);

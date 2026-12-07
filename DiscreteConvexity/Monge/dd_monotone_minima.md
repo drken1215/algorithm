@@ -48,41 +48,39 @@ struct DDMonotoneMinima;
 ### テンプレート引数
 
 - `VAL`：辺コストの型
-- `PREFER_SMALL_ID`：最小値を達成する列のうち、最左のものを返すかどうか
+- `PREFER_SMALL_ID`：内部の Monotone Minima 法において、最小値を達成する列のうち、最左のものを返すかどうか
   - デフォルトでは `true`
-  - `false` のときは、最小値を達成する列のうち、最右のものを返すか
+  - `false` のときは、最小値を達成する列のうち、最右のものを返す
 
 
 ### メンバ
 
 構造体 `DDMonotoneMinima<VAL>` を宣言して、関数 `solve()` を呼び出す。
 
-- 整数 `N`: 頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
-- 関数 `f(l, r)`: 辺 $(l, r)$ のコストを返す関数
+- 整数 `N`：頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
+- 関数 `f(l, r)`：辺 $(l, r)$ のコストを返す関数
 - 返り値: 受け取る変数を `res` として
-  - `res[v].first`: 頂点 $0$ から頂点 $v$ への最短路の重み
-  - `res[v].second`: 頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
+  - `res[v].first`：頂点 $0$ から頂点 $v$ への最短路の重み
+  - `res[v].second`：頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
 - また、構造体のメンバ変数にも結果が格納される
-  - `dp[v]`: 頂点 $0$ から頂点 $v$ への最短路の重み
-  - `cnt[v]`: 頂点 $0$ から頂点 $v$ への最短路に含まれる辺の本数 (`reconstruct(v)` で復元されるものについて)
-  - `prev[v]`: 頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
+  - `dp[v]`：頂点 $0$ から頂点 $v$ への最短路の重み
+  - `cnt[v]`：頂点 $0$ から頂点 $v$ への最短路に含まれる辺の本数 (`reconstruct(v)` で復元されるものについて)
+  - `prev[v]`：頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
 - その後、メンバ関数 `reconstruct(v)` を呼ぶことで、頂点 $0$ から頂点 $v$ への最短路が復元される
 
 
 ### 応用
-
-|応用|解法|
-|---|---|
-|辺数 `cnt[v]` を最小化したい| `f` が Monge であれば、`PREFER_SMALL_ID = true` として解けばよい |
-|辺数 `cnt[v]` を最大化したい| `f` が Monge であれば、`PREFER_SMALL_ID = false` として解けばよい |
-|辞書順最小な経路を求めたい| 「[EDPC Z - Frog 3 において、コスト最小な経路のうち辞書順最小のものを求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp)」を参照 |
-
-$f$ が Monge であれば、下のように整理できる。
+辺コスト関数 $f$ が Monge である場合には、`PREFER_SMALL_ID` の値や、DP の向きを適切に設定することによって、下表に示すバリエーションに対応できる。
 
 |DP の方向|`PREFER_SMALL_ID = true`|`PREFER_SMALL_ID = false`|
 |---|---|---|
 |順方向|辺数最小|辺数最大|
 |逆方向|辺数最小・辞書順最大|辺数最大・辞書順最小|
+
+詳細は以下を参照。
+
+- [EDPC Z - Frog 3 において、コスト最小な経路のうち辞書順最小のものを求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp)
+- [EDPC Z - Frog 3 において、コスト最小な経路についての、辺数の最小値と最大値を求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_find_range_edge_num.test.cpp)
 
 
 ## 関数 `solve()` の仕様

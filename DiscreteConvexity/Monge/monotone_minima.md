@@ -4,9 +4,7 @@ documentation_of: ./monotone_minima.hpp
 ---
 
 ## 概要
-$H \times W$ 行列 $A$ が Monotone であるとき、計算量 $O(H + W \log H)$ で、$A$ の各行に対する最小値 (最適値) を求める。
-
-本コードでは、$A$ が Monotone であることを次のように定義する。
+$H \times W$ 行列 $A$ が Monotone であることを次のように定義する。
 
 ---
 $A$ の $i$ 行目について、最小値 (最適値) を達成する列のうち、最左の番号 (後述する `PREFER_SMALL_ID` を `false` にする場合は最右の番号) を $p_{i}$ とする。このとき、
@@ -16,6 +14,11 @@ $$p_{0} \le p_{1} \le \dots \le p_{H-1}$$
 が成り立つとき、$A$ は Monotone であるという。
 
 ---
+
+本コードは、Monotone 性を満たす行列 $A$ の各行に対する最小値 (最適値) を、以下に示す計算量で求めるものである。
+
+- 行列 $A$ の各成分に対して $O(1)$ の計算量でランダムアクセスできる場合：$O(H + W \log H)$
+- 行列 $A$ の各成分に対して $O(1)$ の計算量でスライドアクセスできる場合：$O((H + W) \log H)$ 
 
 
 ## 仕様
@@ -50,6 +53,8 @@ vector<pair<VAL, int>> MonotoneMinima(int H, int W, const FUNC &f, const COMP &c
   - `res[l].first`: $l$ 行目の最小値 (最適値)
   - `res[l].second`: $l$ 行目の値が最小値 (最適値) を達成する最左 (`PREFER_SMALL_ID = false` の場合は最右) の列番号
 
+
+### 応用
 
 | 実現したいこと | `PREFER_SMALL_ID` | `cmp` |
 |---|---|---|
