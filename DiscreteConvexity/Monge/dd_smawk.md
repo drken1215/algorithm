@@ -47,9 +47,11 @@ struct DDSMAWK;
   - `false` のときは、最小値を達成する列のうち、最右のものを返す
 
 
-### メンバ
+### 最短路を求める関数 `solve(N, f)`
 
-構造体 `DDSMAWK<VAL, PREFER_SMALL_ID = true>` を宣言して、関数 `solve(N, f)` を呼び出す。
+```cpp
+template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f)
+```
 
 - 整数 `N`：頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
 - 関数 `f(l, r)`：辺 $(l, r)$ のコストを返す関数
@@ -77,11 +79,37 @@ struct DDSMAWK;
 - [EDPC Z - Frog 3 において、コスト最小な経路についての、辺数の最小値と最大値を求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_find_range_edge_num.test.cpp)
 
 
+## 使用例
+
+```cpp
+// AtCoder EDPC Z - Frog 3
+/*
+    H は単調増加数列
+    chmin(dp[j], dp[i] + (H[j] - H[i])^2 + C)
+    i -> j のコスト：(H[j] - H[i])^2 ...... 差の凸関数は Monge
+    スタート: 0, ゴール: N-1
+*/
+int main() {
+    long long N, C;
+    cin >> N >> C;
+    vector<long long> H(N);
+    for (long long i = 0; i < N; i++) cin >> H[i];
+    auto func = [&](int i, int j) -> long long {
+        return (H[j] - H[i]) * (H[j] - H[i]) + C;
+    };
+    DDSMAWK<long long> opt;
+    auto res = opt.solve(N-1, func);
+    cout << res[N-1].first << endl;
+}
+```
+
+
 ## 問題例
 
 - [AtCoder EDPC Z - Frog 3](https://atcoder.jp/contests/dp/tasks/dp_z)
 - [Codeforces Round 189 (Div. 1) C. Kalila and Dimna in the Logging Industry](https://codeforces.com/contest/319/problem/C)
 - [yukicoder No.705 ゴミ拾い Hard](https://yukicoder.me/problems/no/705)
+
 
 ## 参考文献
 

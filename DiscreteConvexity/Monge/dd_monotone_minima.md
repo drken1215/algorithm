@@ -53,12 +53,15 @@ struct DDMonotoneMinima;
   - `false` のときは、最小値を達成する列のうち、最右のものを返す
 
 
-### メンバ
+### ランダムアクセス版の関数 `solve(N, f)`
 
-構造体 `DDMonotoneMinima<VAL, PREFER_SMALL_ID = true>` を宣言して、関数 `solve()` を呼び出す。
+```cpp
+template<class FUNC> vector<pair<VAL, int>>
+solve(int N, const FUNC &f)
+```
 
-- 整数 `N`：頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
-- 関数 `f(l, r)`：辺 $(l, r)$ のコストを返す関数
+- 整数 `N`: 頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
+- 関数 `f(l, r)`: 辺 $(l, r)$ のコストを返す関数
 - 返り値: 受け取る変数を `res` として
   - `res[v].first`：頂点 $0$ から頂点 $v$ への最短路の重み
   - `res[v].second`：頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
@@ -67,6 +70,22 @@ struct DDMonotoneMinima;
   - `cnt[v]`：頂点 $0$ から頂点 $v$ への最短路に含まれる辺の本数 (`reconstruct(v)` で復元されるものについて)
   - `prev[v]`：頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
 - その後、メンバ関数 `reconstruct(v)` を呼ぶことで、頂点 $0$ から頂点 $v$ への最短路が復元される
+
+
+### スライドアクセス版の関数 `solve(N add, del, get)`
+
+```cpp
+template<class ADD, class DEL, class GETCOST> 
+vector<pair<VAL, int>> solve(int N, const ADD &add, const DEL &del, const GETCOST &get)
+```
+
+- 整数 `N`: 頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
+- 関数 `add(i)`: 辺 $(l, r)$ のコストが、区間 $[l, r)$ についての値に対応するとして、区間に index $i$ の分を追加するときのコストの差分を記述する関数
+- 関数 `del(i)`: 辺 $(l, r)$ のコストが、区間 $[l, r)$ についての値に対応するとして、区間から index $i$ の分を削除するときのコストの差分を記述する関数
+- 関数 `get()`: 辺 $(l, r)$ のコストを返す関数
+- 返り値や、メンバ変数に格納される結果については、ランダムアクセス版と同様
+
+呼び出し時には、空区間に対応する状態に初期化しておく。また、終了時に管理区間が空区間に戻っていることは保証しない。
 
 
 ### 応用
@@ -81,34 +100,6 @@ struct DDMonotoneMinima;
 
 - [EDPC Z - Frog 3 において、コスト最小な経路のうち辞書順最小のものを求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp)
 - [EDPC Z - Frog 3 において、コスト最小な経路についての、辺数の最小値と最大値を求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_find_range_edge_num.test.cpp)
-
-
-## 関数 `solve()` の仕様
-
-### ランダムアクセス版
-
-```cpp
-template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f)
-```
-
-- 整数 `N`: 頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
-- 関数 `f(l, r)`: 辺 $(l, r)$ のコストを返す関数
-
-
-### スライドアクセス版
-
-```cpp
-template<class ADD, class DEL, class GETCOST> 
-vector<pair<VAL, int>> solve(int N, const ADD &add, const DEL &del, const GETCOST &get)
-```
-
-- 整数 `N`: 頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
-- 関数 `add(i)`: 辺 $(l, r)$ のコストが、区間 $[l, r)$ についての値に対応するとして、区間に index $i$ の分を追加するときのコストの差分を記述する関数
-- 関数 `del(i)`: 辺 $(l, r)$ のコストが、区間 $[l, r)$ についての値に対応するとして、区間から index $i$ の分を削除するときのコストの差分を記述する関数
-- 関数 `get()`: 辺 $(l, r)$ のコストを返す関数
-
-呼び出し時には、空区間に対応する状態に初期化しておく。また、終了時に管理区間が空区間に戻っていることは保証しない。
-
 
 
 ## 使用例
