@@ -106,10 +106,10 @@ void my_test() {
 
         auto res_monotone_cht = solve_by_monotone_cht(N, C, H);
         auto res_monotone_minima = solve_by_monotone_minima(N, C, H);
-        //auto res_smawk = solve_by_smawk(N, C, H);
+        auto res_smawk = solve_by_smawk(N, C, H);
         //cerr << iter << ": " << res_monotone_cht << ", " << res_monotone_minima << endl;
         assert(res_monotone_minima == res_monotone_cht);
-        //assert(res_smawk == res_monotone_cht);
+        assert(res_smawk == res_monotone_cht);
     }
 }
 

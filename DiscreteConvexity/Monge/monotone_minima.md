@@ -65,16 +65,16 @@ vector<pair<VAL, int>> MonotoneMinima(int H, int W, const FUNC &f, const COMP &c
 
 ```cpp
 // 最小化・左端
-auto res = SMAWK<long long>(H, W, f);
+auto res = MonotoneMinima<long long>(H, W, f);
 
 // 最小化・右端
-auto res = SMAWK<long long, false>(H, W, f);
+auto res = MonotoneMinima<long long, false>(H, W, f);
 
 // 最大化・左端
-auto res = SMAWK<long long>(H, W, f, greater<long long>());
+auto res = MonotoneMinima<long long>(H, W, f, greater<long long>());
 
 // 最大化・右端
-auto res = SMAWK<long long, false>(H, W, f, greater<long long>());
+auto res = MonotoneMinima<long long, false>(H, W, f, greater<long long>());
 ```
 
 

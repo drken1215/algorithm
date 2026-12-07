@@ -25,6 +25,30 @@ Totally Monotone であることは、次の条件と同値である (最小化�
 本コードは、Totally Monotone 性を満たす行列 $A$ の各行に対する最小値 (最適値) を、計算量 $O(H + W)$ で求めるものである。
 
 
+## SMAWK 法と Monotone Minima 法の使い分け
+一般に、次の関係が成立する。
+
+---
+$A$ は Monge $\implies$ $A$ は Totally Monotone $\implies$ $A$ は Monotone 
+
+---
+
+とくに、$A$ が Monge である場合には、SMAWK 法も Monotone Minima 法も適用できる。実際上は、この手の問題では Monge 性を満たすことが多く、次のように整理できる。
+
+- 高速なランダムアクセスができる場合は、SMAWK 法を使えばよい
+- 高速なランダムアクセスができないが、高速なスライドアクセスができる場合には、Monotone Minima 法が使える
+
+
+||Monotone Minima|SMAWK|
+|---|---|---|
+| 適用条件 | Monotone | Totally Monotone |
+| 時間計算量 (ランダムアクセス) | $O(H + W \log H)$ | $O(H + W)$ |
+| 時間計算量 (スライドアクセス) | $O((H + W) \log H)$ | 線形時間の保証なし (基本的には使えない) |
+| 空間計算量 | $O(H)$ | $O(H + W)$ |
+
+
+
+
 ## 仕様
 
 ```cpp

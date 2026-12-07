@@ -16,7 +16,7 @@ DP が
 
 とする。
 
-$g$ 全体が Totally Monotone であるならば、$O(N \log N)$ の計算量で DP テーブルを求めることができる。
+分割統治 SMAWK 法の各再帰段階で SMAWK 法を適用する $g$ の長方形部分行列が Totally Monotone であるならば、$O(N \log N)$ の計算量で DP テーブルを求めることができる。とくに、$g$ 全体が Totally Monotone であるならば、$O(N \log N)$ の計算量で DP テーブルを求めることができる。
 
 なお、上記の DP は、次の DAG 上で頂点 0 を始点とする単一始点最短路問題を解くものともみなせる。
 

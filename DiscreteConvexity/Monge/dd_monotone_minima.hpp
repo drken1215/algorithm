@@ -2,7 +2,6 @@
 #include <cassert>
 #include <vector>
 #include <utility>
-#include <limits>
 #include <algorithm>
 using namespace std;
 
@@ -15,8 +14,6 @@ using namespace std;
 // slide access OK
 template<class VAL, bool PREFER_SMALL_ID = true> 
 struct DDMonotoneMinima {
-    static constexpr VAL INF = numeric_limits<VAL>::max() / 2;
-
     // results
     vector<VAL> dp;
     vector<int> cnt, prev;
@@ -24,31 +21,36 @@ struct DDMonotoneMinima {
     // solver (random access ver)
     template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f) {
         assert(N >= 0);
-        dp.assign(N + 1, INF);
-        cnt.assign(N + 1, 0);
-        prev.assign(N + 1, -1);
-        vector<pair<VAL, int>> res(N + 1, make_pair(INF, -1));
+        vector<pair<VAL, int>> res(N + 1, {VAL(0), -1});
         vector<pair<VAL, int>> tmp(N + 1);
-        dp[0] = VAL(0), res[0].first = VAL(0);
-        auto f2 = [&](int i, int j) -> VAL { return res[j].first + f(j, i); };
+        auto f2 = [&](int i, int j) -> VAL {
+            assert(j == 0 || res[j].second != -1);
+            return res[j].first + f(j, i);
+        };
         auto rec = [&](auto &&rec, int left, int right) -> void {
             if (right - left <= 1) return;
             int mid = left + (right - left) / 2;
             rec(rec, left, mid);
             MonotoneMinimaRec<VAL, PREFER_SMALL_ID>(mid, right, left, mid, f2, tmp);
-            for (int i = mid; i < right; i++) {
+            for (int x = mid; x < right; x++) {
                 bool update = true;
-                if constexpr (PREFER_SMALL_ID) update = (tmp[i].first < res[i].first);
-                else update = (tmp[i].first < INF && tmp[i].first <= res[i].first);
-                if (update) res[i] = tmp[i];
+                if constexpr (PREFER_SMALL_ID) update = (tmp[x].first < res[x].first);
+                else update = (tmp[x].first <= res[x].first);
+                if (res[x].second == -1 || update) res[x] = tmp[x];
             }
             rec(rec, mid, right);
         };
         rec(rec, 0, N + 1);
+
+        // find dp, cnt, prev
+        dp.assign(N + 1, VAL(0));
+        cnt.assign(N + 1, 0);
+        prev.assign(N + 1, -1);
         for (int r = 1; r <= N; r++) {
             dp[r] = res[r].first;
             prev[r] = res[r].second;
-            if (prev[r] != -1) cnt[r] = cnt[prev[r]] + 1;
+            assert(0 <= prev[r] && prev[r] < r);
+            cnt[r] = cnt[prev[r]] + 1;
         }
         return res;
     }
@@ -73,10 +75,9 @@ struct DDMonotoneMinima {
         if (dp.empty()) return {};
         if (v == -1) v = (int)dp.size() - 1;
         assert(0 <= v && v < (int)dp.size());
-        if (dp[v] == INF) return {};
         vector<int> path;
         while (v != -1) {
-            assert(-1 <= prev[v] && prev[v] < v);
+            assert(v == 0 ? prev[v] == -1 : 0 <= prev[v] && prev[v] < v);
             path.emplace_back(v);
             v = prev[v];
         }
