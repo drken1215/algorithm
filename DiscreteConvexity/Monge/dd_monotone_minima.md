@@ -89,6 +89,8 @@ vector<pair<VAL, int>> solve(int N, const ADD &add, const DEL &del, const GETCOS
 
 
 ### 応用
+一般に、最短路は複数考えられることがある。頂点 $0$ を始点とする最短路のうち、辺数を最小化・最大化したり、経路内の頂点列の辞書順を最小化・最大化したりする問題を考える。
+
 辺コスト関数 $f$ が Monge である場合には、`PREFER_SMALL_ID` の値や、DP の向きを適切に設定することによって、下表に示すバリエーションに対応できる。
 
 |DP の方向|`PREFER_SMALL_ID = true`|`PREFER_SMALL_ID = false`|
