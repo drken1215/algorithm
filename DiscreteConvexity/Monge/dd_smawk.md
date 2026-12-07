@@ -29,27 +29,27 @@ $g$ 全体が Totally Monotone であるならば、$O(N \log N)$ の計算量�
 - `func(i, j)` が Totally Monotone であっても、`g(j, i) = dp[i] + func(i, j)` が Totally Monotone であるとは限らない
 - `func(i, j)` が Monge であるとき、`g(j, i) = dp[i] + func(i, j)` も Monge である
 
-上記のことから、**`func` の Monge 性が「事実上の適用条件」**だといえる
+上記のことから、**`func` の Monge 性が、分割統治 SMAWK 法についての「事実上の適用条件」**だといえる
 
 
 ## 仕様
 
 ```cpp
 template<class VAL, bool PREFER_SMALL_ID = true> 
-struct DDMonotoneMinima;
+struct DDSMAWK;
 ```
 
 ### テンプレート引数
 
 - `VAL`：辺コストの型
-- `PREFER_SMALL_ID`：内部の Monotone Minima 法において、最小値を達成する列のうち、最左のものを返すかどうか
+- `PREFER_SMALL_ID`：内部の SMAWK 法において、最小値を達成する列のうち、最左のものを返すかどうか
   - デフォルトでは `true`
   - `false` のときは、最小値を達成する列のうち、最右のものを返す
 
 
 ### メンバ
 
-構造体 `DDMonotoneMinima<VAL>` を宣言して、関数 `solve()` を呼び出す。
+構造体 `DDSMAWK<VAL, PREFER_SMALL_ID = true>` を宣言して、関数 `solve(N, f)` を呼び出す。
 
 - 整数 `N`：頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
 - 関数 `f(l, r)`：辺 $(l, r)$ のコストを返す関数

@@ -17,7 +17,6 @@ using namespace std;
 template<class VAL, bool PREFER_SMALL_ID = true> 
 struct DDSMAWK {
     static constexpr VAL INF = numeric_limits<VAL>::max() / 2;
-    static constexpr int CNT_INF = numeric_limits<int>::max() / 2;
 
     // results
     vector<VAL> dp;

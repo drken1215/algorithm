@@ -55,7 +55,7 @@ struct DDMonotoneMinima;
 
 ### メンバ
 
-構造体 `DDMonotoneMinima<VAL>` を宣言して、関数 `solve()` を呼び出す。
+構造体 `DDMonotoneMinima<VAL, PREFER_SMALL_ID = true>` を宣言して、関数 `solve()` を呼び出す。
 
 - 整数 `N`：頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
 - 関数 `f(l, r)`：辺 $(l, r)$ のコストを返す関数
