@@ -11,31 +11,29 @@ using namespace std;
 // Monge Shortest Path Wrapper
 // vertex: 0, 1, 2, ..., N
 // f(i, j) must be Monge (Then, A(j, i) = dp[i] + f(i, j) is also Monge)
-template<class VAL> struct MongeShortestPath {
-    VAL INF = numeric_limits<VAL>::max() / 2;
-    int CNT_INF = numeric_limits<int>::max() / 2;
-
+template<class VAL, bool PREFER_SMALL_ID = true>
+struct MongeShortestPath {
     // results
     vector<VAL> dp;
     vector<int> cnt, prev;
 
     // solver (random access ver)
     template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f, const string solver = "simple_larsch") {
-        vector<pair<VAL, int>> res(N + 1, make_pair(numeric_limits<VAL>::max() / 2, -1));
+        vector<pair<VAL, int>> res(N + 1);
         if (solver == "simple_larsch") {
-            SimpleLARSCH<VAL> opt;
+            SimpleLARSCH<VAL, PREFER_SMALL_ID> opt;
             res = opt.solve(N, f);
             dp = opt.dp, cnt = opt.cnt, prev = opt.prev;
         } else if (solver == "larsch") {
-            LARSCH<VAL> opt;
+            LARSCH<VAL, PREFER_SMALL_ID> opt;
             res = opt.solve(N, f);
             dp = opt.dp, cnt = opt.cnt, prev = opt.prev;
         } else if (solver == "monotone") {
-            DDMonotoneMinima<VAL> opt;
+            DDMonotoneMinima<VAL, PREFER_SMALL_ID> opt;
             res = opt.solve(N, f);
             dp = opt.dp, cnt = opt.cnt, prev = opt.prev;
         } else if (solver == "smawk") {
-            DDSMAWK<VAL> opt;
+            DDSMAWK<VAL, PREFER_SMALL_ID> opt;
             res = opt.solve(N, f);
             dp = opt.dp, cnt = opt.cnt, prev = opt.prev;
         } else {
@@ -50,11 +48,11 @@ template<class VAL> struct MongeShortestPath {
     (int N, const STATE &ini, const ADD &add, const DEL &del, const GETCOST &get, const string solver = "simple_larsch") {
         vector<pair<VAL, int>> res;
         if (solver == "simple_larsch") {
-            SimpleLARSCH<VAL> opt;
+            SimpleLARSCH<VAL, PREFER_SMALL_ID> opt;
             res = opt.solve(N, ini, add, del, get);
             dp = opt.dp, cnt = opt.cnt, prev = opt.prev;
         } else if (solver == "monotone") {
-            DDMonotoneMinima<VAL> opt;
+            DDMonotoneMinima<VAL, PREFER_SMALL_ID> opt;
             STATE st = ini;
             int left = 0, right = 0;
             auto f = [&](int i, int j) -> long long {
@@ -74,11 +72,16 @@ template<class VAL> struct MongeShortestPath {
     }
 
     // reconstruct the shortest path
-    vector<int> reconstruct() {
-        int N = (int)dp.size() - 1;
+    vector<int> reconstruct(int v = -1) const {
+        if (dp.empty()) return {};
+        if (v == -1) v = (int)dp.size() - 1;
+        assert(0 <= v && v < (int)dp.size());
         vector<int> path;
-        for (int v = N; v > 0; v = prev[v]) path.emplace_back(v);
-        path.emplace_back(0);
+        while (v != -1) {
+            assert(v == 0 ? prev[v] == -1 : 0 <= prev[v] && prev[v] < v);
+            path.emplace_back(v);
+            v = prev[v];
+        }
         reverse(path.begin(), path.end());
         return path;
     }

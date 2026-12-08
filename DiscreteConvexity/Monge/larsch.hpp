@@ -6,7 +6,8 @@ using namespace std;
 // LARSCH, in O(N)
 // vertex: 0, 1, 2, ..., N
 // f(i, j) must be Monge (Then, A(j, i) = dp[i] + f(i, j) is also Monge)
-template<class VAL, class FUNC> struct SubLARSCH {
+template<class VAL, class FUNC, bool PREFER_SMALL_ID = true> 
+struct SubLARSCH {
     struct RowReduce;
     struct ColReduce;
     struct ColMap {
@@ -113,7 +114,7 @@ template<class VAL, class FUNC> struct SubLARSCH {
     }
 };
 
-template<class VAL> struct LARSCH {
+template<class VAL, bool PREFER_SMALL_ID = true> struct LARSCH {
     VAL INF = numeric_limits<VAL>::max() / 2;
     int CNT_INF = numeric_limits<int>::max() / 2;
 
@@ -133,7 +134,7 @@ template<class VAL> struct LARSCH {
             if (i <= j) return INF;
             else return dp[j] + f(j, i);
         };
-        SubLARSCH<VAL, decltype(f2)> lar(N, f2);
+        SubLARSCH<VAL, decltype(f2), PREFER_SMALL_ID> lar(N, f2);
         for (int r = 1; r <= N; r++) {
             int l = lar.get_argmin();
             dp[r] = dp[l] + f(l, r);
@@ -145,11 +146,16 @@ template<class VAL> struct LARSCH {
     }
 
     // reconstruct the shortest path
-    vector<int> reconstruct() {
-        int N = (int)dp.size() - 1;
+    vector<int> reconstruct(int v = -1) const {
+        if (dp.empty()) return {};
+        if (v == -1) v = (int)dp.size() - 1;
+        assert(0 <= v && v < (int)dp.size());
         vector<int> path;
-        for (int v = N; v > 0; v = prev[v]) path.emplace_back(v);
-        path.emplace_back(0);
+        while (v != -1) {
+            assert(v == 0 ? prev[v] == -1 : 0 <= prev[v] && prev[v] < v);
+            path.emplace_back(v);
+            v = prev[v];
+        }
         reverse(path.begin(), path.end());
         return path;
     }

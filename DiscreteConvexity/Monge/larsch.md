@@ -31,7 +31,7 @@ Monge 単一始点最短路問題について、いくつかの解法を比較�
 | [分割統治 Monotone Minima 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_monotone_minima.hpp) | $O(N \log^{2} N)$ | 可 | 少ない | 定義域の特殊な anti-Monge 単一始点最短路問題に使える可能性あり |
 | [分割統治 SMAWK 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_smawk.hpp) | $O(N \log N)$ | 通常不可 | 普通 | 定義域の特殊な anti-Monge 単一始点最短路問題に使える可能性あり |
 | [noshi's 簡易 LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/simple_larsch.hpp) | $O(N \log N)$ | 可 | 普通 | メリデメのバランスが良い |
-| [LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/larsch.hpp) | $O(N)$ | 通常不可 | 多い | 最速 |
+| [LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/larsch.hpp) | $O(N)$ | 通常不可 | 多い | 理論計算量が最良 |
 | [General Li Chao Tree](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_shortest_path_by_cht.hpp) | $O(N \log N)$ | 通常不可 | 普通 | 前提条件が Monge 性より緩く、適用範囲が広い |
 
 
@@ -46,9 +46,9 @@ struct LARSCH;
 ### テンプレート引数
 
 - `VAL`：辺コストの型
-- `PREFER_SMALL_ID`：内部の SMAWK 法において、最小値 (最適値) を達成する列のうち、最左のものを返すかどうか
+- `PREFER_SMALL_ID`：最短路の遷移元となり得る頂点が複数存在するとき、頂点番号が最小のものを選択するかどうか
   - デフォルトでは `true`
-  - `false` のときは、最小値 (最適値) を達成する列のうち、最右のものを返す
+  - `false` の場合は頂点番号が最大のものを選択する
 
 
 ### 最短路を求める関数 `solve(N, f)`

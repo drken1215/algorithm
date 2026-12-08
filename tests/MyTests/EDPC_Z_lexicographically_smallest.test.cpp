@@ -1,14 +1,16 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
 
+/*
+    EDPC Z - Frog 3 について、コストを最小化する経路のうち、辞書順最小のものを求める
+*/
 #include <bits/stdc++.h>
 #include <cassert>
 using namespace std;
 
 #include "stl_container_stream.hpp"
 #include "xorshift.hpp"
-#include "monotone_convex_hull_trick.hpp"
-#include "dd_monotone_minima.hpp"
-#include "dd_smawk.hpp"
+#include "convex_hull_trick_all.hpp"
+#include "monge_all.hpp"
 
 
 // Monotone Convex Hull Trick による解法
@@ -82,6 +84,29 @@ vector<int> solve_by_smawk(int N, long long C, const vector<long long> &H) {
     return path;
 }
 
+// noshi's simple LARSH による解法
+vector<int> solve_by_simple_larsch(int N, long long C, const vector<long long> &H) {
+    // 辺の向きと頂点番号を反転
+    auto func = [&](int i, int j) -> long long {
+        return (H[j] - H[i]) * (H[j] - H[i]) + C;
+    };
+    auto g = [&](int i, int j) -> long long {
+        return func(N - 1 - j, N - 1 - i);
+    };
+
+    // 反転後の頂点番号について最大 ID を優先
+    SimpleLARSCH<long long, false> solver;
+    solver.solve(N - 1, g);
+
+    // 反転後の DAG における最短路を復元
+    auto path = solver.reconstruct();
+
+    // 元の頂点番号・経路順序に戻す
+    for (auto &v : path) v = N - 1 - v;
+    reverse(path.begin(), path.end());
+    return path;
+}
+
 // 単体テスト
 void my_test() {
     vector<long long> input({1, 3, 4, 5, 10, 11, 12, 13});
@@ -89,6 +114,7 @@ void my_test() {
     assert(solve_by_monotone_cht(8, 5, input) == correct);
     assert(solve_by_monotone_minima(8, 5, input) == correct);
     assert(solve_by_smawk(8, 5, input) == correct);
+    assert(solve_by_simple_larsch(8, 5, input) == correct);
 
     xorshift rng;
     for (int iter = 0; iter < 50; iter++) {
@@ -107,9 +133,11 @@ void my_test() {
         auto res_monotone_cht = solve_by_monotone_cht(N, C, H);
         auto res_monotone_minima = solve_by_monotone_minima(N, C, H);
         auto res_smawk = solve_by_smawk(N, C, H);
-        //cerr << iter << ": " << res_monotone_cht << ", " << res_monotone_minima << endl;
+        auto res_simple_larsch = solve_by_simple_larsch(N, C, H);
+        cerr << iter << ": " << res_monotone_cht.size() << endl;
         assert(res_monotone_minima == res_monotone_cht);
         assert(res_smawk == res_monotone_cht);
+        assert(res_simple_larsch == res_monotone_cht);
     }
 }
 

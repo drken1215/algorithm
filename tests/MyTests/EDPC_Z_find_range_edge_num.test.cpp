@@ -1,13 +1,15 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
 
+/*
+    EDPC Z - Frog 3 について、コストを最小化する経路のうち、辺数が最小値と最大値を求める
+*/
 #include <bits/stdc++.h>
 using namespace std;
 
 #include "stl_container_stream.hpp"
 #include "xorshift.hpp"
-#include "monotone_convex_hull_trick.hpp"
-#include "dd_monotone_minima.hpp"
-#include "dd_smawk.hpp"
+#include "convex_hull_trick_all.hpp"
+#include "monge_all.hpp"
 
 
 // Monotone Convex Hull Trick による解法 (ここでは、後ろから解いてみる)
@@ -62,12 +64,27 @@ pair<int,int> solve_by_smawk(int N, long long C, const vector<long long> &H) {
     return {opt1.cnt[N-1], opt2.cnt[N-1]};  // {辺数最小値, 辺数最大値}
 }
 
+// noshi's simple LARSCH による解法 (前から解く)
+pair<int,int> solve_by_simple_larsch(int N, long long C, const vector<long long> &H) {
+    auto func = [&](int i, int j) -> long long {
+        return (H[j] - H[i]) * (H[j] - H[i]) + C;
+    };
+
+    // それぞれ最小 ID (辺数最小になる)・最大 ID (辺数最大になる) を優先するソルバー
+    SimpleLARSCH<long long, true> opt1;
+    SimpleLARSCH<long long, false> opt2;
+    opt1.solve(N - 1, func);
+    opt2.solve(N - 1, func);
+    return {opt1.cnt[N-1], opt2.cnt[N-1]};  // {辺数最小値, 辺数最大値}
+}
+
 // 単体テスト
 void my_test() {
     vector<long long> input({1, 3, 4, 5, 10, 11, 12, 13});
     assert(solve_by_monotone_cht(8, 5, input) == make_pair(4, 4)); 
     assert(solve_by_monotone_minima(8, 5, input) == make_pair(4, 4)); 
     assert(solve_by_smawk(8, 5, input) == make_pair(4, 4)); 
+    assert(solve_by_simple_larsch(8, 5, input) == make_pair(4, 4)); 
 
     xorshift rng;
     for (int iter = 0; iter < 50; iter++) {
@@ -86,9 +103,11 @@ void my_test() {
         auto res_monotone_cht = solve_by_monotone_cht(N, C, H);
         auto res_monotone_minima = solve_by_monotone_minima(N, C, H);
         auto res_smawk = solve_by_smawk(N, C, H);
-        cerr << iter << ": " << res_monotone_cht << ", " << res_monotone_minima << ", " << res_smawk << endl;
+        auto res_simple_larsch = solve_by_simple_larsch(N, C, H);
+        cerr << iter << ": " << res_monotone_cht << endl;
         assert(res_monotone_minima == res_monotone_cht);
         assert(res_smawk == res_monotone_cht);
+        assert(res_simple_larsch == res_monotone_cht);
     }
 }
 

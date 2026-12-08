@@ -24,20 +24,27 @@ DP が
 - 辺：$0 \le i < j \le N$ となる $i, j$ に対して、重み $f(i, j)$ の有向辺 $(i, j)$ が張られている
 
 
-## 注意点
+### 注意点
 
 - `f(i, j)` が Totally Monotone であっても、`g(j, i) = dp[i] + f(i, j)` が Totally Monotone であるとは限らない
 - `f(i, j)` が Monge であるとき、`g(j, i) = dp[i] + f(i, j)` も Monge である
 
-上記のことから、**`f` の Monge 性は、分割統治 SMAWK 法を適用できる十分条件**だといえる。ただし、`f` が Monge である場合には、分割統治 SMAWK 法よりも利のある noshi's 簡易 LASRCH 法が使える。
+上記のことから、**`f` の Monge 性は、分割統治 SMAWK 法を適用できる十分条件**だといえる。
+
+
+## 分割統治 SMAWK 法との比較
+分割統治 SMAWK 法と noshi's 簡易 LARSCH 法の比較を示す。辺コスト関数 $f$ が Monge である場合には双方適用できる。
 
 |観点|分割統治 SMAWK 法|noshi's 簡易 LARSCH 法|
 |---|---|---|
+|適用条件| 各再帰段階の長方形部分行列が Totally Monotone | 遷移行列が定義域内で Totally Monotone |
 |計算量| $O(N \log N)$ | $O(N \log N)$ |
 |スライドアクセス| 通常できない | できる |
 |実装量| 多い | 少ない |
 
-そのため、分割統治 SMAWK 法の出番は、anti-Monge 性を扱いたい (このとき、各長方形部分行列は左右反転すると Totally Monotone 性を満たす) というような限られた場面で活躍する印象である。
+- 辺コスト関数 $f$ が Monge である場合には双方の適用条件が満たされる
+- 全体的には noshi's 簡易 LARSCH 法の利点が上回る場面は多い (特にスライドアクセスが可能であるなど)
+- 分割統治 SMAWK 法は、anti-Monge 性を扱いたい (このとき、各長方形部分行列は左右反転すると Totally Monotone 性を満たす) というような限られた場面で活躍する
 
 
 ## 仕様

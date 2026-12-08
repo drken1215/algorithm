@@ -33,7 +33,7 @@ Monge 単一始点最短路問題について、いくつかの解法を比較�
 | [分割統治 Monotone Minima 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_monotone_minima.hpp) | $O(N \log^{2} N)$ | 可 | 少ない | 定義域の特殊な anti-Monge 単一始点最短路問題に使える可能性あり |
 | [分割統治 SMAWK 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_smawk.hpp) | $O(N \log N)$ | 通常不可 | 普通 | 定義域の特殊な anti-Monge 単一始点最短路問題に使える可能性あり |
 | [noshi's 簡易 LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/simple_larsch.hpp) | $O(N \log N)$ | 可 | 普通 | メリデメのバランスが良い |
-| [LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/larsch.hpp) | $O(N)$ | 通常不可 | 多い | 最速 |
+| [LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/larsch.hpp) | $O(N)$ | 通常不可 | 多い | 理論計算量が最良 |
 | [General Li Chao Tree](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_shortest_path_by_cht.hpp) | $O(N \log N)$ | 通常不可 | 普通 | 前提条件が Monge 性より緩く、適用範囲が広い |
 
 
@@ -48,15 +48,15 @@ struct SimpleLARSCH;
 ### テンプレート引数
 
 - `VAL`：辺コストの型
-- `PREFER_SMALL_ID`：内部の Monotone Minima 法において、最小値 (最適値) を達成する列のうち、最左のものを返すかどうか
+- `PREFER_SMALL_ID`：最短路の遷移元となり得る頂点が複数存在するとき、頂点番号が最小のものを選択するかどうか
   - デフォルトでは `true`
-  - `false` のときは、最小値 (最適値) を達成する列のうち、最右のものを返す
+  - `false` の場合は頂点番号が最大のものを選択する
 
 
 ### ランダムアクセス版の関数 `solve(N, f)`
 
 ```cpp
-template<class FUNC> vector<pair<VAL, int>>
+template<class FUNC> vector<pair<VAL, int>> 
 solve(int N, const FUNC &f)
 ```
 
@@ -75,8 +75,8 @@ solve(int N, const FUNC &f)
 ### スライドアクセス版の関数 `solve(N, ini, add, del, get)`
 
 ```cpp
-template<class STATE, class ADD, class DEL, class GETCOST> vector<pair<VAL, int>> solve
-(int N, const STATE &ini, const ADD &add, const DEL &del, const GETCOST &get, bool minimize_cnt = true)
+template<class STATE, class ADD, class DEL, class GETCOST> vector<pair<VAL, int>> 
+solve(int N, const STATE &ini, const ADD &add, const DEL &del, const GETCOST &get)
 ```
 
 - テンプレート型 `STATE`：辺 $(l, r)$ に対応する区間 $[l, r)$ についての情報をまとめた構造体の型
@@ -88,11 +88,9 @@ template<class STATE, class ADD, class DEL, class GETCOST> vector<pair<VAL, int>
 - 返り値や、メンバ変数に格納される結果については、ランダムアクセス版と同様
 
 
-呼び出し時には、空区間に対応する状態に初期化しておく。また、終了時に管理区間が空区間に戻っていることは保証しない。
+なお、区間ウィンドウ $[l, r)$ についての情報をまとめた構造体 `STATE` が必要になるのは、noshi's 簡易 LARSCH 法の内部では、2 つのウィンドウ (中央の頂点への緩和と右端の頂点への緩和) を独立に管理するためである。STATE のコピーによって、互いに干渉せず更新可能な 2 つの状態が生成されることを仮定する。
 
-なお、区間ウィンドウ $[l, r)$ についての情報をまとめた構造体 `STATE` が必要になるのは、
-noshi's 簡易 LARSCH 法の内部では、2 つのウィンドウを管理するためである。
-内部で 2 つのウィンドウに対応する情報を複製して管理している。
+`add`、`del`、`get` の呼び出し回数の総和は $O(N\log N)$ である。
 
 
 
@@ -142,6 +140,7 @@ int main() {
 - [AtCoder EDPC Z - Frog 3](https://atcoder.jp/contests/dp/tasks/dp_z)
 - [Codeforces Round 189 (Div. 1) C. Kalila and Dimna in the Logging Industry](https://codeforces.com/contest/319/problem/C)
 - [yukicoder No.705 ゴミ拾い Hard](https://yukicoder.me/problems/no/705)
+
 
 ## 参考文献
 
