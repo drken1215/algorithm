@@ -64,8 +64,22 @@ pair<int,int> solve_by_smawk(int N, long long C, const vector<long long> &H) {
     return {opt1.cnt[N-1], opt2.cnt[N-1]};  // {辺数最小値, 辺数最大値}
 }
 
-// noshi's simple LARSCH による解法 (前から解く)
+// noshi's simple LARSCH 法による解法 (前から解く)
 pair<int,int> solve_by_simple_larsch(int N, long long C, const vector<long long> &H) {
+    auto func = [&](int i, int j) -> long long {
+        return (H[j] - H[i]) * (H[j] - H[i]) + C;
+    };
+
+    // それぞれ最小 ID (辺数最小になる)・最大 ID (辺数最大になる) を優先するソルバー
+    SimpleLARSCH<long long, true> opt1;
+    SimpleLARSCH<long long, false> opt2;
+    opt1.solve(N - 1, func);
+    opt2.solve(N - 1, func);
+    return {opt1.cnt[N-1], opt2.cnt[N-1]};  // {辺数最小値, 辺数最大値}
+}
+
+// LARSCH 法による解法 (前から解く)
+pair<int,int> solve_by_larsch(int N, long long C, const vector<long long> &H) {
     auto func = [&](int i, int j) -> long long {
         return (H[j] - H[i]) * (H[j] - H[i]) + C;
     };
@@ -81,10 +95,12 @@ pair<int,int> solve_by_simple_larsch(int N, long long C, const vector<long long>
 // 単体テスト
 void my_test() {
     vector<long long> input({1, 3, 4, 5, 10, 11, 12, 13});
-    assert(solve_by_monotone_cht(8, 5, input) == make_pair(4, 4)); 
-    assert(solve_by_monotone_minima(8, 5, input) == make_pair(4, 4)); 
-    assert(solve_by_smawk(8, 5, input) == make_pair(4, 4)); 
-    assert(solve_by_simple_larsch(8, 5, input) == make_pair(4, 4)); 
+    pair<int, int> correct{4, 4};
+    assert(solve_by_monotone_cht(8, 5, input) == correct);
+    assert(solve_by_monotone_minima(8, 5, input) == correct);
+    assert(solve_by_smawk(8, 5, input) == correct);
+    assert(solve_by_simple_larsch(8, 5, input) == correct);
+    assert(solve_by_larsch(8, 5, input) == correct);
 
     xorshift rng;
     for (int iter = 0; iter < 50; iter++) {
@@ -104,10 +120,12 @@ void my_test() {
         auto res_monotone_minima = solve_by_monotone_minima(N, C, H);
         auto res_smawk = solve_by_smawk(N, C, H);
         auto res_simple_larsch = solve_by_simple_larsch(N, C, H);
+        auto res_larsch = solve_by_larsch(N, C, H);
         cerr << iter << ": " << res_monotone_cht << endl;
         assert(res_monotone_minima == res_monotone_cht);
         assert(res_smawk == res_monotone_cht);
         assert(res_simple_larsch == res_monotone_cht);
+        assert(res_larsch == res_monotone_cht);
     }
 }
 

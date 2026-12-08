@@ -23,7 +23,7 @@ $f$ が Monge であるとき、$g$ も Monge であり、LARSCH 法を用いて
 
 
 ## 他の方法との比較
-Monge 単一始点最短路問題について、いくつかの解法を比較する。LARSCH 法は計算量の観点で最速であり、実行制限時間の厳しい Alien DP の問題などで活用できる。
+Monge 単一始点最短路問題について、いくつかの解法を比較する。
 
 
 || 計算量 | スライドアクセス可能性 | 実装量 | 備考 |
@@ -34,6 +34,9 @@ Monge 単一始点最短路問題について、いくつかの解法を比較�
 | [LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/larsch.hpp) | $O(N)$ | 通常不可 | 多い | 理論計算量が最良 |
 | [General Li Chao Tree](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_shortest_path_by_cht.hpp) | $O(N \log N)$ | 通常不可 | 普通 | 前提条件が Monge 性より緩く、適用範囲が広い |
 
+
+- LARSCH 法は理論計算量が最良である
+- 一方、noshi's 簡易 LARSCH 法はメリット・デメリットのバランスが良く、盛んに用いられる
 
 
 ## 仕様
@@ -115,6 +118,7 @@ int main() {
 - [AtCoder EDPC Z - Frog 3](https://atcoder.jp/contests/dp/tasks/dp_z)
 - [Codeforces Round 189 (Div. 1) C. Kalila and Dimna in the Logging Industry](https://codeforces.com/contest/319/problem/C)
 - [yukicoder No.705 ゴミ拾い Hard](https://yukicoder.me/problems/no/705)
+
 
 ## 参考文献
 
