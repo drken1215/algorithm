@@ -24,7 +24,7 @@ $f$ が Monge であるとき、$g$ も Monge であり、[noshi's 簡易 LARSCH
 - 辺：$0 \le i < j \le N$ となる $i, j$ に対して、重み $f(i, j)$ の有向辺 $(i, j)$ が張られている
 
 
-### 他の方法との比較
+## 他の方法との比較
 Monge 単一始点最短路問題について、いくつかの解法を比較する。noshi's 簡易 LARSCH 法はメリット・デメリットのバランスが良く、現競プロ界隈ではデファクトスタンダード解法として定着している。
 
 
@@ -111,6 +111,30 @@ noshi's 簡易 LARSCH 法の内部では、2 つのウィンドウを管理す�
 - [EDPC Z - Frog 3 において、コスト最小な経路のうち辞書順最小のものを求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp)
 - [EDPC Z - Frog 3 において、コスト最小な経路についての、辺数の最小値と最大値を求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_find_range_edge_num.test.cpp)
 
+
+## 使用例
+
+```cpp
+// AtCoder EDPC Z - Frog 3
+/*
+    H は単調増加数列
+    chmin(dp[j], dp[i] + (H[j] - H[i])^2 + C)
+    i -> j のコスト：(H[j] - H[i])^2 ...... 差の凸関数は Monge
+    スタート: 0, ゴール: N-1
+*/
+int main() {
+    long long N, C;
+    cin >> N >> C;
+    vector<long long> H(N);
+    for (long long i = 0; i < N; i++) cin >> H[i];
+    auto func = [&](int i, int j) -> long long {
+        return (H[j] - H[i]) * (H[j] - H[i]) + C;
+    };
+    SimpleLARSCH<long long> opt;
+    auto res = opt.solve(N-1, func);
+    cout << res[N-1].first << endl;
+}
+```
 
 
 ## 問題例

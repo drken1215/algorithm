@@ -6,39 +6,108 @@ documentation_of: ./larsch.hpp
 ## 概要
 DP が
 
-`dp[j] = min_{i < j} (dp[i] + func(i, j))`
+`dp[j] = min_{i < j} (dp[i] + f(i, j))`
 
-の形で表されるとする。ここで、`func(i, j)` が Monge であるとき、
+の形で表されるときに、`dp[0] = 0` として `dp[N]` の値を求めたいとする。ここで、
 
-`g(j, i) = dp[i] + func(i, j)` 
+`g(j, i) = dp[i] + f(i, j)` 
 
-も Monge であり、上記の DP は LARSCH 法を用いて $O(N)$ の計算量で実行できる。
+とする。
+
+$f$ が Monge であるとき、$g$ も Monge であり、LARSCH 法を用いて $O(N)$ の計算量で DP テーブルを求めることができる。
+
+なお、上記の DP は、次の DAG 上で頂点 0 を始点とする単一始点最短路問題を解くものともみなせる。
+
+- 頂点：$0, 1, 2, \dots, N$ の $N+1$ 個
+- 辺：$0 \le i < j \le N$ となる $i, j$ に対して、重み $f(i, j)$ の有向辺 $(i, j)$ が張られている
+
+
+## 他の方法との比較
+Monge 単一始点最短路問題について、いくつかの解法を比較する。LARSCH 法は計算量の観点で最速であり、実行制限時間の厳しい Alien DP の問題などで活用できる。
+
+
+|| 計算量 | スライドアクセス可能性 | 実装量 | 備考 |
+|---|---|---|---|---|
+| [分割統治 Monotone Minima 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_monotone_minima.hpp) | $O(N \log^{2} N)$ | 可 | 少ない | 定義域の特殊な anti-Monge 単一始点最短路問題に使える可能性あり |
+| [分割統治 SMAWK 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_smawk.hpp) | $O(N \log N)$ | 通常不可 | 普通 | 定義域の特殊な anti-Monge 単一始点最短路問題に使える可能性あり |
+| [noshi's 簡易 LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/simple_larsch.hpp) | $O(N \log N)$ | 可 | 普通 | メリデメのバランスが良い |
+| [LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/larsch.hpp) | $O(N)$ | 通常不可 | 多い | 最速 |
+| [General Li Chao Tree](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_shortest_path_by_cht.hpp) | $O(N \log N)$ | 通常不可 | 普通 | 前提条件が Monge 性より緩く、適用範囲が広い |
+
 
 
 ## 仕様
 
 ```cpp
+template<class VAL, bool PREFER_SMALL_ID = true> 
+struct LARSCH;
+```
+
+### テンプレート引数
+
+- `VAL`：辺コストの型
+- `PREFER_SMALL_ID`：内部の SMAWK 法において、最小値 (最適値) を達成する列のうち、最左のものを返すかどうか
+  - デフォルトでは `true`
+  - `false` のときは、最小値 (最適値) を達成する列のうち、最右のものを返す
+
+
+### 最短路を求める関数 `solve(N, f)`
+
+```cpp
 template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f)
 ```
 
-構造体 `LARSCH<VAL>` を宣言して、関数 `solve(N, f)` を呼び出す。
-
-- 整数 `N`: 頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
-- 関数 `f(l, r)`: 辺 $(l, r)$ のコストを返す関数
-- 返り値: 受け取る変数を `res` として
-  - `res[v].first`: 頂点 $0$ から頂点 $v$ への最短路の重み
-  - `res[v].second`: 頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
+- 整数 `N`：頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
+- 関数 `f(l, r)`：辺 $(l, r)$ のコストを返す関数
+- 返り値：受け取る変数を `res` として
+  - `res[v].first`：頂点 $0$ から頂点 $v$ への最短路の重み
+  - `res[v].second`：頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
 - また、構造体のメンバ変数にも結果が格納される
-  - `dp[v]`: 頂点 $0$ から頂点 $v$ への最短路の重み
-  - `cnt[v]`: 頂点 $0$ から頂点 $v$ への最短路に含まれる辺の本数
-  - `prev[v]`: 頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
+  - `dp[v]`：頂点 $0$ から頂点 $v$ への最短路の重み
+  - `cnt[v]`：頂点 $0$ から頂点 $v$ への最短路に含まれる辺の本数 (`reconstruct(v)` で復元されるものについて)
+  - `prev[v]`：頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
+- その後、メンバ関数 `reconstruct(v)` を呼ぶことで、頂点 $0$ から頂点 $v$ への最短路が復元される
 
+
+## 応用
+一般に、最短路は複数考えられることがある。頂点 $0$ を始点とする最短路のうち、辺数を最小化・最大化したり、経路内の頂点列の辞書順を最小化・最大化したりする問題を考える。
+
+辺コスト関数 $f$ が Monge である場合には、`PREFER_SMALL_ID` の値や、DP の向きを適切に設定することによって、下表に示すバリエーションに対応できる。
+
+|DP の方向|`PREFER_SMALL_ID = true`|`PREFER_SMALL_ID = false`|
+|---|---|---|
+|順方向|辺数最小|辺数最大|
+|逆方向|辺数最小・辞書順最大|辺数最大・辞書順最小|
+
+具体的な実現方法については、以下を参照。
+
+- [EDPC Z - Frog 3 において、コスト最小な経路のうち辞書順最小のものを求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp)
+- [EDPC Z - Frog 3 において、コスト最小な経路についての、辺数の最小値と最大値を求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_find_range_edge_num.test.cpp)
+
+
+## 使用例
 
 ```cpp
-vector<int> reconstruct()
+// AtCoder EDPC Z - Frog 3
+/*
+    H は単調増加数列
+    chmin(dp[j], dp[i] + (H[j] - H[i])^2 + C)
+    i -> j のコスト：(H[j] - H[i])^2 ...... 差の凸関数は Monge
+    スタート: 0, ゴール: N-1
+*/
+int main() {
+    long long N, C;
+    cin >> N >> C;
+    vector<long long> H(N);
+    for (long long i = 0; i < N; i++) cin >> H[i];
+    auto func = [&](int i, int j) -> long long {
+        return (H[j] - H[i]) * (H[j] - H[i]) + C;
+    };
+    LARSCH<long long> opt;
+    auto res = opt.solve(N-1, func);
+    cout << res[N-1].first << endl;
+}
 ```
-
-- `solve(N, f)` 実行後に呼び出すことで、頂点 $0$ から頂点 $N$ への最短路が復元される
 
 
 ## 問題例

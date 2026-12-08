@@ -145,7 +145,7 @@
     "DiscreteConvexity/Monge/larsch.hpp": "04fe26b652453c658c7b0c6c09c75c98076d5520fd8f6e2f4540e01dac8054f7",
     "DiscreteConvexity/Monge/monge_shortest_path.hpp": "e2fd29a536f4c81a7869b673e385ddd1da4e9699b25e83413ebe38fe5f31f6a2",
     "DiscreteConvexity/Monge/monotone_minima.hpp": "6d6b7a8c02286ef67bc9935a5724ce47bacec41f37f035214630942aaf5532c3",
-    "DiscreteConvexity/Monge/simple_larsch.hpp": "a0378d3234d27702e02d0b21dc80e1ba00385cf6ff33e986bc8a4f9a84c4fa78",
+    "DiscreteConvexity/Monge/simple_larsch.hpp": "6eb4c49fb97efa4e35793aaf66006c200a223093772405aff35306a3524a6962",
     "DiscreteConvexity/Monge/smawk.hpp": "52bd3ee15d39d8b87ad7c6bd4000d569c4c26a3556e809407e28f70da82c46ba",
     "Others/macro.hpp": "5f207c05163426fa52d449e2129f56f54824f40025fc6b0ab149dec7363aa64f",
     "Others/stl_container_stream.hpp": "b80dd1236f19d137f9eb5f4976f57b7f2309d6f90f5a89f3aa1d7841f13e21dd",
@@ -192,7 +192,7 @@
     "DiscreteConvexity/Monge/larsch.hpp": "04fe26b652453c658c7b0c6c09c75c98076d5520fd8f6e2f4540e01dac8054f7",
     "DiscreteConvexity/Monge/monge_shortest_path.hpp": "e2fd29a536f4c81a7869b673e385ddd1da4e9699b25e83413ebe38fe5f31f6a2",
     "DiscreteConvexity/Monge/monotone_minima.hpp": "6d6b7a8c02286ef67bc9935a5724ce47bacec41f37f035214630942aaf5532c3",
-    "DiscreteConvexity/Monge/simple_larsch.hpp": "a0378d3234d27702e02d0b21dc80e1ba00385cf6ff33e986bc8a4f9a84c4fa78",
+    "DiscreteConvexity/Monge/simple_larsch.hpp": "6eb4c49fb97efa4e35793aaf66006c200a223093772405aff35306a3524a6962",
     "DiscreteConvexity/Monge/smawk.hpp": "52bd3ee15d39d8b87ad7c6bd4000d569c4c26a3556e809407e28f70da82c46ba",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
     "tests/yukicoder/yukicoder_0705_monge_shortest_path.test.cpp": "3a7685c4c1bf361157bffbd373c3d40a41a5c1d21ee2231f9ae10ff4b99c0cec"
@@ -204,7 +204,7 @@
     "tests/yukicoder/yukicoder_0705_monge_shortest_path_by_li_chao_tree.test.cpp": "14cd25a82776f24ad42af5debf362b148fa01d603e84af3e888030f828ccd8a9"
   },
   "tests/yukicoder/yukicoder_0705_simple_larsch.test.cpp": {
-    "DiscreteConvexity/Monge/simple_larsch.hpp": "a0378d3234d27702e02d0b21dc80e1ba00385cf6ff33e986bc8a4f9a84c4fa78",
+    "DiscreteConvexity/Monge/simple_larsch.hpp": "6eb4c49fb97efa4e35793aaf66006c200a223093772405aff35306a3524a6962",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
     "tests/yukicoder/yukicoder_0705_simple_larsch.test.cpp": "3946d1dfb4d9bac996fbc5951d9fa24caff93df6269a44fecc7c17e7318c6065"
   },
@@ -233,7 +233,7 @@
     "DiscreteConvexity/Monge/larsch.hpp": "04fe26b652453c658c7b0c6c09c75c98076d5520fd8f6e2f4540e01dac8054f7",
     "DiscreteConvexity/Monge/monge_shortest_path.hpp": "e2fd29a536f4c81a7869b673e385ddd1da4e9699b25e83413ebe38fe5f31f6a2",
     "DiscreteConvexity/Monge/monotone_minima.hpp": "6d6b7a8c02286ef67bc9935a5724ce47bacec41f37f035214630942aaf5532c3",
-    "DiscreteConvexity/Monge/simple_larsch.hpp": "a0378d3234d27702e02d0b21dc80e1ba00385cf6ff33e986bc8a4f9a84c4fa78",
+    "DiscreteConvexity/Monge/simple_larsch.hpp": "6eb4c49fb97efa4e35793aaf66006c200a223093772405aff35306a3524a6962",
     "DiscreteConvexity/Monge/smawk.hpp": "52bd3ee15d39d8b87ad7c6bd4000d569c4c26a3556e809407e28f70da82c46ba",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
     "tests/yukicoder/yukicoder_2078_monge_shortest_path_simple_larsch.test.cpp": "7980ddacd1506d2b62b7da1ed338727a4b00c1bb5ec8e07f12b31fdf589ddb35"
