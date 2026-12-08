@@ -16,7 +16,8 @@ int main() {
         ll len = j - i;
         return D[j-1] - A * (len - 1) + B * len * (len - 1) / 2;
     };
-    auto x = MongeShortestPathByCHT<long long>(N, func);
+    MongeShortestPathByCHT<long long> opt;
+    auto x = opt.solve(N, func);
     ll res = x.back().first + W;
     REP(i, N+1) {
         ll w = x[i].first - A * (N - i) + B * (N - i) * (N - i + 1) / 2 + W;

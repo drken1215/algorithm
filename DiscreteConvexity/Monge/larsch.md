@@ -4,6 +4,8 @@ documentation_of: ./larsch.hpp
 ---
 
 ## 概要
+LARSCH 法は、SMAWK 法における行削減・列削減に対応する処理をオンラインで行うアルゴリズムである。各頂点の最適遷移元を頂点番号順に取得できるため、DP テーブルを順次確定させることができる。
+
 DP が
 
 `dp[j] = min_{i < j} (dp[i] + f(i, j))`
@@ -14,7 +16,7 @@ DP が
 
 とする。
 
-$f$ が Monge であるとき、$g$ も Monge であり、LARSCH 法を用いて $O(N)$ の計算量で DP テーブルを求めることができる。
+$g$ が定義域全体で Totally Monotone であるとき、LARSCH 法を用いて $O(N)$ の計算量で DP テーブルを求めることができる (空間計算量も $O(N)$)。とくに、$f$ が Monge であるとき、$g$ も Monge であり (したがって Totally Monotone でもあり)、LARSCH 法を適用できる。
 
 なお、上記の DP は、次の DAG 上で頂点 0 を始点とする単一始点最短路問題を解くものともみなせる。
 
@@ -23,16 +25,16 @@ $f$ が Monge であるとき、$g$ も Monge であり、LARSCH 法を用いて
 
 
 ## 他の方法との比較
-Monge 単一始点最短路問題について、いくつかの解法を比較する。
+Monge 単一始点最短路問題について、いくつかの解法を比較する。いずれも $f$ が Monge であるとき、適用条件は満たされる。
 
 
-|| 計算量 | スライドアクセス可能性 | 実装量 | 備考 |
-|---|---|---|---|---|
-| [分割統治 Monotone Minima 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_monotone_minima.hpp) | $O(N \log^{2} N)$ | 可 | 少ない | 定義域の特殊な anti-Monge 単一始点最短路問題に使える可能性あり |
-| [分割統治 SMAWK 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_smawk.hpp) | $O(N \log N)$ | 通常不可 | 普通 | 定義域の特殊な anti-Monge 単一始点最短路問題に使える可能性あり |
-| [noshi's 簡易 LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/simple_larsch.hpp) | $O(N \log N)$ | 可 | 普通 | メリデメのバランスが良い |
-| [LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/larsch.hpp) | $O(N)$ | 通常不可 | 多い | 理論計算量が最良 |
-| [General Li Chao Tree](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_shortest_path_by_cht.hpp) | $O(N \log N)$ | 通常不可 | 普通 | 前提条件が Monge 性より緩く、適用範囲が広い |
+|| 計算量 | スライドアクセス可能性 | 実装量 | 適用条件 | 備考 |
+|---|---|---|---|---|---|
+| [分割統治 Monotone Minima 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_monotone_minima.hpp) | $O(N \log^{2} N)$ | 可 | 少ない | $g$ が局所的に Monotone | 局所的な構造への対応 (anti-Monge DAG など) を得意とする |
+| [分割統治 SMAWK 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_smawk.hpp) | $O(N \log N)$ | 通常不可 | 普通 | $g$ が局所的に TM | 局所的な構造への対応 (anti-Monge DAG など) を得意とする |
+| [noshi's 簡易 LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/simple_larsch.hpp) | $O(N \log N)$ | 可 | 普通 | $g$ 全体が TM | メリデメのバランスが良い |
+| [LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/larsch.hpp) | $O(N)$ | 通常不可 | 多い | $g$ 全体が TM |理論計算量が最良 |
+| [General Li Chao Tree](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_shortest_path_by_cht.hpp) | $O(N \log N)$ | 通常不可 | 普通 | PSC 性 | 前提条件が Monge 性より緩く、適用範囲が広い |
 
 
 - LARSCH 法は理論計算量が最良である
@@ -70,6 +72,18 @@ template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f)
   - `cnt[v]`：頂点 $0$ から頂点 $v$ への最短路に含まれる辺の本数 (`reconstruct(v)` で復元されるものについて)
   - `prev[v]`：頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
 - その後、メンバ関数 `reconstruct(v)` を呼ぶことで、頂点 $0$ から頂点 $v$ への最短路が復元される
+
+
+## 注意事項
+LARSCH 法では、三角形状の遷移行列の定義域外の成分を比較する場合がある。
+
+本コードでは、定義域外の成分を `INF` によって表現する代わりに、比較処理において次の優先順位を設定している。
+
+- 定義域内の成分は、定義域外の成分よりも常に優先する
+- 定義域内の成分同士については、値が小さい方を優先する (同値の場合は `PREFER_SMALL_ID` の設定に従う) 
+- 定義域外の成分同士については、列番号が小さい方を優先する (`PREFER_SMALL_ID` の設定に関係なく)
+
+これによって、左端・右端のいずれの最適列を取得する場合にも、比較順序に関する Totally Monotone 性を保存できる。
 
 
 ## 応用

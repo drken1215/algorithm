@@ -4,7 +4,7 @@ documentation_of: ./simple_larsch.hpp
 ---
 
 ## 概要
-noshi's 簡易 LARSCH 法 (計算量 $O(N \log N)$) は、LARSCH 法 (計算量 $O(N)$) から "Reduce" Step を省いたものである。LARSCH 法と比較すると、計算量がやや悪化する代わりに、実装量を大幅に抑えることができ、辺コストへのスライドアクセスも可能なものとなっている。
+[noshi's 簡易 LARSCH 法](https://noshi91.hatenablog.com/entry/2023/02/18/005856) (計算量 $O(N \log N)$) は、LARSCH 法 (計算量 $O(N)$) から "Reduce" Step を省いたものである。LARSCH 法と比較すると、計算量がやや悪化する代わりに、実装量を大幅に抑えることができ、辺コストへのスライドアクセスも可能なものとなっている。
 
 DP が
 
@@ -16,7 +16,7 @@ DP が
 
 とする。
 
-$f$ が Monge であるとき、$g$ も Monge であり、[noshi's 簡易 LARSCH 法](https://noshi91.hatenablog.com/entry/2023/02/18/005856)を用いて $O(N \log N)$ の計算量で DP テーブルを求めることができる。
+$g$ が定義域全体で Totally Monotone であるとき、noshi's 簡易 LARSCH 法を用いて $O(N \log N)$ の計算量で DP テーブルを求めることができる。とくに、$f$ が Monge であるとき、$g$ も Monge であり (したがって Totally Monotone でもあり)、noshi's 簡易 LARSCH 法を適用できる。
 
 なお、上記の DP は、次の DAG 上で頂点 0 を始点とする単一始点最短路問題を解くものともみなせる。
 
@@ -28,13 +28,13 @@ $f$ が Monge であるとき、$g$ も Monge であり、[noshi's 簡易 LARSCH
 Monge 単一始点最短路問題について、いくつかの解法を比較する。通常の Monge 単一始点最短路問題では、noshi's 簡易 LARSCH 法はメリット・デメリットのバランスが良く、現競プロ界隈ではデファクトスタンダード解法として定着している。
 
 
-|| 計算量 | スライドアクセス可能性 | 実装量 | 備考 |
-|---|---|---|---|---|
-| [分割統治 Monotone Minima 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_monotone_minima.hpp) | $O(N \log^{2} N)$ | 可 | 少ない | 定義域の特殊な anti-Monge 単一始点最短路問題に使える可能性あり |
-| [分割統治 SMAWK 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_smawk.hpp) | $O(N \log N)$ | 通常不可 | 普通 | 定義域の特殊な anti-Monge 単一始点最短路問題に使える可能性あり |
-| [noshi's 簡易 LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/simple_larsch.hpp) | $O(N \log N)$ | 可 | 普通 | メリデメのバランスが良い |
-| [LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/larsch.hpp) | $O(N)$ | 通常不可 | 多い | 理論計算量が最良 |
-| [General Li Chao Tree](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_shortest_path_by_cht.hpp) | $O(N \log N)$ | 通常不可 | 普通 | 前提条件が Monge 性より緩く、適用範囲が広い |
+|| 計算量 | スライドアクセス可能性 | 実装量 | 適用条件 | 備考 |
+|---|---|---|---|---|---|
+| [分割統治 Monotone Minima 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_monotone_minima.hpp) | $O(N \log^{2} N)$ | 可 | 少ない | $g$ が局所的に Monotone | 局所的な構造への対応 (anti-Monge DAG など) を得意とする |
+| [分割統治 SMAWK 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_smawk.hpp) | $O(N \log N)$ | 通常不可 | 普通 | $g$ が局所的に TM | 局所的な構造への対応 (anti-Monge DAG など) を得意とする |
+| [noshi's 簡易 LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/simple_larsch.hpp) | $O(N \log N)$ | 可 | 普通 | $g$ 全体が TM | メリデメのバランスが良い |
+| [LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/larsch.hpp) | $O(N)$ | 通常不可 | 多い | $g$ 全体が TM |理論計算量が最良 |
+| [General Li Chao Tree](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_shortest_path_by_cht.hpp) | $O(N \log N)$ | 通常不可 | 普通 | PSC 性 | 前提条件が Monge 性より緩く、適用範囲が広い |
 
 
 

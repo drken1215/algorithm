@@ -10,7 +10,6 @@ using namespace std;
 int main() {
     int N;
     cin >> N;
-    long long INF = numeric_limits<long long>::max() / 2;
     long long M = numeric_limits<long long>::max() / (N * 3);
     vector<long long> A(N);
     for (int i = 0; i < N; ++i) cin >> A[i];
@@ -26,6 +25,7 @@ int main() {
         assert(r >= start[l]);
         return stma.get(l, r) - stmi.get(l, r);
     };
-    auto res = MongeShortestPathByCHT<long long>(N, func, start, true);
+    MongeShortestPathByCHT<long long> opt;
+    auto res = opt.solve(N, func, start, true);
     cout << res.back().first << endl;
 }

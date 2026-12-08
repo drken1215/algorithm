@@ -1,177 +1,359 @@
 #line 1 "sample.cpp"
-#define PROBLEM "https://atcoder.jp/contests/dp/tasks/dp_z"
+#define PROBLEM "https://codeforces.com/contest/319/problem/C"
 
 #include <bits/stdc++.h>
 using namespace std;
 
-#line 2 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/larsch.hpp.html"
+#line 2 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_shortest_path_by_cht.hpp.html"
 #include <cassert>
-#line 7 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/larsch.hpp.html"
+#line 4 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_shortest_path_by_cht.hpp.html"
+#include <optional>
+#include <type_traits>
+#line 7 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_shortest_path_by_cht.hpp.html"
 using namespace std;
 
-// LARSCH, in O(N)
-// vertex: 0, 1, 2, ..., N
-// f(i, j) must be triangular totally monotone
-template<class VAL, class FUNC, bool PREFER_SMALL_ID = true> 
-struct SubLARSCH {
+#line 3 "https://drken1215.github.io/algorithm/DiscreteConvexity/ConvexHullTrick/general_li_chao_tree.hpp.html"
+#include <cassert>
+using namespace std;
+
+// General Li-Chao Tree (Dynamic ver.) for Pairwise Single Crossing Functions
+template<class VAL, class FUNC, class X = long long> struct DynamicGeneralLiChaoTree {
+    struct Node {
+        int id = -1;  // function id
+        Node *left = nullptr, *right = nullptr;
+    };
+    
+    // inner values using chunk-based memory pool
+    vector<unique_ptr<Node[]>> blocks;
+    vector<FUNC> funcs;
+    Node *root = nullptr;
+    X XL, XR;
+    VAL INF = numeric_limits<VAL>::max() / 2;
+    
+    // constructors
+    explicit DynamicGeneralLiChaoTree(X xl, X xr, VAL inf = numeric_limits<VAL>::max() / 2)
+    : XL(xl), XR(xr), INF(inf) {
+        assert(xl < xr);
+    }
+
+    // basic functions
+    void reserve_functions(size_t n) {
+        funcs.reserve(n);
+    }
+    VAL eval(int id, X x) const {
+        return funcs[id](x);
+    }
+    bool better(int fid, int gid, X x) const {
+        VAL a = eval(fid, x), b = eval(gid, x);
+        return (a < b) || (a == b && fid < gid);
+    }
+    void clear() {
+        funcs.clear();
+        blocks.clear();
+        used = BLOCK;
+        root = nullptr;
+    }
+
+    // insert(f), in O(log X)
+    int insert(FUNC f) {
+        int id = (int)funcs.size();
+        funcs.push_back(std::move(f));
+        insert_at(root, XL, XR, id);
+        return id;
+    }
+
+    // insert_segment(l, r, f), in O(log^2 X)
+    int insert_segment(FUNC f, X l, X r) {
+        assert(XL <= l && l <= r && r <= XR);
+        int id = (int)funcs.size();
+        funcs.push_back(std::move(f));
+        if (l != r) insert_segment_at(root, XL, XR, l, r, id);
+        return id;
+    }
+
+    // query(x), in O(log X)
+    pair<VAL, int> query(X x) const {
+        assert(XL <= x && x < XR);
+        VAL best = INF;
+        int best_id = -1;
+        Node *p = root;
+        X left = XL, right = XR;
+        while (p) {
+            if (p->id != -1) {
+                int fid = p->id;
+                VAL y = eval(fid, x);
+                if (best_id == -1 || y < best || (y == best && fid < best_id)) {
+                    best = y, best_id = fid;
+                }
+            }
+            if (right - left == 1) break;
+            X mid = (left + right) / 2;
+            if (x < mid) p = p->left, right = mid;
+            else p = p->right, left = mid;
+        }
+        return {best, best_id};
+    }
+
 private:
-    struct RowReduce;
-    struct ColReduce;
-    struct ColMap {
-        const ColMap* parent = nullptr;
-        const vector<int> *v = nullptr;
-        int mapping(int i) const {
-            int x = (v ? (*v)[i] : i);
-            return (parent ? parent->mapping(x) : x);
+    // chunk-based node allocation
+    static constexpr int BLOCK = 4096;
+    int used = BLOCK;
+    Node *new_node() {
+        if (used == BLOCK) {
+            blocks.emplace_back(make_unique<Node[]>(BLOCK));
+            used = 0;
         }
-    };
-    struct Eval {
-        const FUNC *f = nullptr;
-        long long a = 1, b = 0;  // row = a * i + b
-        const ColMap *cm = nullptr;
-
-        // judge whether the right col is preferred
-        bool better(int i, int l, int r) const {
-            int row = int(a * i + b);
-            int x = (cm ? cm->mapping(l) : l);
-            int y = (cm ? cm->mapping(r) : r);
-            assert(x < y);
-            if (y > row) return false;
-            VAL lval = (*f)(row, x), rval = (*f)(row, y);
-            if constexpr (PREFER_SMALL_ID) return (rval < lval);
-            else return rval <= lval;
-        }
-    };
-    struct RowReduce {
-        int N;
-        Eval e;
-        int cur_row = 0, state = 0;
-        unique_ptr<ColReduce> rec;
-        RowReduce(int N_, const Eval &e_) : N(N_), e(e_) {
-            int M = N / 2;
-            if (M > 0) {
-                Eval e2 = e;
-                e2.a = e.a * 2, e2.b = e.a + e.b;
-                rec = make_unique<ColReduce>(M, e2);
-            }
-        }
-        void reset() {
-            cur_row = 0, state = 0;
-            if (rec) rec->reset();
-        }
-        int get_argmin() {
-            assert(cur_row < N);
-            int i = cur_row++;
-            if (!(i & 1)) {
-                int prev = state, next = (i + 1 == N ? N - 1 : rec->get_argmin());
-                state = next;
-                assert(prev <= next);
-                int res = prev;
-                for (int j = prev + 1; j <= next; j++) if (e.better(i, res, j)) res = j;
-                return res;
-            } else {
-                assert(state <= i);
-                if (state == i) return i;
-                return (e.better(i, state, i) ? i : state);
-            }
-        }
-    };
-    struct ColReduce {
-        int N;
-        Eval e;
-        int cur_row = 0;
-        vector<int> cols;
-        ColMap cm;
-        RowReduce rec;
-        ColReduce(int N_, const Eval &e_) 
-        : N(N_), e(e_), cols(), cm{e.cm, &cols}, rec(N_, Eval{e.f, e.a, e.b, &cm}) {
-            cols.reserve(N);
-        } 
-        void reset() {
-            cur_row = 0;
-            cols.clear();
-            rec.reset();
-        }
-        void push_col(int i, int j) {
-            while (!cols.empty()) {
-                int siz = (int)cols.size();
-                if (siz == i) break;
-                int last = cols.back();
-                if (e.better(siz - 1, last, j)) cols.pop_back();
-                else break;
-            }
-            if ((int)cols.size() < N) cols.emplace_back(j);
-        }
-        int get_argmin() {
-            assert(cur_row < N);
-            int i = cur_row++;
-            if (i == 0) {
-                cols.clear();
-                cols.emplace_back(0);
-            } else {
-                push_col(i, i * 2 - 1);
-                push_col(i, i * 2);
-            }
-            int p = rec.get_argmin();
-            assert(0 <= p && p < (int)cols.size());
-            return cols[p];
-        }
-    };
-
-    FUNC f;
-    ColMap root_cm;
-    Eval root_eval;
-    unique_ptr<RowReduce> base;
-
-public:
-    explicit SubLARSCH(int N_, const FUNC &f_) : f(f_), root_cm{nullptr, nullptr}, root_eval{&f, 1, 0, &root_cm} {
-        assert(N_ >= 0);
-        base = make_unique<RowReduce>(N_, root_eval);
+        return &blocks.back()[used++];
     }
-    SubLARSCH(const SubLARSCH &) = delete;
-    SubLARSCH &operator=(const SubLARSCH &) = delete;
-    SubLARSCH(SubLARSCH &&) = delete;
-    SubLARSCH &operator=(SubLARSCH &&) = delete;
 
-    void reset() {
-        base->reset();
+    // inner insert
+    void insert_at(Node *&p, X left, X right, int fid) {
+        Node **cur = &p;
+        while (true) {
+            if (!*cur) *cur = new_node();
+            Node *v = *cur;
+            int gid = v->id;
+            if (gid == -1) {
+                v->id = fid;
+                return;
+            }
+            bool left_better = better(fid, gid, left), right_better = better(fid, gid, right - 1);
+            if (!left_better && !right_better) return;
+            if (left_better && right_better) {
+                v->id = fid;
+                return;
+            }
+            X mid = (left + right) / 2;
+            bool mid_better = better(fid, gid, mid);
+            if (mid_better) v->id = fid, fid = gid;
+            if (left_better != mid_better) cur = &v->left, right = mid;
+            else cur = &v->right, left = mid;
+        }
     }
-    int get_argmin() {
-        return base->get_argmin();
+
+    // inner insert_segment
+    void insert_segment_at(Node *&p, X left, X right, X l, X r, int fid) {
+        if (r <= left || right <= l) return;
+        if (l <= left && right <= r) {
+            insert_at(p, left, right, fid);
+            return;
+        }
+        if (!p) p = new_node();
+        X mid = (left + right) / 2;
+        if (l < mid) insert_segment_at(p->left, left, mid, l, r, fid);
+        if (mid < r) insert_segment_at(p->right, mid, right, l, r, fid);
     }
 };
 
-// LARSCH
-// find shortest path from vertex 0 on DAG in O(N)
+// General Li-Chao Tree (Coordinate Compression ver.) for Pairwise Single Crossing Functions
+template<class VAL, class FUNC, class X = long long> struct GeneralLiChaoTree {
+    // inner values
+    int N, XL, SIZ;
+    bool compressed = true;
+    VAL INF = numeric_limits<VAL>::max() / 2;
+    vector<X> xs;
+    vector<int> ids;
+    vector<FUNC> funcs;
+
+    // constructors
+    explicit GeneralLiChaoTree(vector<X> xs_, VAL inf = numeric_limits<VAL>::max() / 2, bool sorted = true) 
+    : N((int)xs_.size()), XL(0), SIZ(1), compressed(true), INF(inf), xs(std::move(xs_)) {
+        if (!sorted) {
+            sort(xs.begin(), xs.end());
+            xs.erase(unique(xs.begin(), xs.end()), xs.end());
+        }
+        while (SIZ < N) SIZ <<= 1;
+        ids.assign(SIZ << 1, -1);
+    }
+    explicit GeneralLiChaoTree(int xl, int xr, VAL inf = numeric_limits<VAL>::max() / 2) 
+    : N(xr - xl), XL(xl), SIZ(1), compressed(false), INF(inf) {
+        assert(N >= 0);
+        while (SIZ < N) SIZ <<= 1;
+        ids.assign(SIZ << 1, -1);
+    }
+
+    // basic functions
+    void reserve_functions(size_t n) {
+        funcs.reserve(n);
+    }
+    VAL eval(int id, X x) const {
+        return funcs[id](x);
+    }
+    bool better(int fid, int gid, X x) const {
+        VAL a = eval(fid, x), b = eval(gid, x);
+        return (a < b) || (a == b && fid < gid);
+    }
+    void clear() {
+        funcs.clear();
+        fill(ids.begin(), ids.end(), -1);
+    }
+
+    // insert(f), in O(log N)
+    int insert(FUNC f) {
+        int id = (int)funcs.size();
+        funcs.push_back(std::move(f));
+        if (N) insert_at(1, 0, SIZ, id);
+        return id;
+    }
+
+    // insert_segment(f, l, r), in O(log^2 N)
+    int insert_segment(FUNC f, X l, X r) {
+        assert(l <= r);
+        int id = (int)funcs.size();
+        funcs.push_back(std::move(f));
+        if (N == 0 || l == r) return id;
+        int L = lower_bound_index(l);
+        int R = lower_bound_index(r);
+        if (L == R) return id;
+        int a = L + SIZ, b = R + SIZ;
+        while (a < b) {
+            if (a & 1) {
+                int v = a++;
+                int depth = 31 - __builtin_clz((unsigned)v);
+                int length = SIZ >> depth;
+                int left = (v - (1 << depth)) * length;
+                insert_at(v, left, left + length, id);
+            }
+            if (b & 1) {
+                int v = --b;
+                int depth = 31 - __builtin_clz((unsigned)v);
+                int length = SIZ >> depth;
+                int left = (v - (1 << depth)) * length;
+                insert_at(v, left, left + length, id);
+            }
+            a >>= 1, b >>= 1;
+        }
+        return id;
+    }
+
+    // query(x), x must be in xs, in O(log N)
+    pair<VAL, int> query(X x) const {
+        int pos = 0;
+        if (compressed) {
+            auto it = lower_bound(xs.begin(), xs.end(), x);
+            assert(it != xs.end() && *it == x);
+            pos = int(it - xs.begin());
+        } else {
+            assert(X(XL) <= x && x < X(XL + N));
+            pos = int(x - XL);
+        }
+        VAL best = INF;
+        int best_id = -1;
+        int v = pos + SIZ;
+        while (v) {
+            int fid = ids[v];
+            if (fid != -1) {
+                VAL y = eval(fid, x);
+                if (best_id == -1 || y < best || (y == best && fid < best_id)) {
+                    best = y, best_id = fid;
+                }
+            }
+            v >>= 1;
+        }
+        return {best, best_id};
+    }
+
+private:
+    // coordinate compression
+    int lower_bound_index(X x) const {
+        if (compressed) {
+            return int(std::lower_bound(xs.begin(), xs.end(), x) - xs.begin());
+        } else {
+            if (x <= X(XL)) return 0;
+            else if (x >= X(XL) + X(N)) return N;
+            else return int(x - X(XL));
+        }
+    }
+
+    // inner insert
+    void insert_at(int v, int left, int right, int fid) {
+        auto coord = [&](int i) -> X { 
+            i = min(i, N - 1);
+            return (compressed ? xs[i] : X(i) + X(XL));
+        };
+        while (true) {
+            int gid = ids[v];
+            if (gid == -1) {
+                ids[v] = fid;
+                return;
+            }
+            bool left_better = better(fid, gid, coord(left));
+            bool right_better = better(fid, gid, coord(right - 1));
+            if (!left_better && !right_better) return;
+            if (left_better && right_better) {
+                ids[v] = fid;
+                return;
+            }
+            X mid = (left + right) / 2;
+            bool mid_better = better(fid, gid, coord(mid));
+            if (mid_better) ids[v] = fid, fid = gid;
+            if (left_better != mid_better) {
+                v <<= 1;
+                right = mid;
+            } else {
+                v = v << 1 | 1;
+                left = mid;
+            }
+        }
+    }
+};
+#line 10 "https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_shortest_path_by_cht.hpp.html"
+
+// find shortest path on DAG with Pairwise Single Crossing cost, by Li Chao Tree, O(N log N)
 // vertex: 0, 1, 2, ..., N
-// f(i, j) should be Monge (Then, A(j, i) = dp[i] + f(i, j) is also Monge)
-// slide access NG
-template<class VAL, bool PREFER_SMALL_ID = true> struct LARSCH {
+// A(j, i) = dp[i] + f(i, j) must be Pairwise Single Crossing (must be in all 0 <= i, j <= N, including i >= j)
+// Attention: Even if f is Pairwise Single Crossing, A is not necessarily Pairwise Single Crossing
+// edges: (i, j), j >= start[i] (i + 1 <= start[i] <= N + 1), start is non-decreasing
+template<class VAL, bool PREFER_SMALL_ID = true> 
+struct MongeShortestPathByCHT {
     // results
     vector<VAL> dp;
     vector<int> cnt, prev;
 
     // solver
-    template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f) {
+    template<class FUNC> vector<pair<VAL, int>> 
+    solve(int N, const FUNC &f, const vector<int> &start, bool use_segment_insertion = true) {
         assert(N >= 0);
+        assert((int)start.size() == N);
+        for (int i = 0; i < N; i++) {
+            assert(i + 1 <= start[i] && start[i] <= N + 1);
+            if (i > 0) assert(start[i - 1] <= start[i]);
+        }
+        vector<pair<VAL, int>> res(N + 1, {VAL(0), -1});
+        auto make_func = [&](int i) {
+            return [&, i](long long j) -> VAL { return res[i].first + f(i, j); };
+        };
+        GeneralLiChaoTree<VAL, decltype(make_func(0))> cht(1, N + 1, numeric_limits<VAL>::max() / 2);
+        int i = 0;
+        for (int j = 1; j <= N; j++) {
+            while (i < N && j >= start[i]) {
+                if (use_segment_insertion) {
+                    // 挿入する関数群が j >= start[i] の領域でのみ PSC であるとき、use_segment_insertion = true にする
+                    cht.insert_segment(make_func(i), start[i], N + 1);
+                } else {
+                    // 挿入する関数群が全ての i, j に対して PSC であるとき、use_segment_insertion = false にする
+                    cht.insert(make_func(i));
+                }
+                i++;
+            }
+            res[j] = cht.query(j);
+        };
+
         dp.assign(N + 1, VAL(0));
         cnt.assign(N + 1, 0);
         prev.assign(N + 1, -1);
-        vector<pair<VAL, int>> res(N + 1, {VAL(0), -1});
-        auto f2 = [&](int i, int j) -> VAL {
-            assert(0 <= j && j <= i && i < N);
-            return dp[j] + f(j, i + 1);
-        };
-        SubLARSCH<VAL, decltype(f2), PREFER_SMALL_ID> lar(N, f2);
         for (int r = 1; r <= N; r++) {
-            int l = lar.get_argmin();
-            assert(0 <= l && l < r);
-            dp[r] = dp[l] + f(l, r);
-            prev[r] = l;
-            cnt[r] = cnt[l] + 1;
-            res[r] = {dp[r], prev[r]};
+            dp[r] = res[r].first;
+            prev[r] = res[r].second;
+            if (prev[r] != -1) cnt[r] = cnt[prev[r]] + 1;
         }
         return res;
+    }
+    template<class FUNC> vector<pair<VAL, int>>
+    solve(int N, const FUNC &f, bool use_segment_insertion = true) {
+        vector<int> start(N);
+        iota(start.begin(), start.end(), 1);
+        return solve(N, f, start, use_segment_insertion);
     }
 
     // reconstruct the shortest path
@@ -191,22 +373,22 @@ template<class VAL, bool PREFER_SMALL_ID = true> struct LARSCH {
 };
 #line 7 "sample.cpp"
 
-// AtCoder EDPC Z - Frog 3
+// Codeforces Round 189 (Div. 1) C. Kalila and Dimna in the Logging Industry
 /*
-    H は単調増加数列
-    chmin(dp[j], dp[i] + (H[j] - H[i])^2 + C)
-    i -> j のコスト：(H[j] - H[i])^2 ...... 差の凸関数は Monge
+    A: 単調増加, B: 単調減少, ともに長さ N
+    i -> j のコストが、B[i] × A[j] で与えられる ..... 単調増加 × 単調減少は Monge
     スタート: 0, ゴール: N-1
 */
 int main() {
-    long long N, C;
-    cin >> N >> C;
-    vector<long long> H(N);
-    for (long long i = 0; i < N; i++) cin >> H[i];
+    long long N;
+    cin >> N;
+    vector<long long> A(N), B(N);
+    for (int i = 0; i < N; i++) cin >> A[i];
+    for (int i = 0; i < N; i++) cin >> B[i];
     auto func = [&](int i, int j) -> long long {
-        return (H[j] - H[i]) * (H[j] - H[i]) + C;
+        return B[i] * A[j];
     };
-    LARSCH<long long> opt;
+    MongeShortestPathByCHT<long long> opt;
     auto res = opt.solve(N-1, func);
     cout << res[N-1].first << endl;
 }

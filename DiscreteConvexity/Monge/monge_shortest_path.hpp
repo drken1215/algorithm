@@ -7,12 +7,12 @@ using namespace std;
 #include "larsch.hpp"
 #include "dd_monotone_minima.hpp"
 #include "dd_smawk.hpp"
+#include "monge_shortest_path_by_cht.hpp"
 
 // Monge Shortest Path Wrapper
 // vertex: 0, 1, 2, ..., N
 // f(i, j) must be Monge (Then, A(j, i) = dp[i] + f(i, j) is also Monge)
-template<class VAL, bool PREFER_SMALL_ID = true>
-struct MongeShortestPath {
+template<class VAL> struct MongeShortestPath {
     // results
     vector<VAL> dp;
     vector<int> cnt, prev;
@@ -21,19 +21,23 @@ struct MongeShortestPath {
     template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f, const string solver = "simple_larsch") {
         vector<pair<VAL, int>> res(N + 1);
         if (solver == "simple_larsch") {
-            SimpleLARSCH<VAL, PREFER_SMALL_ID> opt;
+            SimpleLARSCH<VAL> opt;
             res = opt.solve(N, f);
             dp = opt.dp, cnt = opt.cnt, prev = opt.prev;
         } else if (solver == "larsch") {
-            LARSCH<VAL, PREFER_SMALL_ID> opt;
+            LARSCH<VAL> opt;
             res = opt.solve(N, f);
             dp = opt.dp, cnt = opt.cnt, prev = opt.prev;
         } else if (solver == "monotone") {
-            DDMonotoneMinima<VAL, PREFER_SMALL_ID> opt;
+            DDMonotoneMinima<VAL> opt;
             res = opt.solve(N, f);
             dp = opt.dp, cnt = opt.cnt, prev = opt.prev;
         } else if (solver == "smawk") {
-            DDSMAWK<VAL, PREFER_SMALL_ID> opt;
+            DDSMAWK<VAL> opt;
+            res = opt.solve(N, f);
+            dp = opt.dp, cnt = opt.cnt, prev = opt.prev;
+        } else if (solver == "cht") {
+            MongeShortestPathByCHT<VAL> opt;
             res = opt.solve(N, f);
             dp = opt.dp, cnt = opt.cnt, prev = opt.prev;
         } else {
@@ -48,11 +52,11 @@ struct MongeShortestPath {
     (int N, const STATE &ini, const ADD &add, const DEL &del, const GETCOST &get, const string solver = "simple_larsch") {
         vector<pair<VAL, int>> res;
         if (solver == "simple_larsch") {
-            SimpleLARSCH<VAL, PREFER_SMALL_ID> opt;
+            SimpleLARSCH<VAL> opt;
             res = opt.solve(N, ini, add, del, get);
             dp = opt.dp, cnt = opt.cnt, prev = opt.prev;
         } else if (solver == "monotone") {
-            DDMonotoneMinima<VAL, PREFER_SMALL_ID> opt;
+            DDMonotoneMinima<VAL> opt;
             STATE st = ini;
             int left = 0, right = 0;
             auto f = [&](int i, int j) -> long long {

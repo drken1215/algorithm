@@ -13,7 +13,8 @@ void solve() {
     long long X, A;
     cin >> X >> A;
     auto func = [&](long long i, long long j) -> long long { return (j - i) * (j - i) + X; };
-    auto res = MongeShortestPathByCHT<long long>(A, func);
+    MongeShortestPathByCHT<long long> opt;
+    auto res = opt.solve(A, func);
     cout << res.back().first << endl;
 }
 

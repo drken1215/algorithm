@@ -31,6 +31,7 @@ int main() {
     
     vector<int> start(N);
     for (int i = 0; i < N; i++) start[i] = i + 2;  // 辺 (i, i + 1) は禁止
-    auto res = MongeShortestPathByCHT<long long>(N, func, start);
+    MongeShortestPathByCHT<long long> opt;
+    auto res = opt.solve(N, func, start);
     cout << res.back().first << endl;
 }

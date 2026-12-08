@@ -24,6 +24,7 @@ int main() {
         long long dx = abs(A[j-1] - X[i]), dy = abs(Y[i]);
         return dx * dx * dx + dy * dy * dy;
     };
-    auto res = MongeShortestPathByCHT<long long>(N, func);
+    MongeShortestPathByCHT<long long> opt;
+    auto res = opt.solve(N, func);
     cout << res[N].first << endl;
 }
