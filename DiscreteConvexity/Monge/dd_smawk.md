@@ -29,7 +29,15 @@ DP が
 - `f(i, j)` が Totally Monotone であっても、`g(j, i) = dp[i] + f(i, j)` が Totally Monotone であるとは限らない
 - `f(i, j)` が Monge であるとき、`g(j, i) = dp[i] + f(i, j)` も Monge である
 
-上記のことから、**`f` の Monge 性が、分割統治 SMAWK 法についての「事実上の適用条件」**だといえる
+上記のことから、**`f` の Monge 性は、分割統治 SMAWK 法を適用できる十分条件**だといえる。ただし、`f` が Monge である場合には、分割統治 SMAWK 法よりも利のある noshi's 簡易 LASRCH 法が使える。
+
+|観点|分割統治 SMAWK 法|noshi's 簡易 LARSCH 法|
+|---|---|---|
+|計算量| $O(N \log N)$ | $O(N \log N)$ |
+|スライドアクセス| 通常できない | できる |
+|実装量| 多い | 少ない |
+
+そのため、分割統治 SMAWK 法の出番は、anti-Monge 性を扱いたい (各長方形部分行列は左右反転すると Totally Monotone 性を満たす) ような場面に限られる印象である。
 
 
 ## 仕様
@@ -118,3 +126,4 @@ int main() {
 - tatyam: [Monge の手引き書](https://speakerdeck.com/tatyam_prime/monge-noshou-yin-shu)
 - 週刊 spaghetti_source: [Totally Monotone Matrix Searching (SMAWK algorithm)](https://topcoder-g-hatena-ne-jp.jag-icpc.org/spaghetti_source/20120923/1348327542.html)
 - tmaehara: [動的計画法高速化テクニック（オフライン・オンライン変換）](https://qiita.com/tmaehara/items/0687af2cfb807cde7860)
+- noshi：[簡易版 LARSCH Algorithm](https://noshi91.hatenablog.com/entry/2023/02/18/005856)

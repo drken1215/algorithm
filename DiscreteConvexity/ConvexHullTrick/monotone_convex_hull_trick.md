@@ -62,7 +62,13 @@ struct MonotoneConvexHullTrick;
     - $x$ がクエリ呼び出し順について単調増加 (単調非減少) であることを課す
 
 
-### 応用
+## 注意事項
+
+- `query_monotone(x)` は、関数内部で**破壊的な変更を行なっている**。一度この操作を行った後は、**その座標より小さい座標に対する取得クエリを行ってはならない**
+- 空間計算量は $O(N)$ である
+
+
+## 応用
 本アルゴリズムは、Monge 単一始点最短路問題を解くのに使用できることがある。その際には `PREFER_SMALL_ID` の値や、DP の向きを適切に設定することによって、下表に示すバリエーションに対応できる。
 
 |DP の方向|`PREFER_SMALL_ID = true`|`PREFER_SMALL_ID = false`|
@@ -74,12 +80,6 @@ struct MonotoneConvexHullTrick;
 
 - [EDPC Z - Frog 3 において、コスト最小な経路のうち辞書順最小のものを求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp)
 - [EDPC Z - Frog 3 において、コスト最小な経路についての、辺数の最小値と最大値を求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_find_range_edge_num.test.cpp)
-
-
-### 注意事項
-
-- `query_monotone(x)` は、関数内部で**破壊的な変更を行なっている**。一度この操作を行った後は、**その座標より小さい座標に対する取得クエリを行ってはならない**
-- 空間計算量は $O(N)$ である
 
 
 ## 使用例

@@ -4,81 +4,113 @@ documentation_of: ./simple_larsch.hpp
 ---
 
 ## 概要
+noshi's 簡易 LARSCH 法 (計算量 $O(N \log N)$) は、LARSCH 法 (計算量 $O(N)$) から "Reduce" Step を省いたものである。LARSCH 法と比較すると、計算量がやや悪化する代わりに、実装量を大幅に抑えることができ、辺コストへのスライドアクセスも可能なものとなっている。
+
 DP が
 
-`dp[j] = min_{i < j} (dp[i] + func(i, j))`
+`dp[j] = min_{i < j} (dp[i] + f(i, j))`
 
-の形で表されるとする。ここで、`func(i, j)` が Monge であるとき、
+の形で表されるときに、`dp[0] = 0` として `dp[N]` の値を求めたいとする。ここで、
 
-`g(j, i) = dp[i] + func(i, j)` 
+`g(j, i) = dp[i] + f(i, j)` 
 
-も Monge であり、上記の DP は、noshi's 簡易 LARSCH 法を用いて $O(N \log N)$ の計算量で実行できる。
+とする。
+
+$f$ が Monge であるとき、$g$ も Monge であり、[noshi's 簡易 LARSCH 法](https://noshi91.hatenablog.com/entry/2023/02/18/005856)を用いて $O(N \log N)$ の計算量で DP テーブルを求めることができる。
+
+なお、上記の DP は、次の DAG 上で頂点 0 を始点とする単一始点最短路問題を解くものともみなせる。
+
+- 頂点：$0, 1, 2, \dots, N$ の $N+1$ 個
+- 辺：$0 \le i < j \le N$ となる $i, j$ に対して、重み $f(i, j)$ の有向辺 $(i, j)$ が張られている
 
 
-### LARSCH 法との比較
-上記の DP は、`func(i, j)`が Monge であるとき、LARSCH 法によって $O(N)$ の計算量でも実行できることが知られているが、これは大変複雑である。
-noshi's 簡易 LARSCH 法は、LARSCH 法から "Reduce" Step を抜いたものである。
+### 他の方法との比較
+Monge 単一始点最短路問題について、いくつかの解法を比較する。noshi's 簡易 LARSCH 法はメリット・デメリットのバランスが良く、現競プロ界隈ではデファクトスタンダード解法として定着している。
 
-- LARSCH 法
-  - メリット
-    - 計算量が $O(N)$ とよい
-  - デメリット
-    - 実装が複雑
-    - 辺コスト `f(i, j)` がスライドアクセスによってのみ高速に計算できる場合に対応できない
-- noshi's 簡易 LARSCH 法
-  - メリット
-    - 実装が簡単
-    - 辺コスト `f(i, j)` がスライドアクセスによってのみ高速に計算できる場合にも対応できる
-  - デメリット
-    - 計算量が $O(N \log N)$ と、LARSCH 法と比較すると若干悪い
+
+|| 計算量 | スライドアクセス可能性 | 実装量 | 備考 |
+|---|---|---|---|---|
+| [分割統治 Monotone Minima 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_monotone_minima.hpp) | $O(N \log^{2} N)$ | 可 | 少ない | 定義域の特殊な anti-Monge 単一始点最短路問題に使える可能性あり |
+| [分割統治 SMAWK 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_smawk.hpp) | $O(N \log N)$ | 通常不可 | 普通 | 定義域の特殊な anti-Monge 単一始点最短路問題に使える可能性あり |
+| [noshi's 簡易 LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/simple_larsch.hpp) | $O(N \log N)$ | 可 | 普通 | メリデメのバランスが良い |
+| [LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/larsch.hpp) | $O(N)$ | 通常不可 | 多い | 最速 |
+| [General Li Chao Tree](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_shortest_path_by_cht.hpp) | $O(N \log N)$ | 通常不可 | 普通 | 前提条件が Monge 性より緩く、適用範囲が広い |
+
 
 
 ## 仕様
 
 ```cpp
-template<class VAL> struct SimpleLARSCH;
+template<class VAL, bool PREFER_SMALL_ID = true> 
+struct SimpleLARSCH;
 ```
 
-構造体 `SimpleLARSCH<VAL>` を宣言して、関数 `solve(N, f)` を適用する。
+### テンプレート引数
 
-- 関数 `solve()` の返り値: 受け取る変数を `res` として
-  - `res[v].first`: 頂点 $0$ から頂点 $v$ への最短路の重み
-  - `res[v].second`: 頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
-- また、構造体のメンバ変数にも結果が格納される
-  - `dp[v]`: 頂点 $0$ から頂点 $v$ への最短路の重み
-  - `cnt[v]`: 頂点 $0$ から頂点 $v$ への最短路に含まれる辺の本数
-  - `prev[v]`: 頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
-- メンバ関数 `reconstruct()` を呼ぶことで、頂点 $0$ から頂点 $N$ への最短路が復元される
+- `VAL`：辺コストの型
+- `PREFER_SMALL_ID`：内部の Monotone Minima 法において、最小値 (最適値) を達成する列のうち、最左のものを返すかどうか
+  - デフォルトでは `true`
+  - `false` のときは、最小値 (最適値) を達成する列のうち、最右のものを返す
 
 
-### ランダムアクセス版
+### ランダムアクセス版の関数 `solve(N, f)`
 
 ```cpp
-template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f, bool minimize_cnt = true)
+template<class FUNC> vector<pair<VAL, int>>
+solve(int N, const FUNC &f)
 ```
 
-- 整数 `N`: 頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
-- 関数 `f(l, r)`: 辺 $(l, r)$ のコストを返す関数
+- 整数 `N`：頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
+- 関数 `f(l, r)`：辺 $(l, r)$ のコストを返す関数
+- 返り値：受け取る変数を `res` として
+  - `res[v].first`：頂点 $0$ から頂点 $v$ への最短路の重み
+  - `res[v].second`：頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
+- また、構造体のメンバ変数にも結果が格納される
+  - `dp[v]`：頂点 $0$ から頂点 $v$ への最短路の重み
+  - `cnt[v]`：頂点 $0$ から頂点 $v$ への最短路に含まれる辺の本数 (`reconstruct(v)` で復元されるものについて)
+  - `prev[v]`：頂点 $0$ から頂点 $v$ への最短路において、$v$ に至る直前の頂点の番号 (存在しない場合は -1)
+- その後、メンバ関数 `reconstruct(v)` を呼ぶことで、頂点 $0$ から頂点 $v$ への最短路が復元される
 
 
-### スライドアクセス版
+### スライドアクセス版の関数 `solve(N, ini, add, del, get)`
 
 ```cpp
 template<class STATE, class ADD, class DEL, class GETCOST> vector<pair<VAL, int>> solve
 (int N, const STATE &ini, const ADD &add, const DEL &del, const GETCOST &get, bool minimize_cnt = true)
 ```
 
-- テンプレート型 `STATE`: 辺 $(l, r)$ に対応する区間 $[l, r)$ についての情報をまとめた構造体の型
-- 整数 `N`: 頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
-- `STATE` 型変数 `ini`: 幅のない区間に対応する値
-- 関数 `add(st, i)`: 辺 $(l, r)$ のコストが、区間 $[l, r)$ についての値に対応するとして、区間に index $i$ の分を追加するときの `STATE` 型変数 `st` の変化を記述する関数
-- 関数 `del(st, i)`: 辺 $(l, r)$ のコストが、区間 $[l, r)$ についての値に対応するとして、区間から index $i$ の分を削除するときの `STATE` 型変数 `st` の変化を記述する関数
-- 関数 `get(st)`: 辺 $(l, r)$ のコストが、区間 $[l, r)$ についての値に対応するとして、区間の情報を表す `STATE` 型変数 `st` から辺コスト $f(l, r)$ を得るための関数
+- テンプレート型 `STATE`：辺 $(l, r)$ に対応する区間 $[l, r)$ についての情報をまとめた構造体の型
+- 整数 `N`：頂点番号が $0, 1, 2, \dots, N$ であるとする (頂点数は $N + 1$)
+- `STATE` 型変数 `ini`：幅のない区間に対応する値
+- 関数 `add(st, i)`：辺 $(l, r)$ のコストが、区間 $[l, r)$ についての値に対応するとして、区間に index $i$ の分を追加するときの `STATE` 型変数 `st` の変化を記述する関数
+- 関数 `del(st, i)`：辺 $(l, r)$ のコストが、区間 $[l, r)$ についての値に対応するとして、区間から index $i$ の分を削除するときの `STATE` 型変数 `st` の変化を記述する関数
+- 関数 `get(st)`:辺 $(l, r)$ のコストが、区間 $[l, r)$ についての値に対応するとして、区間の情報を表す `STATE` 型変数 `st` から辺コスト $f(l, r)$ を得るための関数
+- 返り値や、メンバ変数に格納される結果については、ランダムアクセス版と同様
 
 
-区間ウィンドウ $[l, r)$ についての情報をまとめた構造体 `STATE` が必要になるのは、
+呼び出し時には、空区間に対応する状態に初期化しておく。また、終了時に管理区間が空区間に戻っていることは保証しない。
+
+なお、区間ウィンドウ $[l, r)$ についての情報をまとめた構造体 `STATE` が必要になるのは、
 noshi's 簡易 LARSCH 法の内部では、2 つのウィンドウを管理するためである。
 内部で 2 つのウィンドウに対応する情報を複製して管理している。
+
+
+
+## 応用
+一般に、最短路は複数考えられることがある。頂点 $0$ を始点とする最短路のうち、辺数を最小化・最大化したり、経路内の頂点列の辞書順を最小化・最大化したりする問題を考える。
+
+辺コスト関数 $f$ が Monge である場合には、`PREFER_SMALL_ID` の値や、DP の向きを適切に設定することによって、下表に示すバリエーションに対応できる。
+
+|DP の方向|`PREFER_SMALL_ID = true`|`PREFER_SMALL_ID = false`|
+|---|---|---|
+|順方向|辺数最小|辺数最大|
+|逆方向|辺数最小・辞書順最大|辺数最大・辞書順最小|
+
+具体的な実現方法については、以下を参照。
+
+- [EDPC Z - Frog 3 において、コスト最小な経路のうち辞書順最小のものを求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp)
+- [EDPC Z - Frog 3 において、コスト最小な経路についての、辺数の最小値と最大値を求める](https://drken1215.github.io/algorithm/tests/MyTests/EDPC_Z_find_range_edge_num.test.cpp)
+
 
 
 ## 問題例
@@ -89,5 +121,5 @@ noshi's 簡易 LARSCH 法の内部では、2 つのウィンドウを管理す�
 
 ## 参考文献
 
-- tatyam: [Monge の手引き書](https://speakerdeck.com/tatyam_prime/monge-noshou-yin-shu)
-- noshi: [簡易版 LARSCH Algorithm](https://noshi91.hatenablog.com/entry/2023/02/18/005856)
+- tatyam：[Monge の手引き書](https://speakerdeck.com/tatyam_prime/monge-noshou-yin-shu)
+- noshi：[簡易版 LARSCH Algorithm](https://noshi91.hatenablog.com/entry/2023/02/18/005856)

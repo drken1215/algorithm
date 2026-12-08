@@ -8,7 +8,8 @@ using namespace std;
 // vertex: 0, 1, 2, ..., N
 // f(i, j) must be Monge (Then, A(j, i) = dp[i] + f(i, j) is also Monge)
 // slide access OK
-template<class VAL> struct SimpleLARSCH {
+template<class VAL, bool PREFER_SMALL_ID = true> 
+struct SimpleLARSCH {
     VAL INF = numeric_limits<VAL>::max() / 2;
     int CNT_INF = numeric_limits<int>::max() / 2;
 
