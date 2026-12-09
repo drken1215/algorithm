@@ -15,14 +15,14 @@ template<
 > 
 struct AlienDP {
     // inner values
-    MongeShortestPath<VAL> msp;
+    MongeShortestPath<VAL, SOLVER> msp;
     AlienTrick<VAL> at;
 
     // solver (random access ver.)
-    template<class FUNC> pair<VAL, VAL> solve(int N, const FUNC &f, int D, const string &solver = "simple_larsch") {
+    template<class FUNC> pair<VAL, VAL> solve(int N, const FUNC &f, int D) {
         auto lag = [&](VAL lambda) -> pair<VAL, VAL> {
             auto fg = [&](int i, int j) -> VAL { return f(i, j) + lambda; };
-            vector<pair<VAL, int>> obj = msp.solve(N, fg, solver);
+            vector<pair<VAL, int>> obj = msp.solve(N, fg);
             auto cnt = msp.cnt[N];
             auto res = obj.back().first - lambda * cnt;
             return {res, cnt};
@@ -31,11 +31,11 @@ struct AlienDP {
     }
 
     // solver (slide access ver.)
-    template<class STATE, class ADD, class DEL, class GETCOST> pair<VAL, int> solve
-    (int N, const STATE &ini, const ADD &add, const DEL &del, const GETCOST &get, int D, const string &solver = "simple_larsch") {
+    template<class STATE, class ADD, class DEL, class GETCOST> 
+    pair<VAL, int> solve(int N, const STATE &ini, const ADD &add, const DEL &del, const GETCOST &get, int D) {
         auto lag = [&](VAL lambda) -> pair<VAL, VAL> {
             auto get_lag = [&](STATE &st) -> VAL { return get(st) + lambda; };
-            vector<pair<VAL, int>> obj = msp.solve(N, ini, add, del, get_lag, solver);
+            vector<pair<VAL, int>> obj = msp.solve(N, ini, add, del, get_lag);
             auto cnt = msp.cnt[N];
             auto res = obj.back().first - lambda * cnt;
             return {res, cnt};

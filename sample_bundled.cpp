@@ -1,5 +1,5 @@
 #line 1 "sample.cpp"
-#define PROBLEM "https://codeforces.com/contest/868/problem/F"
+#define PROBLEM "https://atcoder.jp/contests/abc218/tasks/abc218_h"
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -950,7 +950,7 @@ struct MongeShortestPath {
     vector<VAL> dp;
     vector<int> cnt, prev;
 
-    // solver (random access ver.)
+    // solver (random access ver.), Monge なら辺数最小の最短路が求まる
     template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f) {
         SOLVER<VAL, true> opt;
         auto res = opt.solve(N, f);
@@ -958,7 +958,7 @@ struct MongeShortestPath {
         return res;
     }
 
-    // solver (slide access ver.)
+    // solver (slide access ver.), Monge なら辺数最小の最短路が求まる
     template<class STATE, class ADD, class DEL, class GETCOST> 
     vector<pair<VAL, int>> solve(int N, const STATE &ini, const ADD &add, const DEL &del, const GETCOST &get) {
         SOLVER<VAL, true> opt;
@@ -982,9 +982,9 @@ struct MongeShortestPath {
         return path;
     }
 
-    // find the lexicographically smallest shortest path
+    // find the lexicographically smallest / largest shortest path
     template<class FUNC>
-    vector<int> find_path(int N, const FUNC &f, bool lex_min = true) const {
+    vector<int> find_lex_opt_path(int N, const FUNC &f, bool lex_min = true) const {
         auto rev_f = [&](int i, int j) -> VAL { return f(N - j, N - i); };
         if (lex_min) {
             SOLVER<VAL, false> opt;
@@ -997,7 +997,7 @@ struct MongeShortestPath {
         }
     }
     template<class STATE, class ADD, class DEL, class GETCOST>
-    vector<int> find_path(int N, const STATE &ini, const ADD &add, const DEL &del, const GETCOST &get,
+    vector<int> find_lex_opt_path(int N, const STATE &ini, const ADD &add, const DEL &del, const GETCOST &get,
     bool lex_min = true) {
         auto rev_add = [&](STATE &st, int i) { add(st, N - 1 - i); };
         auto rev_del = [&](STATE &st, int i) { del(st, N - 1 - i); };
@@ -1009,6 +1009,33 @@ struct MongeShortestPath {
             SOLVER<VAL, true> opt;
             inner_slide_solve(opt, N, ini, rev_add, rev_del, get);
             return reverse_path(N, opt.reconstruct());
+        }
+    }
+
+    // find the min-cnt and max-cnt
+    template<class FUNC>
+    pair<VAL, int> find_opt_num(int N, const FUNC &f, bool cnt_min = true) const {
+        if (cnt_min) {
+            SOLVER<VAL, true> opt;
+            opt.solve(N, f);
+            return {opt.dp[N], opt.cnt[N]};
+        } else {
+            SOLVER<VAL, false> opt;
+            opt.solve(N, f);
+            return {opt.dp[N], opt.cnt[N]};
+        }
+    }
+    template<class STATE, class ADD, class DEL, class GETCOST>
+    pair<VAL, int> find_opt_num(int N, const STATE &ini, const ADD &add, const DEL &del, const GETCOST &get,
+    bool cnt_min = true) {
+        if (cnt_min) {
+            SOLVER<VAL, true> opt;
+            inner_slide_solve(opt, N, ini, add, del, get);
+            return {opt.dp[N], opt.cnt[N]};
+        } else {
+            SOLVER<VAL, false> opt;
+            inner_slide_solve(opt, N, ini, add, del, get);
+            return {opt.dp[N], opt.cnt[N]};
         }
     }
 
@@ -1032,8 +1059,8 @@ private:
     vector<pair<VAL, int>> inner_slide_solve(
         OPT &opt, int N, const STATE &ini, const ADD &add, const DEL &del, const GETCOST &get
     ) {
-        if constexpr (requires {opt.solve(N, ini, add, get, del);}) {
-            return opt.solve(N, ini, add, get, del);  // simple LARSCH
+        if constexpr (requires {opt.solve(N, ini, add, del, get);}) {
+            return opt.solve(N, ini, add, del, get);  // simple LARSCH
         } else {
             STATE st = ini;
             auto add2 = [&](int i) { add(st, i); };
@@ -1158,16 +1185,20 @@ template<class VAL> struct AlienTrick {
 // Alien DP
 // find the d-edges shortest path from vertex 0 on DAG by Lagrange relaxation
 // vertex: 0, 1, 2, ..., N, f(i, j) must be Monge
-template<class VAL> struct AlienDP {
+template<
+    class VAL,
+    template<class, bool> class SOLVER = SimpleLARSCH
+> 
+struct AlienDP {
     // inner values
-    MongeShortestPath<VAL> msp;
+    MongeShortestPath<VAL, SOLVER> msp;
     AlienTrick<VAL> at;
 
     // solver (random access ver.)
-    template<class FUNC> pair<VAL, VAL> solve(int N, const FUNC &f, int D, const string &solver = "simple_larsch") {
+    template<class FUNC> pair<VAL, VAL> solve(int N, const FUNC &f, int D) {
         auto lag = [&](VAL lambda) -> pair<VAL, VAL> {
             auto fg = [&](int i, int j) -> VAL { return f(i, j) + lambda; };
-            vector<pair<VAL, int>> obj = msp.solve(N, fg, solver);
+            vector<pair<VAL, int>> obj = msp.solve(N, fg);
             auto cnt = msp.cnt[N];
             auto res = obj.back().first - lambda * cnt;
             return {res, cnt};
@@ -1176,11 +1207,11 @@ template<class VAL> struct AlienDP {
     }
 
     // solver (slide access ver.)
-    template<class STATE, class ADD, class DEL, class GETCOST> pair<VAL, int> solve
-    (int N, const STATE &ini, const ADD &add, const DEL &del, const GETCOST &get, int D, const string &solver = "simple_larsch") {
+    template<class STATE, class ADD, class DEL, class GETCOST> 
+    pair<VAL, int> solve(int N, const STATE &ini, const ADD &add, const DEL &del, const GETCOST &get, int D) {
         auto lag = [&](VAL lambda) -> pair<VAL, VAL> {
             auto get_lag = [&](STATE &st) -> VAL { return get(st) + lambda; };
-            vector<pair<VAL, int>> obj = msp.solve(N, ini, add, del, get_lag, solver);
+            vector<pair<VAL, int>> obj = msp.solve(N, ini, add, del, get_lag);
             auto cnt = msp.cnt[N];
             auto res = obj.back().first - lambda * cnt;
             return {res, cnt};
@@ -1208,30 +1239,19 @@ template<class VAL> struct AlienDP {
 #line 7 "sample.cpp"
 
 int main() {
-    long long N, K;
-    cin >> N >> K;
-    vector<long long> A(N);
-    for (int i = 0; i < N; i++) cin >> A[i];
-
-    struct STATE {
-        vector<long long> nums;
-        long long cost;
-        STATE(int N) : nums(N + 1, 0), cost(0) {}
+    long long N, R;
+    cin >> N >> R;
+    vector<long long> A(N - 1);
+    for (int i = 0; i < N - 1; i++) cin >> A[i];
+    auto cost = [&](int i, int j) -> long long {
+        if (j - i <= 1) return 0;
+        if (i == 0) return -A[j - 2];
+        else return -A[i - 1] - A[j - 2];
     };
-    STATE ini(N);
-    auto add = [&](STATE &st, int i) -> void {
-        st.cost += st.nums[A[i]];
-        st.nums[A[i]]++;
-    };
-    auto del = [&](STATE &st, int i) -> void {
-        st.nums[A[i]]--;
-        st.cost -= st.nums[A[i]];
-    };
-    auto get = [&](STATE &st) -> long long {
-        return st.cost;
-    };
-
-    AlienDP<long long> adp;
-    auto res = adp.solve(N, ini, add, del, get, K, "simple_larsch");  // we should use slide access
-    cout << res.first << endl;
+    AlienDP<long long> ad;
+    //ad.debug(N, cost);
+    auto [resR, cntR] = ad.solve(N, cost, R);
+    auto [resB, cntB] = ad.solve(N, cost, N - R);
+    auto res = max(-resR, -resB);
+    cout << res << endl;
 }

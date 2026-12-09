@@ -131,8 +131,8 @@ private:
     vector<pair<VAL, int>> inner_slide_solve(
         OPT &opt, int N, const STATE &ini, const ADD &add, const DEL &del, const GETCOST &get
     ) {
-        if constexpr (requires {opt.solve(N, ini, add, get, del);}) {
-            return opt.solve(N, ini, add, get, del);  // simple LARSCH
+        if constexpr (requires {opt.solve(N, ini, add, del, get);}) {
+            return opt.solve(N, ini, add, del, get);  // simple LARSCH
         } else {
             STATE st = ini;
             auto add2 = [&](int i) { add(st, i); };

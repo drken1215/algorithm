@@ -30,6 +30,6 @@ int main() {
     };
 
     AlienDP<long long> adp;
-    auto res = adp.solve(N, ini, add, del, get, K, "simple_larsch");  // we should use slide access
+    auto res = adp.solve(N, ini, add, del, get, K);  // we should use slide access
     cout << res.first << endl;
 }
