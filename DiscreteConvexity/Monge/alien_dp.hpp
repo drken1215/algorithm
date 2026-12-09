@@ -32,7 +32,7 @@ struct AlienDP {
 
     // solver (slide access ver.)
     template<class STATE, class ADD, class DEL, class GETCOST> 
-    pair<VAL, int> solve(int N, const STATE &ini, const ADD &add, const DEL &del, const GETCOST &get, int D) {
+    pair<VAL, VAL> solve(int N, const STATE &ini, const ADD &add, const DEL &del, const GETCOST &get, int D) {
         auto lag = [&](VAL lambda) -> pair<VAL, VAL> {
             auto get_lag = [&](STATE &st) -> VAL { return get(st) + lambda; };
             vector<pair<VAL, int>> obj = msp.solve(N, ini, add, del, get_lag);

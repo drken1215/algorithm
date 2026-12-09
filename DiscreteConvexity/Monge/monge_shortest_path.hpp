@@ -76,11 +76,11 @@ struct MongeShortestPath {
         if (lex_min) {
             SOLVER<VAL, false> opt;
             inner_slide_solve(opt, N, ini, rev_add, rev_del, get);
-            return reverse_path(N, opt.reconstruct());
+            return inner_reverse(N, opt.reconstruct());
         } else {
             SOLVER<VAL, true> opt;
             inner_slide_solve(opt, N, ini, rev_add, rev_del, get);
-            return reverse_path(N, opt.reconstruct());
+            return inner_reverse(N, opt.reconstruct());
         }
     }
 
