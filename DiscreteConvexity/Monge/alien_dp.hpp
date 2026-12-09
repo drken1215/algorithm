@@ -9,7 +9,11 @@ using namespace std;
 // Alien DP
 // find the d-edges shortest path from vertex 0 on DAG by Lagrange relaxation
 // vertex: 0, 1, 2, ..., N, f(i, j) must be Monge
-template<class VAL> struct AlienDP {
+template<
+    class VAL,
+    template<class, bool> class SOLVER = SimpleLARSCH
+> 
+struct AlienDP {
     // inner values
     MongeShortestPath<VAL> msp;
     AlienTrick<VAL> at;

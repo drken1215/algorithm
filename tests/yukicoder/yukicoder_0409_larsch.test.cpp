@@ -5,7 +5,7 @@ using namespace std;
 
 #include "macro.hpp"
 #include "stl_container_stream.hpp"
-#include "monge_shortest_path.hpp"
+#include "larsch.hpp"
 
 int main() {
     ll N, A, B, W;
@@ -16,8 +16,8 @@ int main() {
         ll len = j - i;
         return D[j-1] - A * (len - 1) + B * len * (len - 1) / 2;
     };
-    MongeShortestPath<ll> opt;
-    auto x = opt.solve(N, func, "larsch");
+    LARSCH<ll> opt;
+    auto x = opt.solve(N, func);
     ll res = x.back().first + W;
     REP(i, N+1) {
         ll w = x[i].first - A * (N - i) + B * (N - i) * (N - i + 1) / 2 + W;

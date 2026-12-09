@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-#include "monge_shortest_path.hpp"
+#include "simple_larsch.hpp"
 
 /*
     dp[j] = min_{j < i} (dp[i] + func(i, j))
@@ -13,7 +13,7 @@ void solve() {
     long long X, A;
     cin >> X >> A;
     auto func = [&](long long i, long long j) -> long long { return (j - i) * (j - i) + X; };
-    MongeShortestPath<long long> opt;
+    SimpleLARSCH<long long> opt;
     auto res = opt.solve(A, func);
     cout << res.back().first << endl;
 }

@@ -6,9 +6,9 @@
 #include <vector>
 using namespace std;
 
-// LARSCH, in O(N)
-// vertex: 0, 1, 2, ..., N
-// f(i, j) must be triangular totally monotone
+// subroutine of LARSCH
+// online triangular totally monotone matrix search, in O(N)
+// A(i, j) is defined for 0 <= j <= i < N
 template<class VAL, class FUNC, bool PREFER_SMALL_ID = true> 
 struct SubLARSCH {
 private:
@@ -157,6 +157,7 @@ template<class VAL, bool PREFER_SMALL_ID = true> struct LARSCH {
         vector<pair<VAL, int>> res(N + 1, {VAL(0), -1});
         auto f2 = [&](int i, int j) -> VAL {
             assert(0 <= j && j <= i && i < N);
+            assert(j == 0 || prev[j] != -1);
             return dp[j] + f(j, i + 1);
         };
         SubLARSCH<VAL, decltype(f2), PREFER_SMALL_ID> lar(N, f2);

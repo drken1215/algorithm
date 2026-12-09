@@ -26,6 +26,7 @@ DP が
 
 ### 注意点
 
+- ここで、Totally Monotone 性は、後述する `PREFER_SMALL_ID` で指定された同値処理に関するものとする (具体的には[ここ](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/smawk.hpp)を参照)
 - `f(i, j)` が Totally Monotone であっても、`g(j, i) = dp[i] + f(i, j)` が Totally Monotone であるとは限らない
 - `f(i, j)` が Monge であるとき、`g(j, i) = dp[i] + f(i, j)` も Monge である
 
@@ -87,7 +88,7 @@ template<class FUNC> vector<pair<VAL, int>> solve(int N, const FUNC &f)
 ## 応用
 一般に、最短路は複数考えられることがある。頂点 $0$ を始点とする最短路のうち、辺数を最小化・最大化したり、経路内の頂点列の辞書順を最小化・最大化したりする問題を考える。
 
-辺コスト関数 $f$ が Monge である場合には、`PREFER_SMALL_ID` の値や、DP の向きを適切に設定することによって、下表に示すバリエーションに対応できる。
+辺コスト関数 $f$ が Monge である場合 (より一般には $g$ 全体が Monotone である場合) には、`PREFER_SMALL_ID` の値や、DP の向きを適切に設定することによって、下表に示すバリエーションに対応できる。
 
 |DP の方向|`PREFER_SMALL_ID = true`|`PREFER_SMALL_ID = false`|
 |---|---|---|

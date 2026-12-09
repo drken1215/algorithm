@@ -33,15 +33,17 @@ struct DDSMAWK {
             if (right - left <= 1) return;
             int mid = left + (right - left) / 2;
             rec(rec, left, mid);
-            vector<int> X(right - mid), Y(mid - left);
-            iota(X.begin(), X.end(), mid);
-            iota(Y.begin(), Y.end(), left);
-            SMAWKRec<VAL, PREFER_SMALL_ID>(X, Y, f2, tmp);
-            for (auto x : X) {
-                bool update = true;
-                if constexpr (PREFER_SMALL_ID) update = (tmp[x].first < res[x].first);
-                else update = (tmp[x].first <= res[x].first);
-                if (res[x].second == -1 || update) res[x] = tmp[x];
+            {
+                vector<int> X(right - mid), Y(mid - left);
+                iota(X.begin(), X.end(), mid);
+                iota(Y.begin(), Y.end(), left);
+                SMAWKRec<VAL, PREFER_SMALL_ID>(X, Y, f2, tmp);
+                for (auto x : X) {
+                    bool update = true;
+                    if constexpr (PREFER_SMALL_ID) update = (tmp[x].first < res[x].first);
+                    else update = (tmp[x].first <= res[x].first);
+                    if (res[x].second == -1 || update) res[x] = tmp[x];
+                }
             }
             rec(rec, mid, right);
         };

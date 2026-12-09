@@ -1,7 +1,5 @@
 #pragma once
 #include <cassert>
-#include <functional>
-#include <numeric>
 #include <utility>
 #include <vector>
 #include <algorithm>
@@ -82,7 +80,7 @@ private:
         };
         if (N > 0) relax(0, 0, N), rec(rec, 0, N);
         
-        // find cnt and ress
+        // find cnt and res
         vector<pair<VAL, int>> res(N + 1, {VAL(0), -1});
         for (int r = 1; r <= N; r++) {
             assert(0 <= prev[r] && prev[r] < r);

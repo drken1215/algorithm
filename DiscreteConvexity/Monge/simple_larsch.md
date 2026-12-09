@@ -4,7 +4,7 @@ documentation_of: ./simple_larsch.hpp
 ---
 
 ## 概要
-[noshi's 簡易 LARSCH 法](https://noshi91.hatenablog.com/entry/2023/02/18/005856) (計算量 $O(N \log N)$) は、LARSCH 法 (計算量 $O(N)$) から "Reduce" Step を省いたものである。LARSCH 法と比較すると、計算量がやや悪化する代わりに、実装量を大幅に抑えることができ、辺コストへのスライドアクセスも可能なものとなっている。
+[noshi's 簡易 LARSCH 法](https://noshi91.hatenablog.com/entry/2023/02/18/005856) (計算量 $O(N \log N)$) は、LARSCH 法 (計算量 $O(N)$) から列削減 (Column Reduce) に相当する処理を省略したものである。LARSCH 法と比較すると、計算量がやや悪化する代わりに、実装量を大幅に抑えることができ、辺コストへのスライドアクセスも可能なものとなっている。
 
 DP が
 
@@ -24,8 +24,18 @@ $g$ が定義域全体で Totally Monotone であるとき、noshi's 簡易 LARS
 - 辺：$0 \le i < j \le N$ となる $i, j$ に対して、重み $f(i, j)$ の有向辺 $(i, j)$ が張られている
 
 
+### 注意点
+
+- ここで、Totally Monotone 性は、後述する `PREFER_SMALL_ID` で指定された同値処理に関するものとする (具体的には[ここ](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/smawk.hpp)を参照)
+- `f(i, j)` が Totally Monotone であっても、`g(j, i) = dp[i] + f(i, j)` が Totally Monotone であるとは限らない
+- `f(i, j)` が Monge であるとき、`g(j, i) = dp[i] + f(i, j)` も Monge である
+
+上記のことから、`f` の Monge 性は、noshi's 簡易 LARSCH 法を適用できる十分条件だといえる。
+
+
+
 ## 他の方法との比較
-Monge 単一始点最短路問題について、いくつかの解法を比較する。通常の Monge 単一始点最短路問題では、noshi's 簡易 LARSCH 法はメリット・デメリットのバランスが良く、現競プロ界隈ではデファクトスタンダード解法として定着している。
+Monge 単一始点最短路問題について、いくつかの解法を比較する。通常の Monge 単一始点最短路問題では、noshi's 簡易 LARSCH 法はメリット・デメリットのバランスが良く、競技プログラミングにおいて広く用いられている。
 
 
 || 計算量 | スライドアクセス可能性 | 実装量 | 適用条件 | 備考 |
@@ -97,7 +107,7 @@ solve(int N, const STATE &ini, const ADD &add, const DEL &del, const GETCOST &ge
 ## 応用
 一般に、最短路は複数考えられることがある。頂点 $0$ を始点とする最短路のうち、辺数を最小化・最大化したり、経路内の頂点列の辞書順を最小化・最大化したりする問題を考える。
 
-辺コスト関数 $f$ が Monge である場合には、`PREFER_SMALL_ID` の値や、DP の向きを適切に設定することによって、下表に示すバリエーションに対応できる。
+辺コスト関数 $f$ が Monge である場合 (より一般には $g$ 全体が Monotone である場合) には、`PREFER_SMALL_ID` の値や、DP の向きを適切に設定することによって、下表に示すバリエーションに対応できる。
 
 |DP の方向|`PREFER_SMALL_ID = true`|`PREFER_SMALL_ID = false`|
 |---|---|---|
