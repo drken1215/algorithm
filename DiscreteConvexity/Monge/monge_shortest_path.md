@@ -31,7 +31,7 @@ $f$ が Monge であるとき、$g$ も Monge であり、上記の DP は高速
 
 
 ## 解法の比較
-Monge 単一始点最短路問題について、いくつかの解法を比較する。通常の Monge 単一始点最短路問題では、noshi's 簡易 LARSCH 法はメリット・デメリットのバランスが良く、現競プロ界隈ではデファクトスタンダード解法として定着している。
+Monge 単一始点最短路問題について、いくつかの解法を比較する。通常の Monge 単一始点最短路問題では、noshi's 簡易 LARSCH 法はメリット・デメリットのバランスが良く、競技プログラミングにおいて広く用いられている。
 
 
 || 計算量 | スライドアクセス可能性 | 実装量 | 適用条件 | 備考 |
@@ -41,6 +41,9 @@ Monge 単一始点最短路問題について、いくつかの解法を比較�
 | [noshi's 簡易 LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/simple_larsch.hpp) | $O(N \log N)$ | 可 | 普通 | $g$ 全体が TM | メリデメのバランスが良い |
 | [LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/larsch.hpp) | $O(N)$ | 通常不可 | 多い | $g$ 全体が TM |理論計算量が最良 |
 | [General Li Chao Tree](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_shortest_path_by_cht.hpp) | $O(N \log N)$ | 通常不可 | 普通 | PSC 性 | 前提条件が Monge 性より緩く、適用範囲が広い |
+
+なお、スライドアクセス解法とは、辺 $(l, r)$ のコストが、なんらかの数列や文字列などの区間 $[l, r)$ についての値と対応しており、$l$ や $r$ をインクリメント・デクリメントしたときのコストの差分を高速に計算できることを利用するものを指す。
+
 
 
 ## 仕様

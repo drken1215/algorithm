@@ -198,6 +198,7 @@ Union-Find やセグメント木など、データ構造の実装です。
 
 - (★★★★) [Convex Hull Trick 全部乗せ](https://drken1215.github.io/algorithm/DiscreteConvexity/ConvexHullTrick/convex_hull_trick_all.hpp.html)
 - (★★★★) Min Plus Convolution 全部乗せ
+- (★★★★) [Monge 単一始点最短路解法 全部乗せ](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_shortest_path.hpp.html)
 - (★★★★) [Monge 全部乗せ](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_all.hpp.html)
 - (★★★★) マトロイド 全部乗せ
 

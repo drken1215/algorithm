@@ -43,9 +43,10 @@ Monge 単一始点最短路問題について、いくつかの解法を比較�
 | [分割統治 Monotone Minima 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_monotone_minima.hpp) | $O(N \log^{2} N)$ | 可 | 少ない | $g$ が局所的に Monotone | 局所的な構造への対応 (anti-Monge DAG など) を得意とする |
 | [分割統治 SMAWK 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/dd_smawk.hpp) | $O(N \log N)$ | 通常不可 | 普通 | $g$ が局所的に TM | 局所的な構造への対応 (anti-Monge DAG など) を得意とする |
 | [noshi's 簡易 LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/simple_larsch.hpp) | $O(N \log N)$ | 可 | 普通 | $g$ 全体が TM | メリデメのバランスが良い |
-| [LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/larsch.hpp) | $O(N)$ | 通常不可 | 多い | $g$ 全体が TM |理論計算量が最良 |
+| [LARSCH 法](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/larsch.hpp) | $O(N)$ | 通常不可 | 多い | $g$ 全体が TM | 理論計算量が最良 |
 | [General Li Chao Tree](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/monge_shortest_path_by_cht.hpp) | $O(N \log N)$ | 通常不可 | 普通 | PSC 性 | 前提条件が Monge 性より緩く、適用範囲が広い |
 
+なお、スライドアクセス解法は、辺 $(l, r)$ のコストがなんらかの数列や文字列などの区間 $[l, r)$ についての値と対応しており、愚直に計算すると時間を要するが、$l$ や $r$ をインクリメント・デクリメントしたときのコストの差分を高速に計算できる状況を考えている。スライドアクセス解法が可能であるとは、$l$ や $r$ をインクリメント・デクリメントする回数を小さく抑えられることを意味する。
 
 
 ## 仕様

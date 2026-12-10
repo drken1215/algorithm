@@ -73,6 +73,7 @@ solve(int N, const FUNC &f)
 
 
 ### スライドアクセス版の関数 `solve(N, add, del, get)`
+スライドアクセス版は、辺 $(l, r)$ のコストが、なんらかの数列や文字列などの区間 $[l, r)$ についての値と対応しており、愚直に計算すると時間を要するが、$l$ や $r$ をインクリメント・デクリメントしたときのコストの差分を高速に計算できる状況を考えている。
 
 ```cpp
 template<class ADD, class DEL, class GETCOST> 
