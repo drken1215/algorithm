@@ -130,6 +130,16 @@ vector<int> solve_by_larsch(int N, long long C, const vector<long long> &H) {
     return path;
 }
 
+// ラッパーのテスト
+vector<int> solve_by_wrapper(int N, long long C, const vector<long long> &H) {
+    auto func = [&](int i, int j) -> long long {
+        return (H[j] - H[i]) * (H[j] - H[i]) + C;
+    };
+    MongeShortestPath<long long, SimpleLARSCH> opt;
+    auto path = opt.find_lex_opt_path(N - 1, func);
+    return path;
+}
+
 // 単体テスト
 void my_test() {
     vector<long long> input({1, 3, 4, 5, 10, 11, 12, 13});
@@ -139,6 +149,7 @@ void my_test() {
     assert(solve_by_smawk(8, 5, input) == correct);
     assert(solve_by_simple_larsch(8, 5, input) == correct);
     assert(solve_by_larsch(8, 5, input) == correct);
+    assert(solve_by_wrapper(8, 5, input) == correct);
 
     xorshift rng;
     for (int iter = 0; iter < 50; iter++) {
@@ -159,11 +170,13 @@ void my_test() {
         auto res_smawk = solve_by_smawk(N, C, H);
         auto res_simple_larsch = solve_by_simple_larsch(N, C, H);
         auto res_larsch = solve_by_larsch(N, C, H);
+        auto res_wrapper = solve_by_wrapper(N, C, H);
         cerr << iter << ": " << res_monotone_cht.size() << endl;
         assert(res_monotone_minima == res_monotone_cht);
         assert(res_smawk == res_monotone_cht);
         assert(res_simple_larsch == res_monotone_cht);
         assert(res_larsch == res_monotone_cht);
+        assert(res_wrapper == res_monotone_cht);
     }
 }
 

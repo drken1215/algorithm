@@ -111,7 +111,7 @@
     "Others/stl_container_stream.hpp": "b80dd1236f19d137f9eb5f4976f57b7f2309d6f90f5a89f3aa1d7841f13e21dd",
     "Others/xorshift.hpp": "0d22b13a51efc829c6023b213b796481b16fa8498ae2e71f71cdee9f51aa9263",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
-    "tests/MyTests/EDPC_Z_find_range_edge_num.test.cpp": "32f7ff944079e285e34a7e2da28686c99c4e8934194b795e8a3ea11e8895feeb"
+    "tests/MyTests/EDPC_Z_find_range_edge_num.test.cpp": "3d3110b1bbddce76b57fa4d7cfd11d7f105f3b788923528b977f5439b04d8ed4"
   },
   "tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp": {
     "DiscreteConvexity/ConvexHullTrick/convex_hull_trick_all.hpp": "b04ea66bb518b3c2fd7fe565d68a596f7f86e316e95a43b5973953206964bef8",
@@ -136,7 +136,7 @@
     "Others/stl_container_stream.hpp": "b80dd1236f19d137f9eb5f4976f57b7f2309d6f90f5a89f3aa1d7841f13e21dd",
     "Others/xorshift.hpp": "0d22b13a51efc829c6023b213b796481b16fa8498ae2e71f71cdee9f51aa9263",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
-    "tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp": "57a74d4fc88cb4e286701b420a8c58b6732a6c66b324334a70218887d5030581"
+    "tests/MyTests/EDPC_Z_lexicographically_smallest.test.cpp": "3ff7df204318be2d3b83840b141c7e5a8489c04bf8489b51e9886946742a7868"
   },
   "tests/MyTests/mytest_modint.test.cpp": {
     "EnumerativeCombinatorics/Modint/modint.hpp": "553be5f8e5e6d0958c65b988926ef2d3f67f5872507612ebf2d6d8e22d89fc3f",
@@ -158,6 +158,11 @@
     "Others/xorshift.hpp": "0d22b13a51efc829c6023b213b796481b16fa8498ae2e71f71cdee9f51aa9263",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
     "tests/MyTests/mytest_xorshift.test.cpp": "b63b95c2a081e03c2b7e24e8976e8514e0ea74bc31fbf3c3f029745ac404ab8b"
+  },
+  "tests/yukicoder/yukicoder_0225_edit_distance.test.cpp": {
+    "Optimization/DP/edit_distance.hpp": "45c5a34e36b4fd3b739b332a3788f1fd438440f4322a54037075cf159a48627a",
+    "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
+    "tests/yukicoder/yukicoder_0225_edit_distance.test.cpp": "0bd35e7aefe1a91c4e5a7b8c871c6bf3ca564c63a97c082651e6dcff835f2c8f"
   },
   "tests/yukicoder/yukicoder_0409_larsch.test.cpp": {
     "DiscreteConvexity/Monge/larsch.hpp": "16f66b0b1d8983682785a03af6972f746f0cf0041d0e1b62d503b27fbecb0b83",
