@@ -74,11 +74,15 @@ jobs:
       - name: Build website
         working-directory: .verify-helper/markdown
         run: bundle exec jekyll build --baseurl /algorithm
-      
+
       - name: Install Google verification file
         run: |
           cp google*.html .verify-helper/markdown/_site/
           ls -l .verify-helper/markdown/_site/google*.html
+
+      - name: Finalize SEO and generate sitemap
+        run: |
+          python3 .verify-helper/tools/finalize_site.py
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
