@@ -83,6 +83,9 @@ jobs:
       - name: Finalize SEO and generate sitemap
         run: |
           python3 .verify-helper/tools/finalize_site.py
+          test -s .verify-helper/markdown/_site/sitemap.xml
+          grep -q 'monge_shortest_path.hpp.html' \
+            .verify-helper/markdown/_site/sitemap.xml
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
