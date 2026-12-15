@@ -115,6 +115,9 @@ def rewrite_link(href, current_url, site):
 
 def finalize_html(path, site):
     source = path.read_text(encoding="utf-8")
+    # Some oj-verify auxiliary HTML files are fragments without a document head.
+    if not HEAD_CLOSE.search(source) or not re.search(r"<head\b", source, re.IGNORECASE):
+        return None
     canonical = public_url(path, site)
     changed_links = 0
 
@@ -139,8 +142,6 @@ def finalize_html(path, site):
     additions = f'<link rel="canonical" href="{html.escape(canonical, quote=True)}">\n'
     if summary:
         additions += f'<meta name="description" content="{html.escape(summary, quote=True)}">\n'
-    if not HEAD_CLOSE.search(source):
-        raise RuntimeError(f"Missing </head> in {path}")
     source = HEAD_CLOSE.sub(lambda m: additions + m.group(0), source, count=1)
     path.write_text(source, encoding="utf-8")
     return changed_links, bool(summary)
@@ -159,12 +160,19 @@ def main():
         if p.name != "404.html" and not p.name.startswith("google")
     )
     links = descriptions = 0
+    eligible_pages = []
+    skipped_pages = []
     for page in pages:
-        count, has_description = finalize_html(page, site)
+        result = finalize_html(page, site)
+        if result is None:
+            skipped_pages.append(page.relative_to(site).as_posix())
+            continue
+        count, has_description = result
+        eligible_pages.append(page)
         links += count
         descriptions += int(has_description)
 
-    urls = sorted({public_url(p, site) for p in pages})
+    urls = sorted({public_url(p, site) for p in eligible_pages})
     output = site / "sitemap.xml"
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -173,8 +181,10 @@ def main():
     output.write_text("\n".join(xml) + "\n", encoding="utf-8")
     if not output.is_file() or output.stat().st_size == 0:
         raise RuntimeError("sitemap.xml was not created")
-    print(f"Finalized {len(pages)} pages; rewritten {links} links; "
-          f"generated {descriptions} descriptions.")
+    print(f"Finalized {len(eligible_pages)} pages; skipped {len(skipped_pages)} HTML fragments; "
+          f"rewritten {links} links; generated {descriptions} descriptions.")
+    for item in skipped_pages[:20]:
+        print(f"  Skipped: {item}")
     print(f"Generated {output} with {len(urls)} URLs ({output.stat().st_size} bytes).")
 
 
