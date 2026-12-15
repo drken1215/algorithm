@@ -1,73 +1,115 @@
 #!/usr/bin/env python3
-"""Finalize the generated Jekyll site and create sitemap.xml.
+"""Finalize oj-verify/Jekyll output before GitHub Pages upload.
 
-Run after Jekyll builds .verify-helper/markdown/_site, before Pages upload.
-Uses only Python's standard library.
+- Normalize internal links to the existing .html URLs.
+- Set one canonical URL per full HTML document.
+- Set one meta description, preferring a source Markdown frontmatter value.
+- Synchronize Open Graph, Twitter, and WebPage JSON-LD descriptions.
+- Generate sitemap.xml, excluding auxiliary HTML fragments.
+
+Run after `jekyll build`, before `upload-pages-artifact`.
+Only Python's standard library is required.
 """
 
 import argparse
 import html
+import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urljoin, urlsplit, urlunsplit
 from xml.sax.saxutils import escape as xml_escape
 
+ROOT = Path(__file__).resolve().parents[2]
 BASE_URL = "https://drken1215.github.io/algorithm/"
 BASE = urlsplit(BASE_URL)
-DEFAULT_SITE = Path(__file__).resolve().parents[2] / ".verify-helper/markdown/_site"
+DEFAULT_SITE = ROOT / ".verify-helper/markdown/_site"
 
 ANCHOR = re.compile(r"<a\b[^>]*>", re.IGNORECASE | re.DOTALL)
 HREF = re.compile(r"(\bhref\s*=\s*)([\"'])(.*?)\2", re.IGNORECASE | re.DOTALL)
+HEAD_OPEN = re.compile(r"<head\b[^>]*>", re.IGNORECASE)
 HEAD_CLOSE = re.compile(r"</head\s*>", re.IGNORECASE)
-CANONICAL = re.compile(r"<link\b(?=[^>]*\brel\s*=\s*['\"]canonical['\"])[^>]*>", re.IGNORECASE | re.DOTALL)
-DESCRIPTION = re.compile(r"<meta\b(?=[^>]*\bname\s*=\s*['\"]description['\"])[^>]*>", re.IGNORECASE | re.DOTALL)
+CANONICAL_TAG = re.compile(r"<link\b[^>]*>", re.IGNORECASE | re.DOTALL)
+META_TAG = re.compile(r"<meta\b[^>]*>", re.IGNORECASE | re.DOTALL)
+ATTRIBUTE = re.compile(r"([\w:-]+)\s*=\s*([\"'])(.*?)\2", re.DOTALL)
+LD_JSON = re.compile(
+    r"(<script\b[^>]*\btype\s*=\s*['\"]application/ld\+json['\"][^>]*>)"
+    r"(.*?)"
+    r"(</script\s*>)",
+    re.IGNORECASE | re.DOTALL,
+)
+FRONT_MATTER = re.compile(r"\A\ufeff?---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.DOTALL)
+
+
+def attrs(tag):
+    return {m.group(1).lower(): html.unescape(m.group(3)) for m in ATTRIBUTE.finditer(tag)}
+
+
+def is_canonical(tag):
+    return "canonical" in attrs(tag).get("rel", "").lower().split()
+
+
+def description_kind(tag):
+    a = attrs(tag)
+    if a.get("name", "").lower() == "description":
+        return "description"
+    if a.get("property", "").lower() == "og:description":
+        return "og:description"
+    if a.get("name", "").lower() == "twitter:description":
+        return "twitter:description"
+    return None
+
+
+def clean_text(value, max_chars=160):
+    value = re.sub(r"\s+", " ", html.unescape(value)).strip()
+    return value[:max_chars].rstrip() if max_chars else value
 
 
 class OverviewExtractor(HTMLParser):
-    """Extract the first substantial paragraph following the 概要 heading."""
+    """Use prose (not inline code) from the first useful 概要/Overview paragraph."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.heading = None
-        self.heading_text = []
-        self.after_overview = False
+        self.heading_tag = None
+        self.heading_parts = []
+        self.in_overview = False
         self.in_paragraph = False
-        self.paragraph_text = []
-        self.ignored = 0
+        self.paragraph_parts = []
+        self.ignored = []
         self.summary = ""
 
-    def handle_starttag(self, tag, attrs):
-        if tag in ("script", "style", "pre"):
-            self.ignored += 1
+    def handle_starttag(self, tag, attributes):
+        if tag in ("script", "style", "pre", "code"):
+            self.ignored.append(tag)
+            return
         if self.ignored or self.summary:
             return
-        if tag in ("h1", "h2", "h3", "h4"):
-            self.heading = tag
-            self.heading_text = []
-        elif tag == "p" and self.after_overview:
+        if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            self.heading_tag = tag
+            self.heading_parts = []
+        elif tag == "p" and self.in_overview:
             self.in_paragraph = True
-            self.paragraph_text = []
+            self.paragraph_parts = []
 
     def handle_data(self, data):
         if self.ignored or self.summary:
             return
-        if self.heading is not None:
-            self.heading_text.append(data)
+        if self.heading_tag:
+            self.heading_parts.append(data)
         if self.in_paragraph:
-            self.paragraph_text.append(data)
+            self.paragraph_parts.append(data)
 
     def handle_endtag(self, tag):
         if self.ignored:
-            if tag in ("script", "style", "pre"):
-                self.ignored -= 1
+            if tag == self.ignored[-1]:
+                self.ignored.pop()
             return
-        if tag == self.heading:
-            heading = re.sub(r"\s+", " ", "".join(self.heading_text)).strip()
-            self.after_overview = heading in ("概要", "Overview")
-            self.heading = None
+        if tag == self.heading_tag:
+            heading = clean_text("".join(self.heading_parts), max_chars=None)
+            self.in_overview = heading in ("概要", "Overview")
+            self.heading_tag = None
         if tag == "p" and self.in_paragraph:
-            paragraph = re.sub(r"\s+", " ", "".join(self.paragraph_text)).strip()
+            paragraph = clean_text("".join(self.paragraph_parts), max_chars=None)
             if len(paragraph) >= 25:
                 self.summary = paragraph[:160].rstrip()
             self.in_paragraph = False
@@ -77,6 +119,63 @@ def extract_description(source):
     parser = OverviewExtractor()
     parser.feed(source)
     return parser.summary
+
+
+def parse_description_frontmatter(text):
+    """Read a simple YAML description without needing a YAML dependency.
+
+    Supports plain scalar, single/double quoted scalar, and |/> block scalar.
+    For complex YAML use an explicitly quoted one-line description instead.
+    """
+    match = FRONT_MATTER.match(text)
+    if not match:
+        return None
+    lines = match.group(1).splitlines()
+    for index, line in enumerate(lines):
+        found = re.match(r"^description\s*:\s*(.*)$", line)
+        if not found:
+            continue
+        value = found.group(1).strip()
+        if not value or value in ("null", "~"):
+            return None
+        if value[0] in ("|", ">") and re.fullmatch(r"[|>][+-]?", value):
+            parts = []
+            for next_line in lines[index + 1:]:
+                if next_line.strip() and not next_line.startswith((" ", "\t")):
+                    break
+                parts.append(next_line.strip())
+            return clean_text(" ".join(parts), max_chars=None) or None
+        if value.startswith("\"") and value.endswith("\""):
+            try:
+                return clean_text(json.loads(value), max_chars=None) or None
+            except (json.JSONDecodeError, TypeError):
+                # Many YAML strings use escape sequences not supported by JSON.
+                return clean_text(value[1:-1].replace('\\"', '"'), max_chars=None) or None
+        if value.startswith("'") and value.endswith("'"):
+            return clean_text(value[1:-1].replace("''", "'"), max_chars=None) or None
+        return clean_text(re.split(r"\s+#\s", value, maxsplit=1)[0], max_chars=None) or None
+    return None
+
+
+def source_markdown(html_path, site):
+    """Map generated foo.hpp.html/foo.cpp.html/foo.test.cpp.html to source .md."""
+    relative = html_path.relative_to(site).as_posix()
+    if relative.endswith(".test.cpp.html"):
+        md = relative[:-len(".test.cpp.html")] + ".test.md"
+    elif relative.endswith((".hpp.html", ".cpp.html")):
+        md = relative[:-len(".html")]
+        md = md.rsplit(".", 1)[0] + ".md"
+    else:
+        return None
+    candidate = ROOT / md
+    return candidate if candidate.is_file() else None
+
+
+def manual_description(html_path, site):
+    md = source_markdown(html_path, site)
+    if md is None:
+        return None
+    return parse_description_frontmatter(md.read_text(encoding="utf-8"))
 
 
 def public_url(path, site):
@@ -89,68 +188,110 @@ def public_url(path, site):
 
 
 def rewrite_link(href, current_url, site):
-    href = html.unescape(href)
-    if href.startswith(("#", "mailto:", "tel:", "javascript:", "data:")):
-        return href
-    absolute = urlsplit(urljoin(current_url, href))
-    if (absolute.scheme, absolute.netloc) != (BASE.scheme, BASE.netloc):
-        return href
-    base_path = BASE.path
-    if not absolute.path.startswith(base_path):
-        return href
-    relative = unquote(absolute.path[len(base_path):])
+    original = html.unescape(href)
+    if original.startswith(("#", "mailto:", "tel:", "javascript:", "data:")):
+        return original
+    url = urlsplit(urljoin(current_url, original))
+    if (url.scheme, url.netloc) != (BASE.scheme, BASE.netloc):
+        return original
+    if not url.path.startswith(BASE.path):
+        return original
+    relative = unquote(url.path[len(BASE.path):])
     if not relative or relative.endswith("/") or relative.endswith(".html"):
-        return href
+        return original
     if not (site / (relative + ".html")).is_file():
-        return href
-    updated = absolute._replace(path=absolute.path + ".html")
-    # Retain the original relative/absolute form of the link when possible.
-    if href.startswith(("https://", "http://")):
-        return urlunsplit(updated)
-    if href.startswith("/"):
-        return urlunsplit(("", "", updated.path, updated.query, updated.fragment))
-    path_part = urlsplit(href)
-    return urlunsplit(("", "", path_part.path + ".html", path_part.query, path_part.fragment))
+        return original
+    url = url._replace(path=url.path + ".html")
+    if original.startswith(("https://", "http://")):
+        return urlunsplit(url)
+    if original.startswith("/"):
+        return urlunsplit(("", "", url.path, url.query, url.fragment))
+    parts = urlsplit(original)
+    return urlunsplit(("", "", parts.path + ".html", parts.query, parts.fragment))
+
+
+def sync_jsonld(source, description):
+    if not description:
+        return source
+
+    def replace(match):
+        try:
+            data = json.loads(match.group(2))
+        except json.JSONDecodeError:
+            return match.group(0)
+        # The generated Jekyll SEO schema is a WebPage JSON-LD object.
+        if not isinstance(data, dict) or "description" not in data:
+            return match.group(0)
+        schema_type = data.get("@type", "")
+        if schema_type not in ("WebPage", "Article", "TechArticle"):
+            return match.group(0)
+        data["description"] = description
+        payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+        payload = payload.replace("</", "<\\/")
+        return match.group(1) + payload + match.group(3)
+
+    return LD_JSON.sub(replace, source)
 
 
 def finalize_html(path, site):
     source = path.read_text(encoding="utf-8")
-    # Some oj-verify auxiliary HTML files are fragments without a document head.
-    if not HEAD_CLOSE.search(source) or not re.search(r"<head\b", source, re.IGNORECASE):
-        return None
+    if not HEAD_OPEN.search(source) or not HEAD_CLOSE.search(source):
+        return None  # oj-verify's auxiliary fragments, including bits/stdc++.h.html
+
     canonical = public_url(path, site)
     changed_links = 0
 
     def fix_anchor(match):
         nonlocal changed_links
         tag = match.group(0)
+
         def fix_href(m):
             nonlocal changed_links
-            original = m.group(3)
-            new = rewrite_link(original, canonical, site)
-            if new != html.unescape(original):
-                changed_links += 1
-                return m.group(1) + m.group(2) + html.escape(new, quote=True) + m.group(2)
-            return m.group(0)
+            new = rewrite_link(m.group(3), canonical, site)
+            if new == html.unescape(m.group(3)):
+                return m.group(0)
+            changed_links += 1
+            return m.group(1) + m.group(2) + html.escape(new, quote=True) + m.group(2)
+
         return HREF.sub(fix_href, tag, count=1)
 
     source = ANCHOR.sub(fix_anchor, source)
-    source = CANONICAL.sub("", source)
-    summary = extract_description(source)
+
+    # Extract the Jekyll SEO Tag fallback before removing duplicate tags.
+    current_meta = next(
+        (attrs(m.group(0)).get("content", "") for m in META_TAG.finditer(source)
+         if description_kind(m.group(0)) == "description"),
+        "",
+    )
+    summary = manual_description(path, site) or extract_description(source) or current_meta
+    summary = clean_text(summary, max_chars=None)
+
+    source = CANONICAL_TAG.sub(
+        lambda m: "" if is_canonical(m.group(0)) else m.group(0), source
+    )
+    # Rebuild meta tags once, avoiding conflicting Jekyll and custom descriptions.
+    source = META_TAG.sub(
+        lambda m: "" if description_kind(m.group(0)) else m.group(0), source
+    )
+    source = sync_jsonld(source, summary)
+
+    tags = [f'<link rel="canonical" href="{html.escape(canonical, quote=True)}">']
     if summary:
-        source = DESCRIPTION.sub("", source)
-    additions = f'<link rel="canonical" href="{html.escape(canonical, quote=True)}">\n'
-    if summary:
-        additions += f'<meta name="description" content="{html.escape(summary, quote=True)}">\n'
-    source = HEAD_CLOSE.sub(lambda m: additions + m.group(0), source, count=1)
+        safe = html.escape(summary, quote=True)
+        tags.extend([
+            f'<meta name="description" content="{safe}">',
+            f'<meta property="og:description" content="{safe}">',
+            f'<meta name="twitter:description" content="{safe}">',
+        ])
+    source = HEAD_CLOSE.sub(lambda m: "\n".join(tags) + "\n" + m.group(0), source, count=1)
     path.write_text(source, encoding="utf-8")
     return changed_links, bool(summary)
 
 
 def main():
-    argp = argparse.ArgumentParser()
-    argp.add_argument("--site", type=Path, default=DEFAULT_SITE)
-    args = argp.parse_args()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--site", type=Path, default=DEFAULT_SITE)
+    args = parser.parse_args()
     site = args.site.resolve()
     if not (site / "index.html").is_file():
         raise RuntimeError(f"Site index.html is missing: {site / 'index.html'}")
@@ -160,30 +301,33 @@ def main():
         if p.name != "404.html" and not p.name.startswith("google")
     )
     links = descriptions = 0
-    eligible_pages = []
-    skipped_pages = []
+    eligible = []
+    skipped = []
     for page in pages:
         result = finalize_html(page, site)
         if result is None:
-            skipped_pages.append(page.relative_to(site).as_posix())
+            skipped.append(page.relative_to(site).as_posix())
             continue
         count, has_description = result
-        eligible_pages.append(page)
+        eligible.append(page)
         links += count
         descriptions += int(has_description)
 
-    urls = sorted({public_url(p, site) for p in eligible_pages})
+    urls = sorted({public_url(p, site) for p in eligible})
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    lines.extend(f"  <url><loc>{xml_escape(url)}</loc></url>" for url in urls)
+    lines.append("</urlset>")
     output = site / "sitemap.xml"
-    xml = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    xml.extend(f"  <url><loc>{xml_escape(url)}</loc></url>" for url in urls)
-    xml.append("</urlset>")
-    output.write_text("\n".join(xml) + "\n", encoding="utf-8")
+    output.write_text("\n".join(lines) + "\n", encoding="utf-8")
     if not output.is_file() or output.stat().st_size == 0:
         raise RuntimeError("sitemap.xml was not created")
-    print(f"Finalized {len(eligible_pages)} pages; skipped {len(skipped_pages)} HTML fragments; "
-          f"rewritten {links} links; generated {descriptions} descriptions.")
-    for item in skipped_pages[:20]:
+
+    print(f"Finalized {len(eligible)} pages; skipped {len(skipped)} HTML fragments; "
+          f"rewritten {links} links; set {descriptions} descriptions.")
+    for item in skipped[:20]:
         print(f"  Skipped: {item}")
     print(f"Generated {output} with {len(urls)} URLs ({output.stat().st_size} bytes).")
 
