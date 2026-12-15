@@ -1,6 +1,7 @@
 ---
 title: General Li Chao Tree (一般関数の区間挿入対応, in O(log^2 X))
 documentation_of: ./general_li_chao_tree.hpp
+description: "一般関数の Pairwise Single Crossing 性を利用した Li Chao Tree の C++ 実装。関数の挿入・区間挿入・最小値クエリに対応します。"
 ---
 
 ## 概要
