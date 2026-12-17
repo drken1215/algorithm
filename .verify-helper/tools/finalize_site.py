@@ -37,15 +37,21 @@ LINK = re.compile(r"<link\b[^>]*>", re.I | re.S)
 ATTR = re.compile(r"([\w:-]+)\s*=\s*([\"'])(.*?)\2", re.I | re.S)
 TITLE = re.compile(r"<title\b[^>]*>.*?</title\s*>", re.I | re.S)
 JSON_LD = re.compile(r'(<script\b[^>]*\btype\s*=\s*[\"\']application/ld\+json[\"\'][^>]*>)(.*?)(</script\s*>)', re.I | re.S)
-
+TEX_MAP = {r"\le": "≤", r"\leq": "≤", r"\ge": "≥", r"\geq": "≥", r"\times": "×",
+           r"\cdot": "·", r"\infty": "∞", r"\lt": "<", r"\gt": ">",
+           r"\neq": "≠", r"\ne": "≠", r"\mid": "|", r"\in": "∈", r"\to": "→"}
 
 def attrs(tag):
     return {m.group(1).lower(): html.unescape(m.group(3)) for m in ATTR.finditer(tag)}
 
-
 def plain(text):
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
+def shorten(text, limit=120):
+    if len(text) <= limit:
+        return text
+    cut = text.rfind("。", 0, limit)
+    return text[:cut + 1] if cut >= 40 else text[:limit].rstrip() + "…"
 
 def frontmatter(path):
     """Read simple YAML keys (single-line quoted/plain or |/> block scalar).
@@ -90,6 +96,15 @@ def frontmatter(path):
         i += 1
     return data
 
+def tex_to_text(tex):
+    tex = tex.replace(r"\{", "\x00").replace(r"\}", "\x01")   # エスケープされた波括弧を退避
+    tex = re.sub(r"\\[,;:! ]|\\\\", " ", tex)                 # \, \; \! \\ などは空白に
+    for k, v in TEX_MAP.items():
+        tex = re.sub(re.escape(k) + r"(?![A-Za-z])", v, tex)
+    tex = re.sub(r"\\(?:mathrm|mathit|text|operatorname)\{([^}]*)\}", r"\1", tex)
+    tex = re.sub(r"\\([A-Za-z]+)", r"\1", tex)
+    tex = tex.replace("{", "").replace("}", "")
+    return re.sub(r" +", " ", tex.replace("\x00", "{").replace("\x01", "}"))
 
 class OverviewExtractor(HTMLParser):
     def __init__(self):
@@ -101,9 +116,14 @@ class OverviewExtractor(HTMLParser):
         self.paragraph_text = []
         self.ignore = 0
         self.summary = ""
+        self.math = 0
 
     def handle_starttag(self, tag, attributes):
-        if tag in ("script", "style", "pre", "code"):
+        a = dict(attributes)
+        if tag == "script" and (a.get("type") or "").startswith("math/tex"):
+            self.math += 1          # 数式は本文として拾う
+            return
+        if tag in ("script", "style", "pre"):   # インライン code は拾う
             self.ignore += 1
         if self.ignore or self.summary:
             return
@@ -117,13 +137,18 @@ class OverviewExtractor(HTMLParser):
     def handle_data(self, data):
         if self.ignore or self.summary:
             return
+        if self.math:
+            data = tex_to_text(data)
         if self.heading is not None:
             self.heading_text.append(data)
         if self.paragraph:
             self.paragraph_text.append(data)
 
     def handle_endtag(self, tag):
-        if tag in ("script", "style", "pre", "code") and self.ignore:
+        if tag == "script" and self.math:
+            self.math -= 1
+            return
+        if tag in ("script", "style", "pre") and self.ignore:
             self.ignore -= 1
             return
         if self.ignore:
@@ -135,7 +160,7 @@ class OverviewExtractor(HTMLParser):
             candidate = plain("".join(self.paragraph_text))
             # Skip formula-only and short paragraphs; prefer natural-language text.
             if len(candidate) >= 30 and re.search(r"[ぁ-んァ-ン一-龥]{3}|[A-Za-z]{4}\s+[A-Za-z]{4}", candidate):
-                self.summary = candidate[:180].rstrip()
+                self.summary = shorten(candidate)
             self.paragraph = False
 
 
