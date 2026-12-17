@@ -51,7 +51,15 @@ jobs:
       - name: Sync README
         run: |
           mkdir -p .verify-helper/docs
-          cp README.md .verify-helper/docs/index.md
+          python3 - <<'PY'
+          from pathlib import Path
+
+          src = Path("README.md").read_text(encoding="utf-8")
+          prefix = "→ [本アルゴリズム集をデプロイしたページ](https://drken1215.github.io/algorithm/)"
+          src = src.removeprefix(prefix).lstrip("\n")
+
+          Path(".verify-helper/docs/index.md").write_text(src, encoding="utf-8")
+          PY
 
       - name: Configure oj-helper
         run: |
