@@ -109,7 +109,7 @@ auto make_func = [&](long long a, long long b) {
 
 // Li Chao Tree の定義
 vector<int> xs;  // query(x) を呼ぶ x の集合 (sort されていて、unique になっている必要がある)
-DynamicGeneralLiChaoTree<long long, decltype(make_func(0, 0))> cht(xs);
+GeneralLiChaoTree<long long, decltype(make_func(0, 0))> cht(xs);
 
 // 区間挿入
 cht.insert_segment(make_func(a, b), l, r);

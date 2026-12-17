@@ -120,6 +120,8 @@ add_test:
 		'---' \
 		'title: ' \
 		'documentation_of: ./$(TITLE)$(TEST_EXT)' \
+		'description: ' \
+		'index: ' \
 		'---' \
 		> "$$md"; \
 	if [ "$(TEST_TYPE)" != "mytest" ]; then \
