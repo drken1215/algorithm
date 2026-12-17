@@ -2,14 +2,13 @@
 """Finalize oj-verify/Jekyll HTML before GitHub Pages upload.
 
 - Canonical URLs and internal .html links
-- Description: source Markdown front matter > first 概要 paragraph > existing meta
+- Description: homepage fixed; otherwise source Markdown front matter > first 概要 paragraph > existing meta
 - Optional index: false, and noindex for pages without corresponding .md
 - Synchronize og/twitter descriptions and WebPage JSON-LD
 - Emit a sitemap of indexable HTML pages only
 
 Standard-library only. Run after `jekyll build`, before artifact upload.
 """
-
 import argparse
 import html
 import json
@@ -24,7 +23,11 @@ BASE = urlsplit(BASE_URL)
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SITE = ROOT / ".verify-helper/markdown/_site"
 HOME_TITLE = "けんちょんのアルゴリズム集 | 競技プログラミングや研究開発のための C++ 実装例"
-
+HOME_DESCRIPTION = (
+    "データ構造やネットワークフローなど、さまざまな分野のアルゴリズムを C++ で実装しています。"
+    "競技プログラミングやアルゴリズム系の研究開発といった場面で、"
+    "自由に「実装例」「ライブラリ」として使用してください。"
+)
 HEAD_OPEN = re.compile(r"<head\b[^>]*>", re.I)
 HEAD_CLOSE = re.compile(r"</head\s*>", re.I)
 ANCHOR = re.compile(r"<a\b[^>]*>", re.I | re.S)
@@ -46,7 +49,6 @@ def plain(text):
 
 def frontmatter(path):
     """Read simple YAML keys (single-line quoted/plain or |/> block scalar).
-
     Deliberately does not attempt to implement all of YAML. Front matter values
     used here are description/index; other YAML keys are untouched by Jekyll.
     """
@@ -222,6 +224,7 @@ def sync_json_ld(source, description, canonical):
             for key in ("@graph", "mainEntity"):
                 if key in node:
                     update_node(node[key])
+
     def update(match):
         try:
             obj = json.loads(match.group(2))
@@ -246,8 +249,8 @@ def finalize_html(path, site, root):
     if index_raw not in ("", "true", "false"):
         raise RuntimeError(f"Invalid index: {index_raw!r} in {md}; use true, false, or empty")
     indexable = is_home or (has_md and index_raw != "false")
-
     rewritten = 0
+
     def fix_anchor(m):
         nonlocal rewritten
         def fix_href(h):
@@ -258,13 +261,18 @@ def finalize_html(path, site, root):
                 return h.group(1) + h.group(2) + html.escape(new, quote=True) + h.group(2)
             return h.group(0)
         return HREF.sub(fix_href, m.group(0), count=1)
+
     source = ANCHOR.sub(fix_anchor, source)
 
-    chosen = plain((front or {}).get("description", ""))
-    if not chosen:
-        chosen = extract_description(source)
-    if not chosen:
-        chosen = get_meta(source, name="description")
+    # Homepage must use its own description, not a paragraph after 概要.
+    if is_home:
+        chosen = HOME_DESCRIPTION
+    else:
+        chosen = plain((front or {}).get("description", ""))
+        if not chosen:
+            chosen = extract_description(source)
+        if not chosen:
+            chosen = get_meta(source, name="description")
 
     # Collapse duplicate metadata while preserving other head entries.
     source = LINK.sub(lambda m: "" if attrs(m.group(0)).get("rel", "").lower() == "canonical" else m.group(0), source)
@@ -272,7 +280,6 @@ def finalize_html(path, site, root):
         source = remove_meta(source, name=tag)
     source = remove_meta(source, prop="og:description")
     source = remove_meta(source, name="twitter:description")
-
     tags = [f'<link rel="canonical" href="{html.escape(canonical, quote=True)}">']
     if chosen:
         tags.extend((meta_tag(name="description", content=chosen),

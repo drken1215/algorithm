@@ -133,7 +133,7 @@ template<class FUNC> pair<VAL, VAL> solve(const FUNC &lag, VAL L, VAL R)
 ## 使用例
 Alien Trick は、とくに Monge 単一始点 d-辺最短路問題への応用 (Alien DP) がよく問われる。以下のページに、Alien DP における使用例を載せている。
 
-- [Monge 単一始点 d-辺最短路問題 (by Alien DP)](https://drken1215.github.io/algorithm/Optimization/alien_dp.hpp.html)
+- [Monge 単一始点 d-辺最短路問題 (by Alien DP)](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/alien_dp.hpp.html)
 
 
 ## 問題例

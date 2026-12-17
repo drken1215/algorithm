@@ -7,7 +7,7 @@ documentation_of: ./alien_dp.hpp
 頂点番号が $0, 1, 2, \dots, N$ であるような頂点数 $N$ の DAG を考える。
 $0 \le l < r \le N$ を満たす $l, r$ について、有向辺 $(l, r)$ があり、重み $f(l, r)$ は Monge であるとする。
 
-このとき、頂点 $0$ から頂点 $N$ へと至る、辺数 $D$ 本のパスの重みの最小値を [Alien Trick](https://drken1215.github.io/algorithm/Optimization/alien_trick.hpp.html) を用いて解く。
+このとき、頂点 $0$ から頂点 $N$ へと至る、辺数 $D$ 本のパスの重みの最小値を [Alien Trick](https://drken1215.github.io/algorithm/Optimization/Programming/alien_trick.hpp.html) を用いて解く。
 この解法をとくに Alien DP と呼ぶ。
 
 Monge 単一始点最短路問題の計算量を $O(f(N))$ とすると、Alien DP の計算量は $O(f(N) \log C)$ である ($C$ は辺の重みの絶対値の最大値)。

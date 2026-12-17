@@ -26,7 +26,7 @@ DP が
 
 ### 注意点
 
-- ここで、Totally Monotone 性は、後述する `PREFER_SMALL_ID` で指定された同値処理に関するものとする (具体的には[ここ](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/smawk.hpp)を参照)
+- ここで、Totally Monotone 性は、後述する `PREFER_SMALL_ID` で指定された同値処理に関するものとする (具体的には[ここ](https://drken1215.github.io/algorithm/DiscreteConvexity/Monge/smawk.hpp.html)を参照)
 - `f(i, j)` が Totally Monotone であっても、`g(j, i) = dp[i] + f(i, j)` が Totally Monotone であるとは限らない
 - `f(i, j)` が Monge であるとき、`g(j, i) = dp[i] + f(i, j)` も Monge である
 
