@@ -188,7 +188,6 @@ Union-Find やセグメント木など、データ構造の実装です。
 
 
 
-
 ㅤ
 <a name="convex"></a>
 # 離散凸性 (DISCRETE CONVEXITY)
