@@ -85,7 +85,7 @@ jobs:
 
       - name: Install Google verification file
         run: |
-          cp google*.html .verify-helper/markdown/_site/
+          cp .verify-helper/google/google*.html .verify-helper/markdown/_site/
           ls -l .verify-helper/markdown/_site/google*.html
 
       - name: Finalize SEO and generate sitemap
