@@ -310,5 +310,10 @@
     "Others/template.hpp": "448beefd29b205c53a2cc0ef581961d6739b35c0a1dde842871ec1b4ea177abc",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
     "tests/yukicoder/yukicoder_2764_dp_by_general_li_chao_tree.test.cpp": "631813ca220bee7f42df19e714b1ee93e128c195c390bdc1ba2680e642c19303"
+  },
+  "tests/yukicoder/yukicoder_3888_YesNo.test.cpp": {
+    "Others/stl_container_stream.hpp": "b80dd1236f19d137f9eb5f4976f57b7f2309d6f90f5a89f3aa1d7841f13e21dd",
+    "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
+    "tests/yukicoder/yukicoder_3888_YesNo.test.cpp": "43dc59dad1527a42dc80e9fcbd3665ad0f821a5cc0e037bcadad9e0a5e1e866c"
   }
 }
