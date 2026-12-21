@@ -1,34 +1,58 @@
 #pragma once
-#include <bits/stdc++.h>
 #include <cassert>
+#include <concepts>
+#include <compare>
+#include <iostream>
+#include <numeric>
+#include <utility>
 using namespace std;
 
 // modint
-template<int MOD = 998244353, bool PRIME = true> struct Fp {
+template<int MOD = 998244353> struct Fp {
+    static_assert(MOD >= 2);
+
+private:
     // inner value
     unsigned int val;
-    
-    // constructor
+
+public:
+    // constructors
     constexpr Fp() : val(0) { }
-    template<std::signed_integral T> constexpr Fp(T v) {
-        long long tmp = (long long)(v % (long long)(get_umod()));
+
+    template<class T>
+        requires (std::signed_integral<T> || std::same_as<T, __int128>)
+    constexpr Fp(T v) {
+        long long tmp = static_cast<long long>(v % static_cast<long long>(get_umod()));
         if (tmp < 0) tmp += get_umod();
-        val = (unsigned int)(tmp);
+        val = static_cast<unsigned int>(tmp);
     }
-    template<std::unsigned_integral T> constexpr Fp(T v) {
-        val = (unsigned int)(v % get_umod());
+
+    template<class T>
+        requires (std::unsigned_integral<T> || std::same_as<T, unsigned __int128>)
+    constexpr Fp(T v) {
+        val = static_cast<unsigned int>(v % get_umod());
     }
+
+    // construct from a normalized value
+    static constexpr Fp raw(unsigned int v) {
+        assert(v < get_umod());
+        Fp res;
+        res.val = v;
+        return res;
+    }
+
+    // getters
     constexpr long long get() const { return val; }
-    constexpr static int get_mod() { return MOD; }
-    constexpr static unsigned int get_umod() { return MOD; }
+    static constexpr int get_mod() { return MOD; }
+    static constexpr unsigned int get_umod() { return MOD; }
     
     // arithmetic operators
     constexpr Fp operator + () const { return Fp(*this); }
     constexpr Fp operator - () const { return Fp() - Fp(*this); }
-    constexpr Fp operator + (const Fp &r) const { return Fp(*this) += r; }
-    constexpr Fp operator - (const Fp &r) const { return Fp(*this) -= r; }
-    constexpr Fp operator * (const Fp &r) const { return Fp(*this) *= r; }
-    constexpr Fp operator / (const Fp &r) const { return Fp(*this) /= r; }
+    friend constexpr Fp operator + (Fp l, const Fp &r) { return l += r; }
+    friend constexpr Fp operator - (Fp l, const Fp &r) { return l -= r; }
+    friend constexpr Fp operator * (Fp l, const Fp &r) { return l *= r; }
+    friend constexpr Fp operator / (Fp l, const Fp &r) { return l /= r; }
     constexpr Fp& operator += (const Fp &r) {
         val += r.val;
         if (val >= get_umod()) val -= get_umod();
@@ -42,57 +66,44 @@ template<int MOD = 998244353, bool PRIME = true> struct Fp {
     constexpr Fp& operator *= (const Fp &r) {
         unsigned long long tmp = val;
         tmp *= r.val;
-        val = (unsigned int)(tmp % get_umod());
+        val = static_cast<unsigned int>(tmp % get_umod());
         return *this;
     }
     constexpr Fp& operator /= (const Fp &r) {
-        return *this = *this * r.inv(); 
+        return *this *= r.inv(); 
     }
-    constexpr Fp pow(long long n) const {
-        assert(n >= 0);
-        Fp res(1), mul(*this);
-        while (n) {
-            if (n & 1) res *= mul;
+
+    // pow, inv
+    template<class T> constexpr Fp pow(T N) const {
+        assert(N >= 0);
+        Fp res = 1, mul = *this;
+        while (N) {
+            if (N & 1) res *= mul;
             mul *= mul;
-            n >>= 1;
+            N >>= 1;
         }
         return res;
     }
     constexpr Fp inv() const {
-        assert(val);
-        if (PRIME) {
-            return pow(get_umod() - 2);
-        } else {
-            assert(gcd(val, get_umod()) == 1);
-            long long m = get_umod(), a = val, b = m, u = 1, v = 0;
-            while (b > 0) {
-                auto t = a / b;
-                a -= t * b, swap(a, b);
-                u -= t * v, swap(u, v);
-            }
-            return Fp(u);
+        int a = MOD, b = static_cast<int>(val), u = 0, v = 1;
+        while (b > 0) {
+            int t = a / b;
+            a -= t * b, swap(a, b);
+            u -= t * v, swap(u, v);
         }
+        assert(a == 1);
+        if (u < 0) u += MOD;
+        return raw(static_cast<unsigned int>(u));
+    }
+    template<class T> friend constexpr Fp pow(const Fp &x, T N) {
+        return x.pow(N);
+    }
+    friend constexpr Fp inv(const Fp &x) {
+        return x.inv();
     }
 
     // other operators
-    constexpr bool operator == (const Fp &r) const {
-        return this->val == r.val;
-    }
-    constexpr bool operator != (const Fp &r) const {
-        return this->val != r.val;
-    }
-    constexpr bool operator < (const Fp &r) const {
-        return this->val < r.val;
-    }
-    constexpr bool operator > (const Fp &r) const {
-        return this->val > r.val;
-    }
-    constexpr bool operator <= (const Fp &r) const {
-        return this->val <= r.val;
-    }
-    constexpr bool operator >= (const Fp &r) const {
-        return this->val >= r.val;
-    }
+    friend constexpr auto operator <=> (const Fp &, const Fp &) = default;
     constexpr Fp& operator ++ () {
         ++val;
         if (val == get_umod()) val = 0;
@@ -115,19 +126,10 @@ template<int MOD = 998244353, bool PRIME = true> struct Fp {
     }
     friend constexpr istream& operator >> (istream &is, Fp &x) {
         long long tmp = 1;
-        is >> tmp;
-        tmp = tmp % (long long)(get_umod());
-        if (tmp < 0) tmp += get_umod();
-        x.val = (unsigned int)(tmp);
+        if (is >> tmp) x = Fp(tmp);
         return is;
     }
     friend constexpr ostream& operator << (ostream &os, const Fp &x) {
         return os << x.val;
-    }
-    friend constexpr Fp pow(const Fp &r, long long n) {
-        return r.pow(n);
-    }
-    friend constexpr Fp inv(const Fp &r) {
-        return r.inv();
     }
 };
