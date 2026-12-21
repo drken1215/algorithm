@@ -3,7 +3,6 @@
 #include <concepts>
 #include <compare>
 #include <iostream>
-#include <numeric>
 #include <utility>
 using namespace std;
 
@@ -124,12 +123,12 @@ public:
         --*this;
         return res;
     }
-    friend constexpr istream& operator >> (istream &is, Fp &x) {
-        long long tmp = 1;
+    friend istream& operator >> (istream &is, Fp &x) {
+        long long tmp;
         if (is >> tmp) x = Fp(tmp);
         return is;
     }
-    friend constexpr ostream& operator << (ostream &os, const Fp &x) {
+    friend ostream& operator << (ostream &os, const Fp &x) {
         return os << x.val;
     }
 };
