@@ -2,7 +2,7 @@
 // 木を走査して、さまざまな情報を求める
 //
 // verified:
-//   CodeQUEEN 決勝 C - Path Intersection
+//   CodeQUEEN 決勝 C - Path Intersection (LCA) (NoviSteps 1D)
 //     https://atcoder.jp/contests/codequeen2023-final-open/tasks/codequeen2023_final_c
 //
 //   ABC 406 F - Compare Tree Weights (for Euler Tour)
@@ -15,32 +15,6 @@ using namespace std;
 
 
 
-//------------------------------//
-// Examples
-//------------------------------//
-
-
-
-
-// CodeQUEEN 決勝 C - Path Intersection
-void CodeQUEEN_D() {
-    int N, S, T;
-    cin >> N >> S >> T;
-    --S, --T;
-    Graph G(N);
-    for (int i = 0; i < N-1; ++i) {
-        int u, v;
-        cin >> u >> v;
-        --u, --v;
-        G.add_bidirected_edge(u, v);
-    }
-    
-    RunTree rt(G, S);
-    for (int v = 0; v < N; ++v) {
-        int lca = rt.get_lca(v, T);
-        cout << rt.get_dist(lca, v) + 1 << endl;
-    }
-}
 
 
 // ABC 406 F - Compare Tree Weights

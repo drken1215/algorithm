@@ -1,5 +1,5 @@
 ---
-title: Codeforces Round #614 (Div. 1) C. Xenon's Attack on the Gangs (NoviSteps 3D) 
+title: Codeforces Round 614 (Div. 1) C. Xenon's Attack on the Gangs (NoviSteps 3D) 
 documentation_of: ./Codeforces_Round_614_Div1_C_run_tree.cpp
 description: 
 index: 
@@ -20,4 +20,4 @@ $N$ 頂点の木が与えられる。木の各辺を $0, 1, \dots, N-2$ のラ�
 
 ## 解法メモ
 
-→ 詳細は[解説記事](https://drken1215.hatenablog.com/entry/2020/01/20/234600)へ
+→ 詳細は、[解説記事](https://drken1215.hatenablog.com/entry/2020/01/20/234600)へ
