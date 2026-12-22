@@ -154,7 +154,7 @@ Union-Find やセグメント木など、データ構造の実装です。
 
 ## BIT (Binary Indexed Tree)
 
-- (★★☆☆) [BIT](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/bit.hpp)
+- (★★☆☆) [BIT](https://drken1215.github.io/algorithm/DataStructure/bit.hpp.html)
 - (★★★☆) [BIT (区間加算, 区間和取得に両対応)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/binary_indexed_tree_RAQ.cpp)
 
 ## セグメント木・BIT の応用
@@ -875,8 +875,8 @@ Modint や二項係数など、数え上げ組合せ論に関するアルゴリ�
 
 ## 木の亜種 (Functional Graph など)
 
-- (★★★☆) [Functional グラフの分解 (連結)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Tree/functional_graph_connected.cpp)
-- (★★★☆) [Functional グラフの分解 (非連結)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Tree/functional_graph.cpp)
+- (★★★☆) [Functional グラフの分解 (連結)](https://drken1215.github.io/algorithm/Tree/connected_functional_graph.hpp.html)
+- (★★★☆) [Functional グラフの分解 (非連結)](https://drken1215.github.io/algorithm/Tree/functional_graph.hpp.html)
 - (★★★☆) [Namori グラフの分解 (連結)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Tree/namori_graph_connected.cpp)
 - (★★★☆) [Namori グラフの分解 (非連結)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Tree/namori_graph.cpp)
 
