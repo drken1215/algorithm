@@ -866,7 +866,7 @@ Modint や二項係数など、数え上げ組合せ論に関するアルゴリ�
 
 ## 木
 
-- (★★★☆) [木の走査 (部分木サイズ, LCA, Euler tour など)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Tree/run_tree.cpp)
+- (★★★☆) [木の走査 (部分木サイズ, LCA, Euler tour など)](https://drken1215.github.io/algorithm/Tree/tree.hpp.html)
 - (★★★☆) [LCA (by ダブリング)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Tree/lca_by_doubling.cpp)
 - (★★★☆) [木の直径](https://github.com/drken1215/algorithm/blob/master/Tree/diameter.cpp)
 - (★★★☆) 木の中心

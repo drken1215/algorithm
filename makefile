@@ -54,7 +54,7 @@ math: configure
 link: configure
 	$(PYTHON) .verify-helper/tools/update_document_links.py
 
-docs: math readme
+docs: math link
 	$(PYTHON) -c 'from pathlib import Path; src = Path("README.md").read_text(encoding="utf-8"); prefix = "→ [本アルゴリズム集をデプロイしたページ](https://drken1215.github.io/algorithm/)"; src = src.removeprefix(prefix).lstrip("\n"); Path(".verify-helper/docs/index.md").write_text(src, encoding="utf-8")'
 	$(PYTHON) .verify-helper/tools/docs_with_includes.py --cxx "$(VERIFY_CXX)" -j $(VERIFY_JOBS)
 

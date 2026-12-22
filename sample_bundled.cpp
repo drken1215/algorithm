@@ -1,212 +1,315 @@
 #line 1 "sample.cpp"
-#define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
-
 #include <bits/stdc++.h>
 using namespace std;
 
-#line 2 "https://drken1215.github.io/algorithm/EnumerativeCombinatorics/Modint/modint.hpp.html"
+#line 3 "https://drken1215.github.io/algorithm/Tree/tree.hpp.html"
 #include <cassert>
-#include <concepts>
-#include <compare>
-#line 8 "https://drken1215.github.io/algorithm/EnumerativeCombinatorics/Modint/modint.hpp.html"
 using namespace std;
 
-// modint
-template<int MOD = 998244353> struct Fp {
-    static_assert(MOD >= 2);
+#line 3 "https://drken1215.github.io/algorithm/Graph/graph.hpp.html"
+#include <cassert>
+using namespace std;
 
-private:
-    // inner value
-    unsigned int val;
+// Edge Class
+template<class VAL = long long> struct Edge {
+    using value_type = VAL;
 
-public:
+    // inner values
+    int from, to;
+    VAL val;
+
     // constructors
-    constexpr Fp() : val(0) { }
+    Edge() : from(-1), to(-1) { }
+    Edge(int f, int t, VAL v = 1) : from(f), to(t), val(v) {}
+    Edge(const Edge&) = default;
+    Edge& operator = (const Edge&) = default;
 
-    template<class T>
-        requires (std::signed_integral<T> || std::same_as<T, __int128>)
-    constexpr Fp(T v) {
-        long long tmp = static_cast<long long>(v % static_cast<long long>(get_umod()));
-        if (tmp < 0) tmp += get_umod();
-        val = static_cast<unsigned int>(tmp);
+    // getters
+    VAL get_val() const { return val; }
+    VAL get_cost() const { return val; }
+    VAL get_weight() const { return val; }
+
+    // output
+    friend ostream& operator << (ostream& s, const Edge& e) {
+        return s << e.from << "->" << e.to << "(" << e.val << ")";
     }
+};
 
-    template<class T>
-        requires (std::unsigned_integral<T> || std::same_as<T, unsigned __int128>)
-    constexpr Fp(T v) {
-        val = static_cast<unsigned int>(v % get_umod());
+// graph class
+template<class VAL = long long> struct Graph {
+    using value_type = VAL;
+    using edge_type = Edge<VAL>;
+
+    // inner values
+    int V;
+    bool record_edge_index = false;
+    vector<vector<Edge<VAL>>> list;
+    vector<unordered_map<int, int>> id;  // id[v][w] := the index of node w in G[v]
+
+    // constructors
+    Graph(int n = 0, bool rei = false) {
+        init(n, rei);
     }
-
-    // construct from a normalized value
-    static constexpr Fp raw(unsigned int v) {
-        assert(v < get_umod());
-        Fp res;
-        res.val = v;
-        return res;
+    void init(int n = 0, bool rei = false) {
+        V = n;
+        record_edge_index = rei;
+        list.assign(n, vector<Edge<VAL>>());
+        if (record_edge_index) id.assign(n, unordered_map<int, int>());
+    }
+    Graph(const Graph&) = default;
+    Graph& operator = (const Graph&) = default;
+    void resize(int n) { 
+        V = n;
+        list.resize(n);
+    }
+    void assign(int n) {
+        V = n;
+        list.assign(n, vector<Edge<VAL>>());
+    }
+    void clear() {
+        V = 0;
+        list.clear();
+    }
+    void clear(int v) {
+        assert(v >= 0 && v < (int)list.size());
+        list[v].clear();
     }
 
     // getters
-    constexpr long long get() const { return val; }
-    static constexpr int get_mod() { return MOD; }
-    static constexpr unsigned int get_umod() { return MOD; }
-    
-    // arithmetic operators
-    constexpr Fp operator + () const { return Fp(*this); }
-    constexpr Fp operator - () const { return Fp() - Fp(*this); }
-    friend constexpr Fp operator + (Fp l, const Fp &r) { return l += r; }
-    friend constexpr Fp operator - (Fp l, const Fp &r) { return l -= r; }
-    friend constexpr Fp operator * (Fp l, const Fp &r) { return l *= r; }
-    friend constexpr Fp operator / (Fp l, const Fp &r) { return l /= r; }
-    constexpr Fp& operator += (const Fp &r) {
-        val += r.val;
-        if (val >= get_umod()) val -= get_umod();
-        return *this;
+    vector<Edge<VAL>> &operator [] (int i) { return list[i]; }
+    const vector<Edge<VAL>> &operator [] (int i) const { return list[i]; }
+    size_t size() const { return list.size(); }
+    Edge<VAL> &get_edge(int u, int v) {
+        assert(record_edge_index);
+        assert(u >= 0 && u < (int)list.size() && v >= 0 && v < (int)list.size());
+        assert(id[u].count(v) && id[u][v] >= 0 && id[u][v] < (int)list[u].size());
+        return list[u][id[u][v]];
     }
-    constexpr Fp& operator -= (const Fp &r) {
-        val -= r.val;
-        if (val >= get_umod()) val += get_umod();
-        return *this;
-    }
-    constexpr Fp& operator *= (const Fp &r) {
-        unsigned long long tmp = val;
-        tmp *= r.val;
-        val = static_cast<unsigned int>(tmp % get_umod());
-        return *this;
-    }
-    constexpr Fp& operator /= (const Fp &r) {
-        return *this *= r.inv(); 
+    const Edge<VAL> &get_edge(int u, int v) const {
+        assert(record_edge_index);
+        assert(u >= 0 && u < (int)list.size() && v >= 0 && v < (int)list.size());
+        assert(id[u].count(v) && id[u].at(v) >= 0 && id[u].at(v) < (int)list[u].size());
+        return list[u][id[u].at(v)];
     }
 
-    // pow, inv
-    template<class T> constexpr Fp pow(T N) const {
-        assert(N >= 0);
-        Fp res = 1, mul = *this;
-        while (N) {
-            if (N & 1) res *= mul;
-            mul *= mul;
-            N >>= 1;
+    // add edge
+    void add_edge(int from, int to, VAL val = 1) {
+        assert(0 <= from && from < (int)list.size() && 0 <= to && to < (int)list.size());
+        if (record_edge_index) id[from][to] = (int)list[from].size(); 
+        list[from].push_back(Edge(from, to, val));
+    }
+    void add_bidirected_edge(int from, int to, VAL val = 1) {
+        assert(0 <= from && from < (int)list.size() && 0 <= to && to < (int)list.size());
+        if (record_edge_index) id[from][to] = (int)list[from].size();
+        list[from].push_back(Edge(from, to, val));
+        if (from != to) {
+            if (record_edge_index) id[to][from] = (int)list[to].size(); 
+            list[to].push_back(Edge(to, from, val));
         }
-        return res;
-    }
-    constexpr Fp inv() const {
-        int a = MOD, b = static_cast<int>(val), u = 0, v = 1;
-        while (b > 0) {
-            int t = a / b;
-            a -= t * b, swap(a, b);
-            u -= t * v, swap(u, v);
-        }
-        assert(a == 1);
-        if (u < 0) u += MOD;
-        return raw(static_cast<unsigned int>(u));
-    }
-    template<class T> friend constexpr Fp pow(const Fp &x, T N) {
-        return x.pow(N);
-    }
-    friend constexpr Fp inv(const Fp &x) {
-        return x.inv();
     }
 
-    // other operators
-    friend constexpr auto operator <=> (const Fp &, const Fp &) = default;
-    constexpr Fp& operator ++ () {
-        ++val;
-        if (val == get_umod()) val = 0;
-        return *this;
-    }
-    constexpr Fp& operator -- () {
-        if (val == 0) val = get_umod();
-        --val;
-        return *this;
-    }
-    constexpr Fp operator ++ (int) {
-        Fp res = *this;
-        ++*this;
-        return res;
-    }
-    constexpr Fp operator -- (int) {
-        Fp res = *this;
-        --*this;
-        return res;
-    }
-    friend constexpr istream& operator >> (istream &is, Fp &x) {
-        long long tmp = 1;
-        if (is >> tmp) x = Fp(tmp);
+    // input (only tree-case)
+    friend istream& operator >> (istream &is, Graph &G) {
+        for (int i = 0; i < G.V - 1; i++) {
+            int u, v;
+            is >> u >> v, u--, v--;
+            G.add_bidirected_edge(u, v);
+        }
         return is;
     }
-    friend constexpr ostream& operator << (ostream &os, const Fp &x) {
-        return os << x.val;
+
+    // output
+    friend ostream &operator << (ostream &os, const Graph &G) {
+        os << endl;
+        for (int i = 0; i < (int)G.size(); ++i) {
+            os << i << " -> ";
+            for (int j = 0; j < (int)G[i].size(); j++) {
+                if (j) os << ", ";
+                os << G[i][j].to << "(" << G[i][j].val << ")";
+            }
+            os << endl;
+        }
+        return os;
     }
 };
-#line 7 "sample.cpp"
+#line 7 "https://drken1215.github.io/algorithm/Tree/tree.hpp.html"
 
-void my_test() {
-    const int MOD = 998244353;
-    using mint = Fp<MOD>;
+// Run Tree (including Euler Tour)
+template<class GRAPH> struct Tree {
+    using VAL = typename GRAPH::value_type;
+    using EDGE = typename GRAPH::edge_type;
+
+    // id[v][w] := the index of node w in G[v]
+    vector<unordered_map<int, int>> id;
+
+    // siz[v][i] := the size of subtree of G[v][i] with parent v
+    vector<vector<long long>> siz;
     
-    auto check = [&](mint val, mint res) -> void {
-        //cout << val << endl;
-        assert(val == res);
+    // for finding lca
+    int root;
+    vector<vector<int>> parent;
+    vector<int> depth;
+
+    // Euler tour
+    vector<int> tour; // the node-number of i-th element of Euler-tour
+    vector<int> v_s_id, v_t_id; // the index of Euler-tour of node v
+    vector<int> e_id; // the index of edge e (v*2 + (0: root to leaf, 1: leaf to root))
+
+    // constructor
+    Tree() {}
+    Tree(const GRAPH &G, int root = 0) : root(root) {
+        init(G, root);
+    }
+    
+    // init
+    void init(const GRAPH &G, int root = 0) {
+        int N = (int)G.size();
+        id.assign(N, unordered_map<int,int>()), siz.assign(N, vector<long long>());
+        for (int v = 0; v < N; v++) siz[v].assign((int)G[v].size(), 0);
+        int h = 1, ord = 0;
+        while ((1<<h) < N) h++;
+        parent.assign(h, vector<int>(N, -1)), depth.resize(N);
+        tour.resize(N*2-1), v_s_id.resize(N), v_t_id.resize(N), e_id.resize(N*2);
+        rec(G, root, -1, 0, ord);
+        for (int i = 0; i+1 < (int)parent.size(); ++i) {
+            for (int v = 0; v < N; v++)
+                if (parent[i][v] != -1)
+                    parent[i+1][v] = parent[i][parent[i][v]];
+        }
+    }
+
+    // get_size(u, v) := the size of subtree v with parent u
+    long long get_size(int u, int v) {
+        return siz[u][id[u][v]];
+    }
+
+    // get first / last id of node v in Euler tour
+    int vs(int v) { return v_s_id[v]; }
+    int vt(int v) { return v_t_id[v]; }
+    int get_v(int id) { return tour[id]; }
+
+    // get edge-id of (pv, v) in Euler tour
+    int e(int v, bool leaf_to_root = false) {
+        assert(v != root);
+        if (!leaf_to_root) return e_id[v * 2];
+        else return e_id[v * 2 + 1];
+    }
+    int e(int u, int v) {
+        if (depth[u] < depth[v]) return e(v);
+        else return e(u, false);
+    }
+    pair<int, int> get_e(int id) { 
+        return make_pair(tour[id], tour[id + 1]);
+    }
+
+    // get_parent(v, p) := the parent of v directed for p
+    int get_parent(int v) { return parent[0][v]; }
+    int kth_ancestor(int v, int k) {
+        if (k > depth[v]) return root;
+        int goal_depth = depth[v] - k;
+        for (int i = (int)parent.size()-1; i >= 0; i--)
+            if (parent[i][v] != -1 && depth[parent[i][v]] >= goal_depth) 
+                v = parent[i][v];
+        return v;
+    }
+    int get_parent(int v, int p) {
+        if (v == p) return -1;
+        int lca = get_lca(v, p);
+        if (lca != v) return parent[0][v];
+        else return kth_ancestor(p, depth[p] - depth[v] - 1);
+    }
+
+    // lca(u, v)
+    int get_lca(int u, int v) {
+        if (depth[u] > depth[v]) swap(u, v);
+        for (int i = 0; i < (int)parent.size(); i++) {
+            if ((depth[v] - depth[u]) & (1<<i))
+                v = parent[i][v];
+        }
+        if (u == v) return u;
+        for (int i = (int)parent.size()-1; i >= 0; i--) {
+            if (parent[i][u] != parent[i][v]) {
+                u = parent[i][u];
+                v = parent[i][v];
+            }
+        }
+        return parent[0][u];
+    }
+
+    // dist(u, v)
+    long long get_dist(int u, int v) {
+        int lca = get_lca(u, v);
+        return depth[u] + depth[v] - depth[lca]*2;
+    }
+
+    // is node v in s-t path?
+    bool is_on_path(int s, int t, int v) {
+        return get_dist(s, v) + get_dist(v, t) == get_dist(s, t);
     };
     
-    // arithmetic operation
-    mint a = -3;
-    mint b = 5;
-    check(a + b, 2);
-    check(a - b, 998244345);  // -8
-    check(a * b, 998244338);  // -15
-    a += b;
-    check(a, 2);
-    a -= 3;
-    check(a, 998244352);  // -1
-    a *= 6;
-    check(a, 998244347);  // -6
-    a /= 2;
-    check(a, 998244350);  // -3
+    // rec
+    int rec(const GRAPH &G, int v, int p, int d, int &ord) {
+        int p_index = -1;
+        int sum = 1;
+        parent[0][v] = p, depth[v] = d;
+        tour[ord] = v, v_s_id[v] = v_t_id[v] = ord;
+        ord++;
+        for (int i = 0; i < (int)G[v].size(); i++) {
+            int ch = G[v][i].to;
+            id[v][ch] = i;
+            if (ch == p) {
+                p_index = i;
+                continue;
+            }
+            e_id[ch * 2] = ord - 1;
+            int s = rec(G, ch, v, d+1, ord);
+            siz[v][i] = s;
+            sum += s;
+            tour[ord] = v;
+            v_t_id[v] = ord;
+            e_id[ch * 2 + 1] = ord - 1;
+            ord++;
+        }
+        if (p_index != -1) siz[v][p_index] = (int)G.size() - sum;
+        return sum;
+    }
+};
+#line 5 "sample.cpp"
 
-    // increment
-    check(++a, 998244351);  // -2
-    check(a, 998244351);  // -2
-    check(--a, 998244350);  // -3
-    check(a, 998244350);  // -3
-    check(b++, 5);
-    check(b, 6);
-    check(b--, 6);
-    check(b, 5);
-    
-    // division
-    a = 6, b = 2;
-    check(a / b, 3);
-    mint c = b / a;
-    check(c, 332748118);
-    check(c * a, 2);
-    
-    // pow, inv
-    check(b.pow(20), 1048576);
-    check(b.inv(), 499122177);
-
-    // get
-    static_assert(mint(-1).get() == 998244352);
-    static_assert((mint(0) - 1).get() == 998244352);
-    static_assert((mint(998244352) + 1).get() == 0);
-    static_assert(mint(2).pow(10).get() == 1024);
-    static_assert(mint(2).inv().get() == 499122177);
-
-    // 合成数 mod
-    using mint2 = Fp<2>;
-    static_assert((mint2(1) + 1).get() == 0);
-    static_assert(mint2(1).inv().get() == 1);
-    using mint12 = Fp<12>;
-    static_assert(mint12(5).inv().get() == 5);
-    static_assert((mint12(7) / 5).get() == 11);
-}
-
-void librarychecker() {
-    int A, B;
-    cin >> A >> B;
-    cout << A + B << endl;
-}
-
+// Codeforces Round #614 (Div. 1) C. Xenon's Attack on the Gangs
 int main() {
-    my_test();
-    librarychecker();
+    int N;
+    scanf("%d", &N);
+    Graph G(N);
+    for (int i = 0; i < N-1; ++i) {
+        int u, v;
+        scanf("%d %d", &u, &v);
+        --u, --v;
+        G.add_bidirected_edge(u, v);
+    }
+    
+    // Run Tree
+    Tree tr(G);
+    vector<vector<long long>> dp(N, vector<long long>(N, -1));
+    
+    // メモ化再帰
+    auto rec = [&](auto self, int u, int v) -> long long {
+        if (dp[u][v] != -1) return dp[u][v];
+        if (dp[v][u] != -1) return dp[v][u];
+        if (u == v) return 0;
+
+        long long res = 0;
+        int up = tr.get_parent(u, v), vp = tr.get_parent(v, u);
+        res = max(res, self(self, up, v));
+        res = max(res, self(self, vp, u));
+        res += tr.get_size(up, u) * tr.get_size(vp, v);
+        return dp[u][v] = dp[v][u] = res;
+    };
+    
+    // 集計
+    long long res = 0;
+    for (int i = 0; i < N; ++i) for (int j = i+1; j < N; ++j) {
+        res = max(res, rec(rec, i, j));
+    }
+    cout << res << endl;
 }

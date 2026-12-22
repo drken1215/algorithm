@@ -1,5 +1,5 @@
 ---
-title: Monotone 単一始点最短路問題 (分割統治 Monotone Minima 法, in $O(N \log^{2} N)$)
+title: Monotone 単一始点最短路問題 (分割統治 Monotone Minima 法, in O(N log^2 N))
 documentation_of: ./dd_monotone_minima.hpp
 ---
 
