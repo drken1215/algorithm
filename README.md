@@ -140,9 +140,9 @@ Union-Find やセグメント木など、データ構造の実装です。
 
 ## 抽象的なセグメント木
 
-- (★★☆☆) [セグメント木](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/segment_tree.cpp)
+- (★★☆☆) [セグメント木](https://drken1215.github.io/algorithm/DataStructure/segment_tree.hpp.html)
 - (★★★☆) 双対セグメント木
-- (★★★☆) [遅延評価セグメント木](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/segment_tree_lazy.cpp)
+- (★★★☆) [遅延評価セグメント木](https://drken1215.github.io/algorithm/DataStructure/lazy_segment_tree.hpp.html)
 - (★★★★) Segment Tree Beats (俗称)
 
 ## さまざまなセグメント木
@@ -875,10 +875,8 @@ Modint や二項係数など、数え上げ組合せ論に関するアルゴリ�
 
 ## 木の亜種 (Functional Graph など)
 
-- (★★★☆) [Functional グラフの分解 (連結)](https://drken1215.github.io/algorithm/Tree/connected_functional_graph.hpp.html)
-- (★★★☆) [Functional グラフの分解 (非連結)](https://drken1215.github.io/algorithm/Tree/functional_graph.hpp.html)
-- (★★★☆) [Namori グラフの分解 (連結)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Tree/namori_graph_connected.cpp)
-- (★★★☆) [Namori グラフの分解 (非連結)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/Tree/namori_graph.cpp)
+- (★★★☆) [Functional グラフの分解](https://drken1215.github.io/algorithm/Tree/connected_functional_graph.hpp.html)
+- (★★★☆) Namori グラフの分解 (連結)
 
 ## 木 DP
 
