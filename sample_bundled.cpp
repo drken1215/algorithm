@@ -274,24 +274,84 @@ template<class GRAPH> struct Tree {
         return sum;
     }
 };
-#line 5 "sample.cpp"
+#line 3 "https://drken1215.github.io/algorithm/DataStructure/bit.hpp.html"
+#include <cassert>
+using namespace std;
 
-// CodeQUEEN 決勝 C - Path Intersection
-int main() {
-    int N, S, T;
-    cin >> N >> S >> T;
-    --S, --T;
-    Graph G(N);
-    for (int i = 0; i < N-1; ++i) {
-        int u, v;
-        cin >> u >> v;
-        --u, --v;
-        G.add_bidirected_edge(u, v);
+// BIT
+template <class Abel> struct BIT {
+    Abel UNITY_SUM = 0;
+    vector<Abel> dat;
+    
+    // [0, n)
+    BIT(int n, Abel unity = 0) : UNITY_SUM(unity), dat(n, unity) { }
+    void init(int n) {
+        dat.assign(n, UNITY_SUM);
+    }
+    int size() const {
+        return (int)dat.size();
     }
     
-    Tree rt(G, S);
-    for (int v = 0; v < N; ++v) {
-        int lca = rt.get_lca(v, T);
-        cout << rt.get_dist(lca, v) + 1 << endl;
+    // a is 0-indexed
+    inline void add(int a, Abel x) {
+        for (int i = a; i < (int)dat.size(); i |= i + 1)
+            dat[i] = dat[i] + x;
+    }
+    
+    // [0, a), a is 0-indexed, [a, b), a and b are 0-indexed
+    inline Abel sum(int a) const {
+        Abel res = UNITY_SUM;
+        for (int i = a - 1; i >= 0; i = (i & (i + 1)) - 1)
+            res = res + dat[i];
+        return res;
+    }
+    inline Abel sum(int a, int b) const {
+        return sum(b) - sum(a);
+    }
+    inline Abel operator [] (int i) const {
+        return sum(i, i + 1);
+    }
+    
+    // debug
+    friend ostream& operator << (ostream &s, const BIT &bit) {
+        for (int i = 0; i < (int)bit.size(); ++i) s << bit[i] << " ";
+        return s;
+    }
+};
+#line 6 "sample.cpp"
+
+int main() {
+    int N, Q, u, v;
+    cin >> N;
+    Graph G(N);
+    vector<pair<int,int>> edges(N-1);
+    for (int i = 0; i < N-1; i++) {
+        cin >> u >> v, u--, v--;
+        edges[i] = {u, v};
+        G.add_bidirected_edge(u, v);
+    }
+    Tree tr(G);
+    cin >> Q;
+    long long all = 0;
+    BIT<long long> bit(tr.tour.size() + 1);
+    for (int qid = 0; qid < Q; qid++) {
+        long long type, v, x, y;
+        cin >> type;
+        if (type == 1) {
+            cin >> v >> x, v--;
+            bit.add(tr.vs(v), x);
+            all += x;
+        } else if (type == 2) {
+            cin >> y, y--;
+            int u = edges[y].first, v = edges[y].second;
+            if (tr.depth[u] > tr.depth[v]) swap(u, v);
+
+            long long uv_size = tr.get_size(u, v), vu_size = tr.get_size(v, u);
+            long long uv_sum = bit.sum(tr.vs(v), tr.vt(v)+1);  // +1 is necessary!
+            long long vu_sum = all - uv_sum;
+            long long uv = uv_size + uv_sum, vu = vu_size + vu_sum;
+            long long res = abs(uv - vu);
+            cout << res << '\n';
+        } 
     }
 }

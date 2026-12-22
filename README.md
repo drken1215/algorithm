@@ -154,7 +154,7 @@ Union-Find やセグメント木など、データ構造の実装です。
 
 ## BIT (Binary Indexed Tree)
 
-- (★★☆☆) [BIT](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/binary_indexed_tree.cpp)
+- (★★☆☆) [BIT](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/bit.hpp)
 - (★★★☆) [BIT (区間加算, 区間和取得に両対応)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/binary_indexed_tree_RAQ.cpp)
 
 ## セグメント木・BIT の応用
