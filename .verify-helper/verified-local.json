@@ -73,7 +73,7 @@
     "tests/LibraryChecker/LibraryChecker_SegmentAddGetMin_general_li_chao_tree.test.cpp": "45f90ba5e2b5dd7381a1c040081264948c882ad7cf5912457310ec1858b17011"
   },
   "tests/LibraryChecker/LibraryChecker_Unionfind.test.cpp": {
-    "DataStructure/union_find.hpp": "36e3ab816de3607691a41a6ae4a6ae097550f8628cb43133516f0c631b050328",
+    "DataStructure/UnionFind/union_find.hpp": "36e3ab816de3607691a41a6ae4a6ae097550f8628cb43133516f0c631b050328",
     "bits/stdc++.h": "aa5752083cf5c816e9606cdcdad608d467074840a6d7c1bfe8c15aede0bab547",
     "tests/LibraryChecker/LibraryChecker_Unionfind.test.cpp": "d408cf452a2e1b92bc38c53061ca9155c3e398e3e4a11947d997d5847d034a00"
   },

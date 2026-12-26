@@ -45,7 +45,7 @@ Union-Find やセグメント木など、データ構造の実装です。
 
 ## Union-Find
 
-- (★☆☆☆) [Union-Find (union by size, 列挙可能)](https://drken1215.github.io/algorithm/DataStructure/union_find.hpp.html)
+- (★☆☆☆) [Union-Find (union by size, 列挙可能)](https://drken1215.github.io/algorithm/DataStructure/UnionFind/union_find.hpp.html)
 - (★☆☆☆) [Union-Find (union by rank)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/union_find_rank.cpp)
 - (★★☆☆) [ポテンシャル付き Union-Find](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/weighted_union_find.cpp)
 - (★★☆☆) [列挙可能 Union-Find](https://drken1215.github.io/algorithm/tests/AtCoder/ABC_F/ABC_328_F_enumerable_union_find.cpp)
@@ -84,14 +84,14 @@ Union-Find やセグメント木など、データ構造の実装です。
 
 ## Sparse Table
 
-- (★★★☆) [Sparse Table](https://drken1215.github.io/algorithm/DataStructure/sparse_table.hpp.html)
-- (★★★★) [Disjoint Sparse Table](https://drken1215.github.io/algorithm/DataStructure/disjoint_sparse_table.hpp.html)
+- (★★★☆) [Sparse Table](https://drken1215.github.io/algorithm/DataStructure/SparseTable/sparse_table.hpp.html)
+- (★★★★) [Disjoint Sparse Table](https://drken1215.github.io/algorithm/DataStructure/SegmentTree/disjoint_sparse_table.hpp.html)
 
 ## ウェーブレット行列
 
-- (★★★☆) [ウェーブレット行列](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/wavelet_matrix.cpp)
-- (★★★★) [BIT on ウェーブレット行列 (一点加算対応)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/BIT_on_wavelet_matrix.cpp)
-- (★★★★) [セグメント木 on ウェーブレット行列](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/segment_tree_on_wavelet_matrix.cpp)
+- (★★★☆) [ウェーブレット行列 (Wavelet Matrix)](https://drken1215.github.io/algorithm/DataStructure/WaveletMatrix/wavelet_matrix.hpp.html)
+- (★★★★) [BIT on ウェーブレット行列 (一点加算対応)](https://drken1215.github.io/algorithm/DataStructure/WaveletMatrix/bit_on_wavelet_matrix.hpp.html)
+- (★★★★) [セグメント木 on ウェーブレット行列](https://drken1215.github.io/algorithm/DataStructure/WaveletMatrix/segment_tree_on_wevelet_matrix.hpp.html)
 
 ## 動的データ構造
 
@@ -140,9 +140,9 @@ Union-Find やセグメント木など、データ構造の実装です。
 
 ## 抽象的なセグメント木
 
-- (★★☆☆) [セグメント木](https://drken1215.github.io/algorithm/DataStructure/segment_tree.hpp.html)
+- (★★☆☆) [セグメント木](https://drken1215.github.io/algorithm/DataStructure/SegmentTree/segment_tree.hpp.html)
 - (★★★☆) 双対セグメント木
-- (★★★☆) [遅延評価セグメント木](https://drken1215.github.io/algorithm/DataStructure/lazy_segment_tree.hpp.html)
+- (★★★☆) [遅延評価セグメント木](https://drken1215.github.io/algorithm/DataStructure/SegmentTree/lazy_segment_tree.hpp.html)
 - (★★★★) Segment Tree Beats (俗称)
 
 ## さまざまなセグメント木
@@ -154,7 +154,7 @@ Union-Find やセグメント木など、データ構造の実装です。
 
 ## BIT (Binary Indexed Tree)
 
-- (★★☆☆) [BIT](https://drken1215.github.io/algorithm/DataStructure/bit.hpp.html)
+- (★★☆☆) [BIT](https://drken1215.github.io/algorithm/DataStructure/BIT/bit.hpp.html)
 - (★★★☆) [BIT (区間加算, 区間和取得に両対応)](https://drken1215.github.io/algorithm/tests/OtherAlgorithmExamples/DataStructure/binary_indexed_tree_RAQ.cpp)
 
 ## セグメント木・BIT の応用
