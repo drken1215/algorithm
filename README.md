@@ -85,7 +85,7 @@ Union-Find やセグメント木など、データ構造の実装です。
 ## Sparse Table
 
 - (★★★☆) [Sparse Table](https://drken1215.github.io/algorithm/DataStructure/SparseTable/sparse_table.hpp.html)
-- (★★★★) [Disjoint Sparse Table](https://drken1215.github.io/algorithm/DataStructure/SegmentTree/disjoint_sparse_table.hpp.html)
+- (★★★★) [Disjoint Sparse Table](https://drken1215.github.io/algorithm/DataStructure/SparseTable/disjoint_sparse_table.hpp.html)
 
 ## ウェーブレット行列
 

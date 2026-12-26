@@ -1,6 +1,6 @@
 ---
 title: AtCoder ABC 489 E - Two Santas (平面走査解法) (NoviSteps 2D) 
-documentation_of: ./ABC_489_E_wavelet_matrix.cpp
+documentation_of: ./ABC_489_E_sweep_line.cpp
 description: 
 index: 
 ---
