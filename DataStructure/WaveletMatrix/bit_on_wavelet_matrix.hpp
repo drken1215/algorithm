@@ -14,7 +14,7 @@ template<class POS, class VAL> struct BITonWaveletMatrix {
     vector<BitVector> bv;
     vector<Point> ps;
     vector<POS> ys;
-    vector<BIT> bit;
+    vector<BIT<VAL>> bit;
 
     // constructor (sigma: the number of characters)
     // add_point() cannot be used after build()
@@ -49,7 +49,7 @@ template<class POS, class VAL> struct BITonWaveletMatrix {
         for (height = 1; mv != 0; mv >>= 1) ++height;
         iota(ord.begin(), ord.end(), 0);
         bv.resize(height, BitVector(n));
-        bit.assign(height + 1, BIT(n));
+        bit.assign(height + 1, BIT<VAL>(n));
         for (int h = height - 1; h >= 0; --h) {
             int l = 0, r = 0;
             for (int i = 0; i < n; ++i) {

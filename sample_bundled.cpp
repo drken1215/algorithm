@@ -2,7 +2,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-#line 3 "https://drken1215.github.io/algorithm/DataStructure/bit.hpp.html"
+#line 3 "https://drken1215.github.io/algorithm/DataStructure/BIT/bit.hpp.html"
 #include <cassert>
 using namespace std;
 
